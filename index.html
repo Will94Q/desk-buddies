@@ -216,7 +216,12 @@ html.quiet .qz{opacity:1;transition:opacity 1s}
 #giver.run{visibility:visible;animation:give 6s ease-in-out forwards}
 #giver.run .clv{animation:clv 6s ease-in-out forwards}
 .fhit{fill:transparent;pointer-events:none}
-.tzH,.fi.tz.held .tzF{display:none}.fi.tz.held .tzH{display:inline}.fi.bb .fhit,.fi.ck .fhit{pointer-events:all;cursor:pointer}html.deco .fi.bb .fhit,html.deco .fi.ck .fhit{cursor:grab}html.dress .fi.bb .fhit,html.dress .fi.ck .fhit{pointer-events:none}.fi.ck.wig .ckw{transform-box:fill-box;transform-origin:50% 0;animation:ckw .45s ease-in-out}@keyframes ckw{25%{transform:rotate(-4deg)}60%{transform:rotate(3deg)}85%{transform:rotate(-1deg)}}.pfx.bbl{pointer-events:none}
+.tzH,.fi.tz.held .tzF{display:none}.fi.tz.held .tzH{display:inline}.fi.bb .fhit,.fi.ck .fhit,.fi.pf .fhit,.fi.mg .fhit,.fi.hg .fhit,.fi.dl .fhit,.fi.lp .fhit{pointer-events:all;cursor:pointer}html.deco .fi.bb .fhit,html.deco .fi.ck .fhit,html.deco .fi.pf .fhit,html.deco .fi.mg .fhit,html.deco .fi.hg .fhit,html.deco .fi.dl .fhit,html.deco .fi.lp .fhit{cursor:grab}html.dress .fi.bb .fhit,html.dress .fi.ck .fhit,html.dress .fi.pf .fhit,html.dress .fi.mg .fhit,html.dress .fi.hg .fhit,html.dress .fi.dl .fhit,html.dress .fi.lp .fhit{pointer-events:none}
+.stm{display:none}.fi.mg.go .stm{display:inline}.fi.mg.go .sw{opacity:0;animation:stm 1.6s ease-out 2}.fi.mg.go .sw+.sw{animation-delay:.5s}@keyframes stm{0%{opacity:0;transform:translateY(.6px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-1.2px)}}
+.fi.hg .hgb{transform-box:fill-box;transform-origin:50% 50%}.fi.hg.flip .hgb{animation:hgf .45s ease-in-out}@keyframes hgf{from{transform:rotate(-180deg)}to{transform:rotate(0)}}
+.fi.dl .dlw{transform-box:fill-box;transform-origin:50% 100%}.fi.dl.wob .dlw{animation:dlw 1.3s ease-out}@keyframes dlw{12%{transform:rotate(-16deg)}30%{transform:rotate(12deg)}48%{transform:rotate(-8deg)}66%{transform:rotate(5deg)}84%{transform:rotate(-2deg)}}
+.lpg,.lpo{display:none}.fi.lp.on .lpg,.fi.lp.on .lpo{display:inline}
+@media (prefers-reduced-motion:reduce){.fi.dl.wob .dlw,.fi.hg.flip .hgb{animation:none}}.pfl.go{animation:pfl .35s ease-out}@keyframes pfl{0%{opacity:.9}100%{opacity:0}}.fi.ck.wig .ckw{transform-box:fill-box;transform-origin:50% 0;animation:ckw .45s ease-in-out}@keyframes ckw{25%{transform:rotate(-4deg)}60%{transform:rotate(3deg)}85%{transform:rotate(-1deg)}}.pfx.bbl{pointer-events:none}
 .pact.cleap{animation:leap .42s ease-out}.pact.pounce{animation:pounce .5s ease-out}@keyframes pounce{40%{transform:translateY(-12px)}70%{transform:translateY(-3px)}}
 .npeek.long{animation:npeekL 5s ease-in-out forwards}.npeek.long.sl{animation:npeekSL 5s ease-in-out forwards}.npeek.long.sr{animation:npeekSR 5s ease-in-out forwards}.npeek.sr>svg{transform:scaleX(-1)}.npeek.sr .phold{left:auto;right:-12px;transform:rotate(14deg)}.npeek.sl.out{animation:npoutL .2s ease-in forwards}.npeek.sr.out{animation:npoutR .2s ease-in forwards}
 @keyframes npeekSL{0%{transform:translateX(26px) rotate(-14deg)}10%,86%{transform:translateX(0) rotate(-14deg)}16%{transform:translateX(-3px) rotate(-14deg)}100%{transform:translateX(28px) rotate(-14deg)}}@keyframes npeekSR{0%{transform:translateX(-26px) rotate(14deg)}10%,86%{transform:translateX(0) rotate(14deg)}16%{transform:translateX(3px) rotate(14deg)}100%{transform:translateX(-28px) rotate(14deg)}}@keyframes npoutL{to{transform:translateX(28px) rotate(-14deg)}}@keyframes npoutR{to{transform:translateX(-28px) rotate(14deg)}}@keyframes npeekL{0%{transform:translateY(22px)}10%,86%{transform:translateY(-7px)}16%{transform:translateY(-10px)}100%{transform:translateY(24px)}}.npeek.tap{pointer-events:auto;cursor:pointer}.npeek .phold,#notePet .phold{position:absolute;left:-12px;top:-5px;width:17px;transform:rotate(-14deg);pointer-events:none}.npeek .phold svg,#notePet .phold svg{width:17px;display:block}.npeek .phrt,#notePet .phrt{position:absolute;left:12px;top:-14px;width:15px;animation:phrt .7s ease-out forwards;pointer-events:none}@keyframes phrt{to{transform:translateY(-12px);opacity:0}}#notePet.pkt{pointer-events:auto;cursor:pointer;animation:pkt 5s ease-in-out}@keyframes pkt{0%,100%{transform:none}8%,90%{transform:translateY(-6px)}14%{transform:translateY(-9px)}}#notePet .phold{left:-8px;top:-8px}.sti.pk{animation:stpk .35s ease-out}@keyframes stpk{0%{transform:scale(.2)}70%{transform:scale(1.15)}}
@@ -495,7 +500,9 @@ html.overlay.s-exp .list{max-height:none;flex:1;min-height:0}
 .meta span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .due.od{color:var(--red);font-weight:700}.due.td{color:var(--o);font-weight:700}
 .empty{padding:22px 16px;text-align:center;color:var(--mute);font-size:13.5px}
-.donehd{display:flex;align-items:center;gap:6px;width:calc(100% - 16px);margin:6px 8px 0;border:0;border-top:1px dashed var(--line);background:transparent;height:36px;padding:0 6px;font-size:13px;color:var(--mute);text-align:start}
+.donerow{display:flex;align-items:center;gap:4px;margin:6px 8px 0;border-top:1px dashed var(--line)}.donerow[hidden]{display:none}
+.donehd{display:flex;align-items:center;gap:6px;flex:1;min-width:0;border:0;background:transparent;height:36px;padding:0 6px;font-size:13px;color:var(--mute);text-align:start}
+.donex{flex:none;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:8px;height:24px;padding:0 8px;font-size:12px;white-space:nowrap}.donex:hover{color:var(--ink);border-color:var(--mute)}
 .ed-f{display:grid;gap:6px;padding:8px 10px;background:color-mix(in srgb,var(--o) 6%,transparent)}
 .ed-f .row{display:flex;gap:6px;flex-wrap:wrap}.ed-f .row select{flex:1 1 90px}.ed-f .row input[type=date]{flex:0 1 140px;font-size:13px;padding:0 6px}
 .ed-f .cn{border:1px solid var(--line);background:transparent;border-radius:10px;height:36px;padding:0 12px;font-size:14px}
@@ -540,7 +547,7 @@ html.overlay.s-exp .list{max-height:none;flex:1;min-height:0}
   <div class="list" id="list">
     <ul id="openL"></ul>
     <div class="empty" id="empty" hidden></div>
-    <button class="donehd" id="doneT" type="button" aria-expanded="false" hidden></button>
+    <div class="donerow" id="doneR" hidden><button class="donehd" id="doneT" type="button" aria-expanded="false"></button><button type="button" class="donex tipD" id="doneX"></button></div>
     <ul id="doneL" hidden></ul>
   </div>
   <div class="snack" id="snack" hidden><span id="snackT"></span><button type="button" id="snackB" data-i="undo"></button></div>
@@ -597,8 +604,8 @@ html.overlay.s-exp .list{max-height:none;flex:1;min-height:0}
 .bk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .bk li{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .bk .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--bg);font-weight:800;color:var(--mute)}
-.bk .ic svg{width:22px;height:22px}
-.bk b{font-size:14px}.bk p{margin:0;font-size:12.5px;color:var(--mute)}
+.bk .ic svg{width:22px;height:22px}.bk .bkg{display:flex;align-items:center;gap:4px;margin-top:2px}.bk .bkg .stks{width:15px;height:15px;flex:none}
+.bk b{font-size:14px}.bk p{margin:0;font-size:12.5px;color:var(--mute);text-wrap:pretty}
 .pn small{display:block;margin-top:8px;color:var(--mute);font-size:12px}
 .wallet{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:700;white-space:nowrap}
 .wallet svg,.coin svg{width:14px;height:14px}
@@ -753,6 +760,7 @@ html.mnote .nbar .nbi{width:28px;padding:0}html.mnote .nbar .nbx{width:auto;padd
 .nlist .nll{flex:1;overflow:auto;display:flex;flex-direction:column;gap:5px;padding-top:4px}
 .nll button{border:1px solid rgb(122 106 58/.3);background:rgb(255 255 255/.55);border-radius:9px;padding:6px 8px;text-align:left;color:#3b2f12;cursor:pointer;display:flex;flex-direction:column;gap:2px}
 .nll button:hover{background:#fff}.nll b{font-weight:500;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nll i{font-style:normal;font-size:11px;color:#7a6a3a;display:flex;gap:3px;align-items:center}.nll i svg{width:11px;height:11px}
+.nld{display:flex;flex-direction:column;gap:4px;margin-top:6px}.nld summary{cursor:pointer;font-size:11.5px;font-weight:700;color:#7a6a3a;padding:2px}.nld[open]{gap:4px}.nld>.nlg{margin-top:4px;opacity:.8}
 .nll .nlh{margin:6px 2px 0;font-size:11.5px;font-weight:700;color:#7a6a3a}.nlg{display:flex;flex-direction:column;gap:4px;padding:5px;border-radius:10px;background:rgb(122 106 58/.08)}.nlt{display:flex;align-items:center;gap:6px;font-size:12px;color:#5a4a22;min-width:0}.nlt span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nll .nlt button{flex:none;flex-direction:row;padding:2px 8px;font-size:11.5px;border-radius:999px}.nll .nln{flex-direction:row;justify-content:center;font-size:12.5px;background:#3b2f12;color:#fff;border-color:#3b2f12}.nll .nln:hover{background:#3b2f12;opacity:.9}
 @media (hover:hover){.tipU[data-tip]:hover::after,.tipD[data-tip]:hover::after{content:attr(data-tip);position:absolute;background:#2b2118;color:#fff;font-size:11.5px;font-weight:400;line-height:1;padding:5px 8px;border-radius:7px;white-space:nowrap;pointer-events:none;z-index:300}
 .tipU[data-tip],.tipD[data-tip]{position:relative}.tipU[data-tip]:hover::after{bottom:calc(100% + 5px);left:0}.tipD[data-tip]:hover::after{top:calc(100% + 3px);right:0}}
@@ -788,6 +796,7 @@ html.s-mini .nundo span{display:none}
 .nc .nb i{display:block;font-style:normal;font-size:11.5px;color:#7a6a3a;margin-top:2px}
 .nc .np{border:0;background:transparent;width:32px;height:32px;margin:4px;border-radius:8px;color:#a8975f;display:grid;place-items:center}
 .nc .np[aria-pressed=true]{color:#c2410c}
+.nc .nmv{display:flex;flex-direction:column;gap:2px;margin:6px 0}.nc .nmv button{border:0;background:transparent;width:24px;height:18px;border-radius:6px;color:#a8975f;display:grid;place-items:center;padding:0}.nc .nmv button:hover:not([disabled]){background:rgb(0 0 0/.06);color:#7a5a10}.nc .nmv button[disabled]{opacity:.3}
 .nold{margin-top:10px}.nold summary{cursor:pointer;font-size:13px;color:var(--mute);padding:4px 0}.nold .notes{margin-top:6px;opacity:.85}
 .mms{display:flex;align-items:center;margin-inline-end:2px;flex:none}
 .mmb{width:20px;height:30px;border:0;background:transparent;padding:0;margin-inline-start:-6px;display:grid;place-items:center;cursor:pointer;touch-action:none;transition:transform .15s}
@@ -874,7 +883,7 @@ due:['期限（可空白）','Due date (optional)','期限（空欄でもOK）']
 emptyCat:['這個分類沒有待辦事項。','Nothing in this category.','このカテゴリは空です。'],
 emptyDone:['全部完成了，小可愛們替你開心。','All done. Your buddies are proud of you.','ぜんぶ完了！ちびっこもうれしそう。'],
 emptyNew:['還沒有待辦事項，在上面輸入第一件吧。','No to-dos yet. Add your first one above.','まだ何もありません。上から追加してね。'],
-doneHd:['已完成 {n} 項','Done ({n})','完了 {n} 件'],doneAt:['完成於 {t}','Done {t}','完了 {t}'],
+doneHd:['已完成 {n} 項','Done ({n})','完了 {n} 件'],pinUp:['往上移','Move up','上へ'],pinDown:['往下移','Move down','下へ'],doneClr:['清除','Clear','消去'],doneClrTip:['清除這 {n} 項已完成（夾在上面的便條一起清）','Clear these {n} done items (attached notes too)','完了した {n} 件を消去（付いているメモも一緒に）'],doneClred:['已清除 {n} 項已完成','Cleared {n} done items','完了 {n} 件を消去しました'],doneAt:['完成於 {t}','Done {t}','完了 {t}'],
 aDone:['完成','Mark done','完了にする'],aUndone:['取消完成','Mark not done','未完了に戻す'],aEdit:['編輯','Edit','編集'],aDel:['刪除','Delete','削除'],
 save:['儲存','Save','保存'],cancel:['取消','Cancel','キャンセル'],
 deleted:['已刪除「{t}」','Deleted “{t}”','「{t}」を削除しました'],undo:['復原','Undo','元に戻す'],
@@ -894,7 +903,7 @@ fNot:['今天還沒抽籤，一天可以抽一次。','No fortune yet today. One
 fDraw:['抽一支','Draw one','引く'],fSpecial:['極少出現的{x}','A rare {x}','めったに出ない{x}'],
 fYi:['宜','Do','宜'],fJi:['忌','Don’t','忌'],fItem:['幸運小物','Lucky item','ラッキーアイテム'],
 fSay:['clawd 說：「{s}」','clawd says: “{s}”','clawd より：「{s}」'],fBack:['明天再來抽新的一支。','Come back tomorrow for a new one.','また明日引いてね。'],
-fClover:['四葉草加持','Four-leaf boost','四つ葉の加護'],fCloverTip:['四葉草加持：今天的運勢升級成大吉','Four-leaf boost: today’s fortune was upgraded to Excellent.','四つ葉の加護：今日の運勢が大吉にアップ'],fCloverBtn:['今日運勢（四葉草加持）','Today’s fortune (four-leaf boost)','今日の運勢（四つ葉の加護）'],stkGiftClover:['收到一張四葉草貼紙！','You got a four-leaf clover sticker!','四つ葉のシールをもらった！'],stk_clover:['四葉草','Four-leaf clover','四つ葉'],
+fClover:['四葉草加持','Four-leaf boost','四つ葉の加護'],fCloverTip:['四葉草加持：今天的運勢升級成大吉','Four-leaf boost: today’s fortune was upgraded to Excellent.','四つ葉の加護：今日の運勢が大吉にアップ'],fCloverBtn:['今日運勢（四葉草加持）','Today’s fortune (four-leaf boost)','今日の運勢（四つ葉の加護）'],stkGiftSakura:['收到一張櫻花花瓣貼紙！','You got a cherry petal sticker!','桜の花びらシールをもらった！'],stk_sakura:['櫻花花瓣','Cherry petal','桜の花びら'],bookGift:['附贈：{s}貼紙','Bonus: {s} sticker','おまけ：{s}シール'],stkGiftClover:['收到一張四葉草貼紙！','You got a four-leaf clover sticker!','四つ葉のシールをもらった！'],stk_clover:['四葉草','Four-leaf clover','四つ葉'],
 fGreat:['大吉加持！今天每完成一項待辦，金幣從 10 枚變成 {n} 枚','Excellent luck! Each to-do pays {n} coins today instead of 10','大吉パワー！今日はやることを1件終えるごとにコインが10枚→{n}枚'],
 fHb:['抽到小凶別擔心，{pet} 偷偷塞給你一個壓驚紅包：+{n} 枚金幣','A bit unlucky? Don’t worry. {pet} slipped you a cheer-up red envelope: +{n} coins','小凶でも大丈夫。{pet}がこっそりなぐさめのポチ袋をくれたよ：+{n} 枚'],
 yiJoin:['，還有',', and ','、それから'],
@@ -979,7 +988,7 @@ allOut:['大家都出門了','Everyone’s out','みんなおでかけ中'],
 tToy:['互動','Toys','あそび'],tWear:['衣服','Clothes','服'],wardrobeAdded:['已放進衣櫃','Added to wardrobe','クローゼットに入れたよ'],
 wore:['{name} 穿上了{item}','{name} put on the {item}','{name}が{item}を着たよ'],dragWear:['把衣服拖到寵物身上就能換裝','Drag clothes onto a pet to dress it','服をペットへドラッグすると着替えるよ'],
 wearGroup:['衣服','Clothes','服'],petOut:['這隻正在出門，回家後再換裝吧','This buddy is out. Dress them when they’re home.','おでかけ中なので帰ってきてから着替えよう'],
-it_teaser:['逗貓棒','Teaser wand','ねこじゃらし'],it_bubbles:['吹泡泡','Bubbles','シャボン玉'],it_beanbag:['懶骨頭','Beanbag','ビーズクッション'],it_books:['一疊書','Stack of books','本の山'],it_cactus:['小仙人掌','Little cactus','ミニサボテン'],it_cork:['軟木留言板','Corkboard','コルクボード'],it_sofa:['沙發','Sofa','ソファ'],it_bed:['床','Bed','ベッド'],it_ball:['球','Ball','ボール'],it_swing:['鞦韆','Swing','ブランコ'],it_slide:['溜滑梯','Slide','すべり台'],it_aquarium:['魚缸','Fish tank','水槽'],it_computer:['電腦桌','Computer desk','パソコンデスク'],it_tramp:['彈簧床','Trampoline','トランポリン'],it_tower:['貓跳台','Climbing tower','キャットタワー'],
+it_teaser:['逗貓棒','Teaser wand','ねこじゃらし'],it_bubbles:['吹泡泡','Bubbles','シャボン玉'],it_beanbag:['懶骨頭','Beanbag','ビーズクッション'],it_books:['一疊書','Stack of books','本の山'],it_cactus:['小仙人掌','Little cactus','ミニサボテン'],it_frame:['相框','Photo frame','写真立て'],it_mug:['馬克杯','Mug','マグカップ'],it_hourglass:['小沙漏','Hourglass','すなどけい'],it_doll:['搖搖玩偶','Wobble doll','ゆらゆら人形'],it_desklamp:['檯燈','Desk lamp','デスクライト'],it_cork:['軟木留言板','Corkboard','コルクボード'],it_sofa:['沙發','Sofa','ソファ'],it_bed:['床','Bed','ベッド'],it_ball:['球','Ball','ボール'],it_swing:['鞦韆','Swing','ブランコ'],it_slide:['溜滑梯','Slide','すべり台'],it_aquarium:['魚缸','Fish tank','水槽'],it_computer:['電腦桌','Computer desk','パソコンデスク'],it_tramp:['彈簧床','Trampoline','トランポリン'],it_tower:['貓跳台','Climbing tower','キャットタワー'],
 ds_teaser:['按住揮一揮，寵物會追著撲','Hold and wave it. Pets will pounce.','つかんでふると、ペットが飛びつくよ'],ds_bubbles:['點一下吹泡泡，寵物會跳起來戳破','Tap to blow bubbles. Pets jump to pop them.','タップでシャボン玉。ペットがはじきに跳ぶよ'],ds_sofa:['會去坐著休息','Takes a seat here','座ってくつろぐ'],ds_bed:['會去睡覺，安靜模式也睡這','Naps here, even in quiet mode','ここで寝る。おやすみ中も'],ds_ball:['會去踢著玩','Kicks it around','けって遊ぶ'],ds_swing:['會去盪鞦韆','Swings on it','こいで遊ぶ'],ds_slide:['爬上去再溜下來','Climbs up, slides down','のぼってすべる'],ds_aquarium:['會去看魚','Watches the fish','魚をながめる'],ds_computer:['會假裝在打字','Pretends to type','タイピングのまね'],ds_tramp:['會在上面彈跳','Bounces on it','ぴょんぴょん跳ねる'],ds_tower:['可以一層層爬上去','Climbs level by level','一段ずつのぼる'],
 we_strawhat:['草帽','Straw hat','麦わら帽子'],we_beanie:['毛帽','Beanie','ニット帽'],we_bow:['蝴蝶結','Bow','リボン'],we_glasses:['圓眼鏡','Round glasses','丸めがね'],we_shades:['墨鏡','Sunglasses','サングラス'],we_scarf:['圍巾','Scarf','マフラー'],we_bowtie:['領結','Bow tie','蝶ネクタイ'],we_cape:['小披風','Little cape','ちいさなマント'],
 it_sv_leaf:['圓葉子','Round leaf','まるい葉っぱ'],it_sv_stone:['小石頭','Smooth stone','すべすべの石'],it_sv_shell:['貝殼','Seashell','貝がら'],it_sv_acorn:['橡實','Acorn','どんぐり'],it_sv_sea:['明信片：海邊','Postcard: seaside','ポストカード：海'],it_sv_mtn:['明信片：山上','Postcard: mountains','ポストカード：山'],it_sv_night:['明信片：夜市','Postcard: night market','ポストカード：夜市'],it_sv_photo:['拍立得','Polaroid','チェキ'],
@@ -1004,7 +1013,7 @@ awayGeneric:['搬出去住了','Living on their own','ひとり暮らし中'],ho
 dexTitle:['寵物圖鑑 · {n}/5','Buddy book · {n}/5','ちびっこ図鑑 · {n}/5'],
 welcomeT:['選一隻小可愛陪你','Pick a buddy to keep you company','いっしょにいるちびっこをえらんでね'],welcomeD:['之後還可以領養更多隻。','You can adopt more later.','あとでもっと迎えられるよ。'],
 roomTooSmall:['家裡寵物太多，先讓 {n} 隻搬出去才能換小房間','Too many buddies at home. Move {n} out first.','ペットが多すぎるよ。先に{n}匹をひとり暮らしに'],
-stillOut:['正在出門，回家後再說吧','Out exploring. Try again when they’re back.','おでかけ中。帰ってきてからね'],buddy:['小可愛','your buddy','ちびっこ'],hideSay:['我要躲起來囉～','I’m going to hide!','かくれるよ～'],noteBoxOpen:['便條夾（裡面可以拿新便條）','Sticky notes (grab a new one inside)','付箋ボックス（中で新しい付箋も）'],mFx:['工作小動畫','Little work animations','しごとの小さなアニメ'],trBack:['撿回來','Pick it back up','拾い直す'],trDel:['真的丟掉','Throw away for good','完全に捨てる'],trAll:['全部清掉','Clear them all','ぜんぶ片づける'],trAllQ:['這 {n} 張便條會真的丟掉，沒辦法再撿回來。','These {n} notes will be gone for good.','この {n} 枚の付箋は完全に捨てられ、拾い直せません。'],trPile:['丟掉的便條 {n} 張','{n} tossed notes','捨てた付箋 {n} 枚'],trLeft:['約 {h} 小時後自動清掉','Cleared in about {h}h','約 {h} 時間後に片づけ'],trBackT:['撿回來了','Picked it back up','拾い直しました'],noteListMemo:['夾在待辦上','Clipped to to-dos','やることに留めた付箋'],noteOpenAll:['全部打開','Open all','ぜんぶ開く'],fWishS:['每日願望｜+1 個','Daily wishes｜+1','おねがい｜+1こ'],fWishTip:['末吉的日子，今天的每日願望多一個','Getting-there day: one extra daily wish today.','末吉の日は、今日のおねがいがひとつ増えるよ'],qExtraTag:['末吉加碼','Fortune bonus','末吉のおまけ'],fGreatS:['完成待辦｜+{n} 金幣','Each to-do｜+{n} coins','やること完了｜+{n} 枚'],fGreatTip:['大吉的日子，每完成一項待辦得 {n} 枚金幣（平常是 10 枚）','Excellent-luck day: each finished to-do pays {n} coins (usually 10).','大吉の日は、やることを1件終えるごとにコイン {n} 枚（ふだんは10枚）'],fHbS:['壓驚紅包｜+{n} 金幣','Cheer-up envelope｜+{n} coins','なぐさめポチ袋｜+{n} 枚'],offSign:['下班囉！','Clocking out!','おつかれ、退勤！'],offWave:['今天辛苦了～','Great work today!','今日もおつかれさま～'],offBag:['回家囉！','Heading home!','かえろ～！'],offYawn:['呼啊～下班了','Yaaawn… work’s over','ふわぁ～おしまい'],allClearSay:['全部做完了！','All done!','ぜんぶ完了！'],emptyClr1:['今天的都做完了，休息一下吧。','All done for now. Take a breather.','今日のぶんは完了！ひと休みしよう。'],emptyClr2:['清單清空！{n}也跟著放鬆了。','List cleared! {n} is relaxing too.','リスト空っぽ！{n}もごろごろ。'],emptyClr3:['做完了～現在是發呆時間。','All done. Officially zoning-out time.','おわった～ぼーっとタイム。'],tuckSay:['舊便條收到「舊便條」區了，隨時可以拿出來','Old notes moved to the “Old notes” section. They’re still there.','古い付箋は「古い付箋」にしまったよ。いつでも出せるよ'],crownSay:['本週願望 {n} 個達成，拿到{c}皇冠！','{n} wishes this week. Got the {c} crown!','今週のおねがい{n}個達成、{c}の王冠ゲット！'],crownS:['銀','silver','銀'],crownG:['金','gold','金'],crownWear:['戴上皇冠','Wear crown','王冠をかぶる'],crownTake:['拿下皇冠','Take off crown','王冠をはずす'],eatA:['嗷嗚！','Nom!','あむっ！'],eatB:['嗝～','*burp*','げふっ～'],mHelp:['使用說明','How it works','使い方'],hT:['使用說明','How it works','使い方'],hNext:['下一張','Next','次へ'],hPrev:['上一張','Back','前へ'],hSkip:['略過','Skip','スキップ'],hStart:['開始使用','Let’s go','はじめる'],h1T:['寫待辦','To-dos','やること'],h1D:['新增要做的事、｜分類、設期限，｜做完打勾就能拿金幣。','Add things to do, sort them, set deadlines. Tick them off to earn coins.','やることを追加して、｜分類や期限を設定。｜終わったらチェックで｜コインがもらえるよ。'],h2T:['便條','Sticky notes','付箋'],h2D:['想到什麼先記下來，｜之後可以變成待辦，｜或貼到某條待辦上。','Jot things down. Later, turn a note into a to-do or attach it to one.','思いついたらメモ。｜あとでやることにしたり、｜やることに貼ったり｜できるよ。'],h3T:['金幣與商店','Coins and shop','コインとショップ'],h3D:['用金幣買家具、衣服和貼紙，｜把小窩布置成你喜歡的樣子。','Spend coins on furniture, outfits and stickers to decorate the nest.','コインで家具や服、｜シールを買って、｜おうちを好きに飾ろう。'],h4T:['每日願望與運勢','Daily wishes and fortune','毎日のおねがいと運勢'],h4D:['寵物每天會給你幾個小任務；｜房間右上角的籤筒｜可以抽今天的運勢。','Your buddies give you a few small tasks each day. Draw today’s fortune from the jar in the room’s corner.','ちびっこが毎日｜小さなおねがいをくれるよ。｜部屋の右上のおみくじで｜今日の運勢も。'],h5T:['小窩的樣子','Ways to view','表示の切りかえ'],h5D:['可以只看房間、打開待辦，｜或收合成一隻寵物｜浮在桌面上。','Show just the room, open your to-dos, or shrink it down to one buddy on your desktop.','部屋だけ、やること付き、｜ちびっこ1匹だけ｜（デスクトップに浮かぶ）を｜切りかえられるよ。'],hW1:['在功能列「待辦」','Toolbar: To-dos','ツールバー「やること」'],hW2:['在功能列「便條」','Toolbar: Notes','ツールバー「付箋」'],hW3:['選單裡的「商店」','Shop is in the ⋯ menu','⋯ メニューの「ショップ」'],hW4:['在功能列「願望與休假」','Toolbar: Wishes and days off','ツールバー「おねがいと休み」'],hW5:['「房間」與「收合」','Room and Shrink','「部屋」と「たたむ」'],hEnd:['其他的，跟寵物們一起慢慢發現吧。','The rest is for you and your buddies to discover.','ほかのことは、ちびっこと一緒に見つけてね。'],stkPrev:['往左','Scroll left','左へ'],stkNext:['往右','Scroll right','右へ'],ftPet:['你的寵物','your pet','あなたのペット']
+stillOut:['正在出門，回家後再說吧','Out exploring. Try again when they’re back.','おでかけ中。帰ってきてからね'],buddy:['小可愛','your buddy','ちびっこ'],hideSay:['我要躲起來囉～','I’m going to hide!','かくれるよ～'],noteBoxOpen:['便條夾（裡面可以拿新便條）','Sticky notes (grab a new one inside)','付箋ボックス（中で新しい付箋も）'],mFx:['工作小動畫','Little work animations','しごとの小さなアニメ'],trBack:['撿回來','Pick it back up','拾い直す'],trDel:['真的丟掉','Throw away for good','完全に捨てる'],trAll:['全部清掉','Clear them all','ぜんぶ片づける'],trAllQ:['這 {n} 張便條會真的丟掉，沒辦法再撿回來。','These {n} notes will be gone for good.','この {n} 枚の付箋は完全に捨てられ、拾い直せません。'],trPile:['丟掉的便條 {n} 張','{n} tossed notes','捨てた付箋 {n} 枚'],trLeft:['約 {h} 小時後自動清掉','Cleared in about {h}h','約 {h} 時間後に片づけ'],trBackT:['撿回來了','Picked it back up','拾い直しました'],noteListDone:['已完成的待辦（{n} 張）','Done to-dos ({n})','完了したやること（{n} 枚）'],noteListMemo:['夾在待辦上','Clipped to to-dos','やることに留めた付箋'],noteOpenAll:['全部打開','Open all','ぜんぶ開く'],fWishS:['每日願望｜+1 個','Daily wishes｜+1','おねがい｜+1こ'],fWishTip:['末吉的日子，今天的每日願望多一個','Getting-there day: one extra daily wish today.','末吉の日は、今日のおねがいがひとつ増えるよ'],qExtraTag:['末吉加碼','Fortune bonus','末吉のおまけ'],fGreatS:['完成待辦｜+{n} 金幣','Each to-do｜+{n} coins','やること完了｜+{n} 枚'],fGreatTip:['大吉的日子，每完成一項待辦得 {n} 枚金幣（平常是 10 枚）','Excellent-luck day: each finished to-do pays {n} coins (usually 10).','大吉の日は、やることを1件終えるごとにコイン {n} 枚（ふだんは10枚）'],fHbS:['壓驚紅包｜+{n} 金幣','Cheer-up envelope｜+{n} coins','なぐさめポチ袋｜+{n} 枚'],offSign:['下班囉！','Clocking out!','おつかれ、退勤！'],offWave:['今天辛苦了～','Great work today!','今日もおつかれさま～'],offBag:['回家囉！','Heading home!','かえろ～！'],offYawn:['呼啊～下班了','Yaaawn… work’s over','ふわぁ～おしまい'],allClearSay:['全部做完了！','All done!','ぜんぶ完了！'],emptyClr1:['今天的都做完了，休息一下吧。','All done for now. Take a breather.','今日のぶんは完了！ひと休みしよう。'],emptyClr2:['清單清空！{n}也跟著放鬆了。','List cleared! {n} is relaxing too.','リスト空っぽ！{n}もごろごろ。'],emptyClr3:['做完了～現在是發呆時間。','All done. Officially zoning-out time.','おわった～ぼーっとタイム。'],tuckSay:['舊便條收到「舊便條」區了，隨時可以拿出來','Old notes moved to the “Old notes” section. They’re still there.','古い付箋は「古い付箋」にしまったよ。いつでも出せるよ'],crownSay:['本週願望 {n} 個達成，拿到{c}皇冠！','{n} wishes this week. Got the {c} crown!','今週のおねがい{n}個達成、{c}の王冠ゲット！'],crownS:['銀','silver','銀'],crownG:['金','gold','金'],crownWear:['戴上皇冠','Wear crown','王冠をかぶる'],crownTake:['拿下皇冠','Take off crown','王冠をはずす'],eatA:['嗷嗚！','Nom!','あむっ！'],eatB:['嗝～','*burp*','げふっ～'],mHelp:['使用說明','How it works','使い方'],hT:['使用說明','How it works','使い方'],hNext:['下一張','Next','次へ'],hPrev:['上一張','Back','前へ'],hSkip:['略過','Skip','スキップ'],hStart:['開始使用','Let’s go','はじめる'],h1T:['寫待辦','To-dos','やること'],h1D:['新增要做的事、｜分類、設期限，｜做完打勾就能拿金幣。','Add things to do, sort them, set deadlines. Tick them off to earn coins.','やることを追加して、｜分類や期限を設定。｜終わったらチェックで｜コインがもらえるよ。'],h2T:['便條','Sticky notes','付箋'],h2D:['想到什麼先記下來，｜之後可以變成待辦，｜或貼到某條待辦上。','Jot things down. Later, turn a note into a to-do or attach it to one.','思いついたらメモ。｜あとでやることにしたり、｜やることに貼ったり｜できるよ。'],h3T:['金幣與商店','Coins and shop','コインとショップ'],h3D:['用金幣買家具、衣服和貼紙，｜把小窩布置成你喜歡的樣子。','Spend coins on furniture, outfits and stickers to decorate the nest.','コインで家具や服、｜シールを買って、｜おうちを好きに飾ろう。'],h4T:['每日願望與運勢','Daily wishes and fortune','毎日のおねがいと運勢'],h4D:['寵物每天會給你幾個小任務；｜房間右上角的籤筒｜可以抽今天的運勢。','Your buddies give you a few small tasks each day. Draw today’s fortune from the jar in the room’s corner.','ちびっこが毎日｜小さなおねがいをくれるよ。｜部屋の右上のおみくじで｜今日の運勢も。'],h5T:['小窩的樣子','Ways to view','表示の切りかえ'],h5D:['可以只看房間、打開待辦，｜或收合成一隻寵物｜浮在桌面上。','Show just the room, open your to-dos, or shrink it down to one buddy on your desktop.','部屋だけ、やること付き、｜ちびっこ1匹だけ｜（デスクトップに浮かぶ）を｜切りかえられるよ。'],hW1:['在功能列「待辦」','Toolbar: To-dos','ツールバー「やること」'],hW2:['在功能列「便條」','Toolbar: Notes','ツールバー「付箋」'],hW3:['選單裡的「商店」','Shop is in the ⋯ menu','⋯ メニューの「ショップ」'],hW4:['在功能列「願望與休假」','Toolbar: Wishes and days off','ツールバー「おねがいと休み」'],hW5:['「房間」與「收合」','Room and Shrink','「部屋」と「たたむ」'],hEnd:['其他的，跟寵物們一起慢慢發現吧。','The rest is for you and your buddies to discover.','ほかのことは、ちびっこと一緒に見つけてね。'],stkPrev:['往左','Scroll left','左へ'],stkNext:['往右','Scroll right','右へ'],ftPet:['你的寵物','your pet','あなたのペット']
 });
 Object.assign(L,{mDress:['換裝','Dress up','着せかえ'],mAdopt:['領養','Adopt','迎える'],hintDress:['把衣服拖到寵物身上；點寵物可以脫下','Drag clothes onto a pet; tap a pet to take things off','服をペットにドラッグ。ペットをタップで脱げるよ'],
 wardrobeEmpty:['衣櫃是空的，去商店逛逛吧','Wardrobe is empty. Visit the shop?','クローゼットはからっぽ。ショップへどうぞ'],takeOff:['脫下','Take off','脱ぐ'],nothingOn:['{name} 沒有穿東西','{name} isn’t wearing anything','{name}は何も着ていない']});
@@ -1133,7 +1142,15 @@ books:{z:'sit',tab:'decor',stand:1,w:7,h:4,price:35,art:r(0,3,7,1,P.blue)+r(5.6,
 cactus:{z:'sit',tab:'decor',w:4,h:7,price:40,art:r(1.2,1,1.6,4,P.green)+r(1.5,.5,1,.5,P.green)+r(0,2.6,1.2,.8,P.green)+r(0,1.6,.7,1,P.green)+r(2.8,2,1.2,.8,P.green)+r(3.3,1.1,.7,.9,P.green)+r(2.2,1,.6,4,P.dgreen)+r(1.6,0,.8,.5,P.pink)+r(1.5,2,.3,.3,'#dff0d0')+r(1.6,3.6,.3,.3,'#dff0d0')+r(.5,5,3,2,P.pot)+r(0,5,4,.7,'#a5532f')},
 cork:{z:'wall',tab:'decor',w:12,h:8,price:50,cls:'ck',art:'<g class="ckw">'+r(0,0,12,8,P.wood)+r(.6,.6,10.8,6.8,'#c99a63')+r(2,6,.4,.4,'#a87a45')+r(9.5,2,.4,.4,'#a87a45')+r(4.5,1,.4,.4,'#a87a45')+r(10,6.2,.4,.4,'#a87a45')+r(1.4,1.4,3.2,3.2,'#fff2a8')+r(1.9,2.6,2.2,.3,'#d9c26a')+r(1.9,3.3,1.6,.3,'#d9c26a')+r(5.8,1.2,3.8,2.6,P.paper)+r(6.3,2.1,2.8,.3,'#d9cbb5')+r(6.3,2.8,2,.3,'#d9cbb5')+r(6.2,4.4,2.6,2.4,'#f2b8c6')+r(2.7,1.1,.7,.7,P.red)+r(7.4,.9,.7,.7,P.blue)+r(7.2,4.1,.7,.7,P.yellow)+'</g>'}
 });
-SHOP.decor.push('books','cactus','cork');SHOP.furn.push('beanbag');SHOP.toy.push('teaser','bubbles');
+SHOP.decor.push('books','cactus','cork');
+/* 2026-12-09 新增五個小東西（都可以放桌上；平常靜止，點一下才動）。相框照片裡是寵物（furnG 用 framePet 畫），點一下換下一隻（商店、說明不寫） */
+const HGS=["<g transform=\"scale(0.5)\"><path fill=\"#e8b931\" d=\"M2 2h6v1h-6zM3 3h4v1h-4zM4 4h2v1h-2z\"/></g>", "<g transform=\"scale(0.5)\"><path fill=\"#e8b931\" d=\"M5 2h3v1h-3zM3 3h4v1h-4zM4 4h2v1h-2zM2 9h3v1h-3z\"/><path fill=\"#f0cc5a\" d=\"M4 5h1v1h-1zM4 6h1v1h-1zM4 7h1v1h-1zM4 8h1v1h-1z\"/></g>", "<g transform=\"scale(0.5)\"><path fill=\"#e8b931\" d=\"M3 3h4v1h-4zM4 4h2v1h-2zM2 9h6v1h-6z\"/><path fill=\"#f0cc5a\" d=\"M4 5h1v1h-1zM4 6h1v1h-1zM4 7h1v1h-1zM4 8h1v1h-1z\"/></g>", "<g transform=\"scale(0.5)\"><path fill=\"#e8b931\" d=\"M6 3h1v1h-1zM4 4h2v1h-2zM2 8h3v1h-3zM2 9h6v1h-6z\"/><path fill=\"#f0cc5a\" d=\"M4 5h1v1h-1zM4 6h1v1h-1zM4 7h1v1h-1z\"/></g>", "<g transform=\"scale(0.5)\"><path fill=\"#e8b931\" d=\"M2 8h6v1h-6zM2 9h6v1h-6z\"/></g>"];
+ITEMS.frame={z:'sit',tab:'decor',w:6,h:6.5,price:35,cls:'pf',art:'<g transform="scale(0.5)"><path fill="#b9875a" d="M0 0h12v1h-12zM0 1h1v1h-1zM11 1h1v1h-1zM0 2h1v1h-1zM11 2h1v1h-1zM0 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM11 7h1v1h-1zM0 8h1v1h-1zM11 8h1v1h-1zM0 9h1v1h-1zM11 9h1v1h-1zM0 10h1v1h-1zM11 10h1v1h-1zM0 11h1v1h-1zM11 11h1v1h-1zM0 12h12v1h-12z"/><path fill="#d6ecf4" d="M1 1h10v1h-10zM1 2h10v1h-10zM1 3h10v1h-10zM1 4h10v1h-10zM1 5h10v1h-10zM1 6h10v1h-10zM1 7h10v1h-10zM1 8h10v1h-10zM1 9h10v1h-10zM1 10h10v1h-10z"/><path fill="#cfe3b4" d="M1 11h10v1h-10z"/></g>'};
+ITEMS.mug={z:'sit',tab:'decor',w:4,h:3.5,price:30,cls:'mg',art:'<g transform="scale(0.5)"><path fill="#b85a42" d="M1 0h5v1h-5zM1 1h1v1h-1zM5 1h1v1h-1z"/><path fill="#6b4226" d="M2 1h3v1h-3z"/><path fill="#e07a5f" d="M1 2h5v1h-5zM1 3h2v1h-2zM4 3h2v1h-2zM1 4h5v1h-5zM1 5h5v1h-5zM2 6h3v1h-3z"/><path fill="#c86a50" d="M6 2h2v1h-2zM7 3h1v1h-1zM7 4h1v1h-1zM6 5h2v1h-2z"/><path fill="#fbe3d8" d="M3 3h1v1h-1z"/></g>'+'<g class="stm" transform="translate(0 -2)"><g class="sw"><g transform="scale(0.5)"><path fill="#cbbfae" d="M2 1h1v1h-1zM3 2h1v1h-1zM2 3h1v1h-1z"/></g></g><g class="sw"><g transform="scale(0.5)"><path fill="#cbbfae" d="M4 0h1v1h-1zM5 1h1v1h-1zM4 2h1v1h-1z"/></g></g></g>'};
+ITEMS.hourglass={z:'sit',tab:'decor',w:5,h:5.5,price:40,cls:'hg',art:'<g class="hgb"><g transform="scale(0.5)"><path fill="#8a5f3c" d="M0 0h10v1h-10zM0 10h10v1h-10z"/><path fill="#6f8fa3" d="M1 1h1v1h-1zM8 1h1v1h-1zM1 2h1v1h-1zM8 2h1v1h-1zM2 3h1v1h-1zM7 3h1v1h-1zM3 4h1v1h-1zM6 4h1v1h-1zM3 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM8 7h1v1h-1zM1 8h1v1h-1zM8 8h1v1h-1zM1 9h1v1h-1zM8 9h1v1h-1z"/><path fill="#e3f3f9" d="M2 1h6v1h-6zM2 2h6v1h-6zM3 3h4v1h-4zM4 4h2v1h-2zM4 5h2v1h-2zM3 6h4v1h-4zM2 7h6v1h-6zM2 8h6v1h-6zM2 9h6v1h-6z"/></g><g class="hgs">'+HGS[4]+'</g></g>'};
+ITEMS.doll={z:'sit',tab:'decor',w:4,h:5,price:35,cls:'dl',art:'<g class="dlw"><g transform="scale(0.5)"><path fill="#4f7f95" d="M3 0h2v1h-2zM2 1h4v1h-4zM1 2h1v1h-1zM6 2h1v1h-1zM0 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM7 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM1 8h1v1h-1zM6 8h1v1h-1zM2 9h4v1h-4z"/><path fill="#fbefe0" d="M2 2h4v1h-4zM1 3h1v1h-1zM3 3h2v1h-2zM6 3h1v1h-1zM1 4h1v1h-1zM3 4h2v1h-2zM6 4h1v1h-1zM1 5h2v1h-2zM5 5h2v1h-2z"/><path fill="#2a1a12" d="M2 3h1v1h-1zM5 3h1v1h-1z"/><path fill="#f2a7bd" d="M2 4h1v1h-1zM5 4h1v1h-1z"/><path fill="#c2667a" d="M3 5h2v1h-2z"/><path fill="#7cb8d1" d="M1 6h6v1h-6zM1 7h2v1h-2zM4 7h3v1h-3zM2 8h4v1h-4z"/><path fill="#f6dc72" d="M3 7h1v1h-1z"/></g></g>'};
+ITEMS.desklamp={z:'sit',tab:'decor',w:5,h:7,price:45,cls:'lp',art:'<path class="lpg" d="M.4 1.75H3.4L4.2 7H-1.6Z" fill="#ffe17a" opacity=".28"/><g transform="scale(0.5)"><path fill="#5f9e8a" d="M2 0h4v1h-4zM1 1h6v1h-6zM0 2h7v1h-7z"/><path fill="#6b6560" d="M7 1h1v1h-1zM8 2h1v1h-1zM9 3h1v1h-1zM9 4h1v1h-1zM8 5h1v1h-1zM7 6h1v1h-1zM6 7h1v1h-1zM5 8h1v1h-1zM4 9h1v1h-1zM3 10h2v1h-2z"/><path fill="#d9d2c4" d="M1 3h5v1h-5z"/><path fill="#5f9e8a" d="M2 11h4v1h-4zM1 12h6v1h-6zM0 13h8v1h-8z"/></g><g class="lpo" transform="translate(0 1.5)"><g transform="scale(0.5)"><path fill="#ffe17a" d="M1 0h5v1h-5z"/></g></g>'};
+SHOP.decor.push('frame','mug','hourglass','doll','desklamp');SHOP.furn.push('beanbag');SHOP.toy.push('teaser','bubbles');
 
 /* ===== clothes: drawn on the pet's 14×8 grid ===== */
 /* Reference anchors the clothes are drawn against (clawd's grid). */
@@ -1235,6 +1252,9 @@ paw:{price:20,art:'<path fill="#e8a0ad" d="M3 1h1v1h-1zM7 1h1v1h-1zM1 4h1v1h-1zM
 /* 四葉草（13×13 格）：運勢面板的圖示、當天的籤筒、送的貼紙都用這張 */
 const CLOVER_ART='<path fill="#55a23f" d="M4 0h1v1h-1zM5 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM0 8h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1z"/><path fill="#8fd16f" d="M4 1h1v1h-1zM8 1h1v1h-1zM1 4h1v1h-1z"/><path fill="#3f7a33" d="M6 5h1v1h-1zM5 6h1v1h-1zM7 6h1v1h-1zM6 7h1v1h-1z"/><path fill="#2f5f27" d="M6 6h1v1h-1z"/><path fill="#4d7f33" d="M8 8h1v1h-1zM9 9h1v1h-1zM10 10h1v1h-1zM11 11h1v1h-1zM12 12h1v1h-1z"/>';
 /* 送的貼紙：gift:1 不在商店賣（遇到四葉草那天送一張） */
+/* 2026-12-09 稀有事件收集冊的圖示：11×11 像素格（四葉草用 CLOVER_ART，13×13） */
+const EVIC={meteor:'<path fill="#f2c13a" d="M3 3h1v1h-1zM3 4h1v1h-1zM0 5h5v1h-5zM1 6h2v1h-2zM4 6h1v1h-1zM2 7h3v1h-3zM1 8h2v1h-2zM4 8h2v1h-2zM1 9h1v1h-1zM5 9h1v1h-1z"/><path fill="#fff6c9" d="M3 6h1v1h-1z"/><path fill="#e9b949" d="M9 0h1v1h-1zM8 1h1v1h-1zM7 2h1v1h-1zM6 3h1v1h-1zM5 4h1v1h-1zM5 5h1v1h-1z"/><path fill="#f0cf7c" d="M9 1h1v1h-1zM8 2h1v1h-1zM7 3h1v1h-1zM6 4h1v1h-1z"/><path fill="#f5e0a8" d="M10 0h1v1h-1z"/>',petals:'<path fill="#d9829c" d="M4 0h1v1h-1zM6 0h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM1 2h3v1h-3zM7 2h3v1h-3zM0 3h1v1h-1zM3 3h1v1h-1zM7 3h1v1h-1zM10 3h1v1h-1zM0 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM1 7h1v1h-1zM5 7h1v1h-1zM9 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM2 9h2v1h-2zM7 9h2v1h-2z"/><path fill="#f6b3c6" d="M4 1h1v1h-1zM6 1h1v1h-1zM4 2h3v1h-3zM1 3h2v1h-2zM4 3h3v1h-3zM8 3h2v1h-2zM1 4h4v1h-4zM6 4h4v1h-4zM2 5h2v1h-2zM7 5h2v1h-2zM3 6h2v1h-2zM6 6h2v1h-2zM2 7h3v1h-3zM6 7h3v1h-3zM2 8h2v1h-2zM7 8h2v1h-2z"/><path fill="#f7d7e0" d="M5 4h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM5 6h1v1h-1z"/><path fill="#e2667f" d="M5 5h1v1h-1z"/>',gold:'<path fill="#e8b931" d="M2 2h1v1h-1zM8 2h1v1h-1zM3 3h5v1h-5zM2 4h2v1h-2zM5 4h4v1h-4zM1 5h9v1h-9zM1 6h2v1h-2zM4 6h3v1h-3zM8 6h2v1h-2zM1 7h9v1h-9zM1 8h9v1h-9z"/><path fill="#fff3b8" d="M4 4h1v1h-1z"/><path fill="#5a3a12" d="M3 6h1v1h-1zM7 6h1v1h-1z"/><path fill="#b8861a" d="M2 9h2v1h-2zM7 9h2v1h-2z"/><path fill="#f6dc72" d="M2 1h1v1h-1zM8 1h1v1h-1zM1 2h1v1h-1zM3 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1z"/>',rainbow:'<path fill="#e86a6a" d="M3 1h5v1h-5zM2 2h1v1h-1zM8 2h1v1h-1zM1 3h1v1h-1zM9 3h1v1h-1zM1 4h1v1h-1zM9 4h1v1h-1zM0 5h1v1h-1zM10 5h1v1h-1zM0 6h1v1h-1zM10 6h1v1h-1zM0 7h1v1h-1zM10 7h1v1h-1zM0 8h1v1h-1zM10 8h1v1h-1z"/><path fill="#f0a24a" d="M3 2h5v1h-5zM2 3h2v1h-2zM7 3h2v1h-2zM2 4h1v1h-1zM8 4h1v1h-1zM1 5h1v1h-1zM9 5h1v1h-1zM1 6h1v1h-1zM9 6h1v1h-1zM1 7h1v1h-1zM9 7h1v1h-1zM1 8h1v1h-1zM9 8h1v1h-1z"/><path fill="#f2d35a" d="M4 3h3v1h-3zM3 4h2v1h-2zM7 4h1v1h-1zM2 5h1v1h-1zM8 5h1v1h-1zM2 6h1v1h-1zM8 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM2 8h1v1h-1zM8 8h1v1h-1z"/><path fill="#7fc06a" d="M5 4h2v1h-2zM3 5h2v1h-2zM6 5h2v1h-2z"/>',butterfly:'<path fill="#c4642a" d="M1 1h2v1h-2zM8 1h2v1h-2zM0 2h1v1h-1zM3 2h1v1h-1zM7 2h1v1h-1zM10 2h1v1h-1zM0 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM1 5h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1z"/><path fill="#e8833a" d="M1 2h2v1h-2zM8 2h2v1h-2zM1 3h3v1h-3zM7 3h3v1h-3zM1 4h3v1h-3zM7 4h3v1h-3zM2 5h2v1h-2zM7 5h2v1h-2z"/><path fill="#c9a636" d="M2 6h2v1h-2zM7 6h2v1h-2zM1 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM2 9h2v1h-2zM7 9h2v1h-2z"/><path fill="#f1d063" d="M2 7h2v1h-2zM7 7h2v1h-2zM2 8h2v1h-2zM7 8h2v1h-2z"/><path fill="#3a2a2a" d="M5 2h1v1h-1zM5 3h1v1h-1zM5 4h1v1h-1zM5 5h1v1h-1zM5 6h1v1h-1zM5 7h1v1h-1z"/>',plane:'<path fill="#7f9cc0" d="M0 1h2v1h-2zM0 2h1v1h-1zM2 2h2v1h-2zM1 3h1v1h-1zM4 3h2v1h-2zM1 4h1v1h-1zM6 4h2v1h-2zM2 5h1v1h-1zM8 5h2v1h-2zM2 6h1v1h-1zM5 6h6v1h-6zM3 7h2v1h-2zM7 7h2v1h-2zM3 8h1v1h-1zM6 8h1v1h-1zM4 9h2v1h-2z"/><path fill="#ffffff" d="M1 2h1v1h-1zM2 3h2v1h-2zM2 4h4v1h-4zM3 5h5v1h-5zM3 6h2v1h-2zM5 7h2v1h-2zM4 8h2v1h-2z"/>'};
+STICKERS.sakura={price:0,gift:1,art:'<path fill="#d9829c" d="M6 0h2v1h-2zM9 0h2v1h-2zM5 1h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM4 2h1v1h-1zM11 2h1v1h-1zM3 3h1v1h-1zM11 3h1v1h-1zM2 4h1v1h-1zM10 4h1v1h-1zM2 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM9 6h1v1h-1zM1 7h1v1h-1zM8 7h1v1h-1zM1 8h1v1h-1zM7 8h1v1h-1zM1 9h1v1h-1zM5 9h2v1h-2zM2 10h3v1h-3z"/><path fill="#f6b3c6" d="M6 1h2v1h-2zM9 1h2v1h-2zM5 2h6v1h-6zM4 3h7v1h-7zM3 4h4v1h-4zM8 4h2v1h-2zM3 5h3v1h-3zM7 5h3v1h-3zM2 6h3v1h-3zM6 6h3v1h-3zM2 7h2v1h-2zM5 7h3v1h-3zM2 8h1v1h-1zM4 8h3v1h-3zM2 9h3v1h-3z"/><path fill="#fde3ea" d="M7 4h1v1h-1zM6 5h1v1h-1zM5 6h1v1h-1zM4 7h1v1h-1zM3 8h1v1h-1z"/>'};
 STICKERS.clover={price:0,gift:1,art:`<svg width="12" height="12" viewBox="-.5 -.5 14 14">${CLOVER_ART}</svg>`};
 SHOP.sticker=Object.keys(STICKERS).filter(k=>!STICKERS[k].gift);
 /* 已下架的貼紙：舊存檔買過的會退回金幣 */
@@ -1351,7 +1371,11 @@ function clampP(p){
   else{const lo=isPlank(p.item)?36:2,hi=isPlank(p.item)?F-44:F-h-8;p.y=Math.round(clampN(p.y,lo,hi))}
 }
 function furnTr(p){const it=ITEMS[p.item];return p.flip?`translate(${p.x+it.w*4} ${p.y}) scale(-4 4)`:`translate(${p.x} ${p.y}) scale(4)`}
-function furnG(p){const it=ITEMS[p.item];return `<g class="fi${p.item==='snackjar'?' jar':''}${it.ball?' kick':''}${it.cls?' '+it.cls:''}${p.held?' held':''}${p.item==='aircon'?' ac'+(p.on?' on':''):''}" data-u="${esc(p.u)}" transform="${furnTr(p)}">${it.art}<rect class="fhit" x="0" y="${p.item==='table'?-2:0}" width="${it.w}" height="${it.h+(p.item==='table'?2:0)}"/></g>`}
+/* 相框裡的寵物照片：p.pp 是照片上的寵物 id，找不到就用第一隻 */
+const frameDog=p=>S.pets.find(d=>d.id===p.pp)||S.pets[0];
+const FRAMEPH={frame:{x:.5,y:.5,w:5,h:5.5,s:.34,fy:6.05}};
+function framePet(p){const d=frameDog(p),F=FRAMEPH[p.item];if(!d||!F)return '';const q=SP(d.species),s=F.s;return `<svg class="pfp" x="${F.x}" y="${F.y}" width="${F.w}" height="${F.h}" viewBox="${F.x} ${F.y} ${F.w} ${F.h}" overflow="hidden"><g transform="translate(${(F.x+F.w/2-7*s).toFixed(3)} ${(F.fy-8.6*s).toFixed(3)}) scale(${s})">${outfitParts(d.species,d.outfit,true)}${q.body}${q.eyes.map(([x,y])=>`<rect fill="var(--e)" x="${x}" y="${y}" width="1" height="1.5"/>`).join('')}${outfitParts(d.species,d.outfit,false)}${q.top}${q.legA}</g><rect class="pfl" x="${F.x}" y="${F.y}" width="${F.w}" height="${F.h}" fill="#fff" opacity="0"/></svg>`}
+function furnG(p){const it=ITEMS[p.item];return `<g class="fi${p.item==='snackjar'?' jar':''}${it.ball?' kick':''}${it.cls?' '+it.cls:''}${p.held?' held':''}${p.item==='aircon'?' ac'+(p.on?' on':''):''}${p.item==='desklamp'&&p.on?' on':''}" data-u="${esc(p.u)}" transform="${furnTr(p)}">${it.art}${FRAMEPH[p.item]?framePet(p):''}<rect class="fhit" x="0" y="${p.item==='table'?-2:0}" width="${it.w}" height="${it.h+(p.item==='table'?2:0)}"/></g>`}
 let SURF=[];
 function computeSurfaces(){
   const {W,F}=room();SURF=[{x0:0,x1:W,y:F,floor:1}];
@@ -1495,7 +1519,7 @@ function arrive(p){
   if(g.kind==='greet'){const B=g.other;if(!B||BUSY.includes(B.mode)&&B.mode!=='jump'){p.goal=null;return false}const side=p.x<B.x?-1:1;g.spotX=clampN(B.x+PW/2+side*(PW-6),g.surf.x0+8,g.surf.x1-8)}
   if(g.kind==='kick'){const b=S.placed.find(x=>x.u===g.u);if(!b){p.goal=null;return false}
     const bc=b.x+8,mate=g.surf.floor?home().find(q=>q!==p&&!BUSY.includes(q.mode)&&supportOf(q)?.floor&&Math.abs(q.x+PW/2-bc)>40):null;g.passTo=mate||null;
-    const dir=mate?(Math.sign(mate.x+PW/2-bc)||1):(Math.sign(bc-(p.x+PW/2))||1);g.spotX=clampN(bc-dir*(PW/2+3),Math.max(PW/2,g.surf.x0+4),Math.min(room().W-PW/2,g.surf.x1-4));g.dir=dir}
+    const RW=room().W,dir=mate?(Math.sign(mate.x+PW/2-bc)||1):bc<PW+4?1:bc>RW-PW-4?-1:(Math.sign(bc-(p.x+PW/2))||1);g.spotX=clampN(bc-dir*(PW/2+3),Math.max(PW/2,g.surf.x0+4),Math.min(room().W-PW/2,g.surf.x1-4));g.dir=dir}
   const cx=p.x+PW/2;
   if(Math.abs(cx-g.spotX)>3&&(g.tries=(g.tries||0)+1)<5){p.mode='walk';p.tx=g.spotX-PW/2;return true}
   p.goal=null;startAction(p,g);return true;
@@ -1583,7 +1607,7 @@ function updateBalls(dt){
   const {W}=room();
   for(const b of S.placed){if(b.held||(!b.vx&&b.vy==null))continue;const def=ITEMS[b.item],w=def.w*4,h=def.h*4;
     b.x+=(b.vx||0)*dt;
-    if(b.x<0){b.x=0;b.vx=-(b.vx||0)*.6}if(b.x>W-w){b.x=W-w;b.vx=-(b.vx||0)*.6}
+    if(b.x<0){b.x=0;b.vx=-(b.vx||0)*.75}if(b.x>W-w){b.x=W-w;b.vx=-(b.vx||0)*.75}
     if(b.vy!=null){if(b.y<0&&b.vy<0){b.y=0;b.vy=0}const by=b.y+h;b.vy+=GRAV*dt;const ny=b.y+b.vy*dt,cx=b.x+w/2;let land=null;
       for(const sf of SURF)if(cx>=sf.x0&&cx<=sf.x1&&sf.y>=by-.5&&sf.y<=ny+h&&(land==null||sf.y<land))land=sf.y;
       if(land!=null){b.y=land-h;b.vy=null;b.vx=(b.vx||0)*.6}else b.y=ny}
@@ -1762,12 +1786,12 @@ function runEvent(k){
   }else if(k==='clover'){
     const g=$('#giver');g.innerHTML=giverArt(pick(SPECIES_ORDER));restart(g,'run');override={el:g};follow();
     setTimeout(()=>{S.cloverDate=today();if(hasToday()){const f=S.fortune;f.cfx=f.lv>0&&f.sp==null?1:2;if(f.cfx===1)f.olv=f.lv;f.lv=0;f.clover=true}
-      if(!(S.stk&&S.stk.clover)){(S.stk=S.stk||{}).clover=1;toastQ(t('stkGiftClover'))}save();renderFortBtn()},4200);
+      evGift('clover');save();renderFortBtn()},4200);
   }else if(k==='rainbow'){
     restart($('#rainbow'),'go');override={up:true};lookAll();
     setTimeout(()=>home().forEach(p=>react(p,'jump')),1600);setTimeout(()=>home().forEach(p=>react(p,'jump')),3800);
   }else if(k==='petals'){
-    restart($('#petals'),'go');override={up:true};lookAll();
+    restart($('#petals'),'go');override={up:true};lookAll();setTimeout(()=>{if(evGift('petals'))save()},4000);
   }else if(k==='butterfly'){
     const g=$('#butter'),{W}=room(),t0=performance.now();g.setAttribute('visibility','visible');override={el:g};
     const fly=now=>{const u=(now-t0)/8000;if(u>=1||!busy){g.setAttribute('visibility','hidden');return}const x=-14+(W+28)*u,y=46+26*Math.sin(u*Math.PI*5)+12*Math.sin(u*Math.PI*13);g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(3)`);lookAll();requestAnimationFrame(fly)};requestAnimationFrame(fly);
@@ -1793,9 +1817,13 @@ window.__cn=runEvent;window.__pt=()=>({PETS,SURF,startStep,pathTo,supportOf,goTo
 /* ---------- sticker + collection ---------- */
 const stk=$('#stk');
 function renderSticker(){stk.hidden=!S.sticker}
+/* 收集冊圖示（EVIC）與送貼紙的事件（遇到時送一次；之前就遇過的人打開 App 時補送） */
+const evIcon=k=>k==='clover'?`<svg viewBox="-.5 -.5 14 14" shape-rendering="crispEdges">${CLOVER_ART}</svg>`:`<svg viewBox="0 0 11 11" shape-rendering="crispEdges">${EVIC[k]||''}</svg>`;
+const EVGIFT={clover:'clover',petals:'sakura'},GIFTTX={clover:'stkGiftClover',sakura:'stkGiftSakura'};
+function evGift(k){const id=EVGIFT[k];if(!id||(S.stk&&S.stk[id]))return false;(S.stk=S.stk||{})[id]=1;toastQ(t(GIFTTX[id]));return true}
 function showBook(){
   const n=ORDER.filter(k=>S.found[k]).length;
-  openPanel(head(t('bookTitle',{n,m:ORDER.length}))+`<ul class="bk">${ORDER.map(k=>{const f=S.found[k],E=EV[k].k;return f?`<li><span class="ic"><svg viewBox="0 0 3 3"><path fill="${EV[k].c}" d="${STAR}"/></svg></span><span><b>${t('ev'+E+'N')}</b><p>${t('ev'+E+'D')}</p><p>${t('firstMet',{d:md(f.first),c:f.count})}</p></span></li>`:`<li><span class="ic">?</span><span><b>？？？</b><p>${t('unknownEv')}</p></span></li>`}).join('')}</ul><small>${t('bookNote')}</small>`,'book');
+  openPanel(head(t('bookTitle',{n,m:ORDER.length}))+`<ul class="bk">${ORDER.map(k=>{const f=S.found[k],E=EV[k].k;const g=EVGIFT[k];return f?`<li><span class="ic">${evIcon(k)}</span><span><b>${t('ev'+E+'N')}</b><p>${t('ev'+E+'D')}</p><p>${t('firstMet',{d:md(f.first),c:f.count})}</p>${g?`<p class="bkg">${stkSVG(g)}<span>${t('bookGift',{s:t('stk_'+g)})}</span></p>`:''}</span></li>`:`<li><span class="ic">?</span><span><b>？？？</b><p>${t('unknownEv')}</p></span></li>`}).join('')}</ul><small>${t('bookNote')}</small>`,'book');
 }
 stk.onclick=()=>{S.sticker=false;save();renderSticker();showBook()};
 
@@ -1803,7 +1831,7 @@ stk.onclick=()=>{S.sticker=false;save();renderSticker();showBook()};
 let shopTab='decor',buyQ=null;
 const ownedN=id=>WEAR[id]?(S.wardrobe[id]||0)+S.pets.filter(d=>Object.values(d.outfit||{}).includes(id)).length:(S.inv[id]||0)+S.placed.filter(p=>p.item===id).length;
 const wv=id=>`<svg viewBox="-1 -4.5 16 13" aria-hidden="true">${WEAR[id].back?WEAR[id].art:''}<g opacity=".35">${body()}<use href="#leg4"/></g>${WEAR[id].back?'':WEAR[id].art}</svg>`;
-const pv=id=>{const it=ITEMS[id],m=Math.max(it.w,it.h)+2;return `<svg viewBox="${(it.w-m)/2} ${(it.h-m)/2-(id==='table'?1:0)} ${m} ${m}" aria-hidden="true">${it.art}</svg>`};
+const pv=id=>{const it=ITEMS[id],m=Math.max(it.w,it.h)+2;return `<svg viewBox="${(it.w-m)/2} ${(it.h-m)/2-(id==='table'?1:0)} ${m} ${m}" aria-hidden="true">${it.art}${FRAMEPH[id]?framePet({item:id}):''}</svg>`};
 /* 商店分頁的單色圖示（跟便條按鈕同一種畫法）：裝飾＝掛畫、家具＝抽屜櫃、互動＝球、衣服＝T恤、貼紙＝星星、房間＝油漆滾筒 */
 const shopI=d=>`<svg viewBox="0 0 12 12" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const SHOPIC={decor:shopI('<rect x="1.5" y="2" width="9" height="8" rx=".6"/><path d="M2.6 9l2.4-2.8 1.9 1.8 1.2-1.2L9.4 9"/><circle cx="8" cy="4.3" r=".8"/>'),
@@ -2044,6 +2072,7 @@ scene.addEventListener('pointerup',endDrag);scene.addEventListener('pointercance
 
 /* ---------- to-do list ---------- */
 const MEMOMAX=3;
+const NMV=['<svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>','<svg viewBox="0 0 12 12" width="13" height="13" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'];
 const ICON={paper:'<svg viewBox="0 0 10 13" aria-hidden="true"><path d="M1 1h6l2 2v9H1z" fill="#fff2a8" stroke="#b08900" stroke-width=".9" stroke-linejoin="round"/><path d="M3 5h4M3 7h4M3 9h2.5" stroke="#c9a227" stroke-width=".8"/></svg>',pin:'<svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M4.2 1.5h3.6l-.5 3.2 1.9 1.8H2.8l1.9-1.8z M6 6.5v4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></svg>',memo:'<svg viewBox="0 0 12 12" width="16" height="16" aria-hidden="true"><path d="M2 1.5h5.8l2.7 2.7v6.3H2z M7.8 1.5v2.7h2.7" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M4 6.6h4.2M4 8.5h3" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>',
  box:'<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="2.5" width="15" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path class="tick" d="M6 10.5l2.8 2.8L14.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  pen:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 13.6V16h2.4l7.8-7.8-2.4-2.4zM12.9 4.7l2.4 2.4 1-1a1.2 1.2 0 000-1.7l-.7-.7a1.2 1.2 0 00-1.7 0z" fill="currentColor"/></svg>',
@@ -2128,13 +2157,18 @@ function renderTodos(){
   em.textContent=open.length?'':S.todos.some(x=>!x.done)?(S.filter==='all'?'':t('emptyCat')):(done.length?t('emptyDone'):t('emptyNew'));
   if(!open.length&&!S.todos.some(x=>!x.done)&&window.__pr)em.innerHTML=emptyHTML();
   em.hidden=!em.textContent;
-  const dt=$('#doneT');dt.hidden=!done.length;dt.textContent=t('doneHd',{n:done.length})+' '+(S.doneOpen?'▴':'▾');dt.setAttribute('aria-expanded',S.doneOpen);
+  const dt=$('#doneT');$('#doneR').hidden=!done.length;const dx=$('#doneX');dx.textContent=t('doneClr');dx.dataset.tip=t('doneClrTip',{n:done.length});dx.setAttribute('aria-label',t('doneClrTip',{n:done.length}));dt.textContent=t('doneHd',{n:done.length})+' '+(S.doneOpen?'▴':'▾');dt.setAttribute('aria-expanded',S.doneOpen);
   const dl=$('#doneL');dl.hidden=!S.doneOpen||!done.length;dl.innerHTML=S.doneOpen?done.map(itemHTML).join(''):'';
   const ef=$('.ed-f');if(ef&&!ef._tw){ef._tw=1;tmWire(ef.due,ef.tm,ef.tc)}
   const f=$('.ed-f input[name=text]');if(f&&!document.activeElement?.closest('.ed-f')){f.focus();f.setSelectionRange(f.value.length,f.value.length)}
   renderHint();
 }
 $('#doneT').onclick=()=>{S.doneOpen=!S.doneOpen;save();renderTodos()};
+/* 一鍵清除已完成：只清目前分類看得到的；夾在上面的便條一起清；金幣不扣；可以復原 */
+$('#doneX').onclick=()=>{const gone=S.todos.map((x,i)=>[x,i]).filter(([x])=>x.done&&inFilter(x));if(!gone.length)return;
+  for(const [x] of gone){closeMemos(x);if(editing===x.id)editing=null}
+  S.todos=S.todos.filter(x=>!(x.done&&inFilter(x)));save();renderTodos();if(!pn.hidden&&pn.dataset.v==='notes')showNotes();
+  showSnack(t('doneClred',{n:gone.length}),()=>{for(const [x,i] of gone)S.todos.splice(Math.min(i,S.todos.length),0,x);save();renderTodos()})};
 $('#chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f==='__mg')return showCats();if(b.dataset.f==='__nt')return showNotes();S.filter=b.dataset.f;save();renderAddCats();renderTodos()};
 $('#list').addEventListener('click',e=>{
   if(e.target.closest('.cn')){editing=null;renderTodos();return}
@@ -2264,7 +2298,7 @@ $('#fileIn').onchange=async e=>{
     const v=d.data,cid=x=>String(x??'').replace(/[^\w-]/g,'').slice(0,40);
     S.cats=v.cats.filter(c=>c&&c.id&&typeof c.name==='string').map((c,i)=>({id:cid(c.id),name:c.name.slice(0,20),color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:PALETTE[i%PALETTE.length]}));
     S.todos=v.todos.filter(x=>x&&x.id&&typeof x.text==='string').map(x=>({id:cid(x.id),text:x.text.slice(0,200),cat:x.cat?cid(x.cat):null,due:/^\d{4}-\d{2}-\d{2}$/.test(x.due||'')?x.due:'',...(okTm(x.dueT)&&/^\d{4}-\d{2}-\d{2}$/.test(x.due||'')?{dueT:x.dueT}:{}),created:+x.created||Date.now(),done:x.done?+x.done||Date.now():null,...(x.done&&+x.coin?{coin:+x.coin}:{}),...(x.done&&x.ot?{ot:1}:{}),...memosIn(x)}));
-    if(Array.isArray(v.notes))S.notes=v.notes.filter(n=>n&&typeof n.text==='string'&&n.text.trim()).map(n=>({id:cid(n.id)||uid(),text:n.text.slice(0,4000),created:+n.created||Date.now(),updated:+n.updated||+n.created||Date.now(),pin:!!n.pin,...(stIn(n.st).length?{st:stIn(n.st)}:{})}));
+    if(Array.isArray(v.notes))S.notes=v.notes.filter(n=>n&&typeof n.text==='string'&&n.text.trim()).map(n=>({id:cid(n.id)||uid(),text:n.text.slice(0,4000),created:+n.created||Date.now(),updated:+n.updated||+n.created||Date.now(),pin:!!n.pin,...(n.pin&&Number.isFinite(+n.po)&&n.po!==null?{po:+n.po}:{}),...(stIn(n.st).length?{st:stIn(n.st)}:{})}));
     if([0,1,3,7,14,30].includes(v.noteDays))S.noteDays=v.noteDays;
     if(v.stk&&typeof v.stk==='object'){S.stk={};for(const k in v.stk)if(STICKERS[k])S.stk[k]=1}
     if(v.calSt&&typeof v.calSt==='object'){S.calSt={};for(const k in v.calSt)if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&STICKERS[v.calSt[k]])S.calSt[k]=v.calSt[k]}
@@ -2275,7 +2309,7 @@ $('#fileIn').onchange=async e=>{
     if(v.fortune&&typeof v.fortune.lv==='number')S.fortune=v.fortune;if(v.cloverDate)S.cloverDate=String(v.cloverDate).slice(0,10);
     if(typeof v.coins==='number')S.coins=Math.round(v.coins);
     S.inv={};if(v.inv&&typeof v.inv==='object')for(const k in v.inv)if(ITEMS[k]&&+v.inv[k]>0)S.inv[k]=Math.floor(+v.inv[k]);
-    if(Array.isArray(v.placed))S.placed=v.placed.filter(p=>p&&ITEMS[p.item]).map(p=>({u:cid(p.u)||uid(),item:p.item,x:+p.x||0,y:+p.y||0,flip:!!p.flip,...(p.on?{on:1}:{})}));
+    if(Array.isArray(v.placed))S.placed=v.placed.filter(p=>p&&ITEMS[p.item]).map(p=>({u:cid(p.u)||uid(),item:p.item,x:+p.x||0,y:+p.y||0,flip:!!p.flip,...(p.on?{on:1}:{}),...(p.pp?{pp:String(p.pp).slice(0,60)}:{})}));
     if(Array.isArray(v.rooms))S.rooms=v.rooms.filter(k=>ROOMS[k]);if(!S.rooms.includes('s'))S.rooms.unshift('s');
     S.room=ROOMS[v.room]&&S.rooms.includes(v.room)?v.room:'s';
     if(Array.isArray(v.pets)&&v.pets.length)S.pets=v.pets.slice(0,MAXPETS).map((d,i)=>{const o={};if(d&&d.outfit)for(const sl of['head','face','neck']){const w=d.outfit[sl];if(WEAR[w]&&WEAR[w].slot===sl)o[sl]=w}return{id:cid(d&&d.id)||uid(),name:typeof d?.name==='string'&&d.name.trim()?d.name.slice(0,12):PETNAMES[li()][i],x:+d?.x||60,y:+d?.y||0,outfit:o,species:SPECIES[d?.species]?d.species:'clawd',away:d?.away?{since:+d.away.since||Date.now(),place:Math.min(RENT.length-1,Math.max(0,+d.away.place||0))}:null,out:d?.out&&+d.out.until?{since:+d.out.since||Date.now(),until:+d.out.until}:null}});
@@ -2298,6 +2332,9 @@ const noteEl=$('#note'),nDesk=$('#nDesk'),nBar=$('#nBar');let openIds=[],npos={}
 const isOldNote=n=>!n.pin&&S.noteDays>0&&Date.now()-n.updated>S.noteDays*864e5;
 const noteCount=()=>S.notes.filter(n=>n.text.trim()).length;
 const noteById=id=>S.notes.find(n=>n.id===id);
+/* 釘選便條的順序：n.po 小的在上；剛釘選、還沒有 po 的排最上面（照最近更新） */
+function pinNorm(){const P=S.notes.filter(n=>n.pin),has=P.filter(n=>n.po!=null).sort((a,b)=>a.po-b.po),no=P.filter(n=>n.po==null).sort((a,b)=>b.updated-a.updated),L=no.concat(has);L.forEach((n,i)=>n.po=i);for(const n of S.notes)if(!n.pin)delete n.po;return L}
+const notesSorted=L=>{const P=pinNorm().filter(n=>L.includes(n));return P.concat(L.filter(n=>!n.pin).sort((p,q)=>q.updated-p.updated))};
 const mnote=()=>root.classList.contains('mnote');
 const canWin=()=>overlay&&D&&D.window;
 function memoFind(mid){for(const x of S.todos){const m=(x.memos||[]).find(q=>q.id===mid);if(m)return {m,x}}return null}
@@ -2321,9 +2358,13 @@ function cardHTML(cid){if(cid===NLIST)return listHTML();const e=entry(cid);if(!e
 /* 收合狀態用的「便條夾」小卡：列出現有便條，點了就打開 */
 const NLIST='@list';
 /* 夾在待辦上的便條（還沒打開的），照待辦分組；沒完成的待辦排前面 */
+function closeMemos(x){for(const m of x.memos||[])if(openIds.includes('m:'+m.id))closeCard('m:'+m.id)}
 function memoGroups(){return S.todos.filter(x=>!x.done).concat(S.todos.filter(x=>x.done)).map(x=>[x,(x.memos||[]).filter(m=>m.text.trim()&&!openIds.includes('m:'+m.id))]).filter(g=>g[1].length)}
-function listHTML(){const G=memoGroups(),by=(p,q)=>(q.pin-p.pin)||(q.updated-p.updated),L=S.notes.filter(n=>n.text.trim()&&!openIds.includes(n.id)).sort(by);
-  return `<div class="ncard nlist" data-id="${NLIST}"><div class="nhd"><span class="ntm">${t('noteBoxT')}</span><button type="button" data-c="x" class="tipD" aria-label="${t('noteAway')}" data-tip="${t('noteAway')}">×</button></div><div class="nll"><button type="button" class="nln" data-c="lnew">${t('noteNewBtn')}</button>${L.map(n=>`<button type="button" data-nid="${esc(n.id)}"><b>${esc(n.text.trim().split('\n')[0].slice(0,60))}</b><i>${n.pin?ICON.pin:''}${stamp(n.updated)}</i></button>`).join('')}${G.length?`<h4 class="nlh">${t('noteListMemo')}</h4>${G.map(([x,ms])=>`<div class="nlg"><div class="nlt"><span title="${esc(x.text)}">${esc(x.text)}</span>${ms.length>1?`<button type="button" data-mall="${esc(x.id)}">${t('noteOpenAll')}</button>`:''}</div>${ms.map(m=>`<button type="button" data-mid="${esc(m.id)}"><b>${esc(m.text.trim().split('\n')[0].slice(0,60))}</b><i>${stamp(m.updated||m.created)}</i></button>`).join('')}</div>`).join('')}`:''}</div><i class="nrs" aria-hidden="true"></i></div>`}
+let nlDone=false;
+const grpHTML=([x,ms])=>`<div class="nlg"><div class="nlt"><span title="${esc(x.text)}">${esc(x.text)}</span>${ms.length>1?`<button type="button" data-mall="${esc(x.id)}">${t('noteOpenAll')}</button>`:''}</div>${ms.map(m=>`<button type="button" data-mid="${esc(m.id)}"><b>${esc(m.text.trim().split('\n')[0].slice(0,60))}</b><i>${stamp(m.updated||m.created)}</i></button>`).join('')}</div>`;
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('.nld'))nlDone=e.target.open},true);
+function listHTML(){const GA=memoGroups(),G=GA.filter(g=>!g[0].done),GD=GA.filter(g=>g[0].done),L=notesSorted(S.notes.filter(n=>n.text.trim()&&!openIds.includes(n.id)));
+  return `<div class="ncard nlist" data-id="${NLIST}"><div class="nhd"><span class="ntm">${t('noteBoxT')}</span><button type="button" data-c="x" class="tipD" aria-label="${t('noteAway')}" data-tip="${t('noteAway')}">×</button></div><div class="nll"><button type="button" class="nln" data-c="lnew">${t('noteNewBtn')}</button>${L.map(n=>`<button type="button" data-nid="${esc(n.id)}"><b>${esc(n.text.trim().split('\n')[0].slice(0,60))}</b><i>${n.pin?ICON.pin:''}${stamp(n.updated)}</i></button>`).join('')}${G.length?`<h4 class="nlh">${t('noteListMemo')}</h4>${G.map(grpHTML).join('')}`:''}${GD.length?`<details class="nld"${nlDone?' open':''}><summary>${t('noteListDone',{n:GD.reduce((a,g)=>a+g[1].length,0)})}</summary>${GD.map(grpHTML).join('')}</details>`:''}</div><i class="nrs" aria-hidden="true"></i></div>`}
 function openNoteList(){openNote(NLIST)}
 function renderBar(){
   /* 分頁號碼固定照打開的順序（openIds 是疊放順序，最上面的在最後） */
@@ -2427,7 +2468,7 @@ nDesk.addEventListener('click',e=>{
     if(a==='mback'){x.memos.splice(k,1);if(!x.memos.length)delete x.memos;const n={id:uid(),text:o.text,created:o.created||Date.now(),updated:Date.now(),pin:false,...(o.st&&o.st.length?{st:o.st}:{})};S.notes.unshift(n);save();renderTodos();closeCard(cid);openNote(n.id);return}
     if(a==='mdel'){x.memos.splice(k,1);if(!x.memos.length)delete x.memos;const tid=tossNote({id:o.id,text:o.text,created:o.created||Date.now(),updated:Date.now(),pin:false,...(o.st&&o.st.length?{st:o.st}:{})});save();renderTodos();closeCard(cid);showUndo(t('noteTossed'),()=>{untoss(tid);(x.memos=x.memos||[]).splice(Math.min(k,x.memos.length),0,o);save();renderTodos()});return}
     return}
-  if(a==='pin'){o.pin=!o.pin;o.updated=Date.now();save();b.setAttribute('aria-pressed',o.pin);return}
+  if(a==='pin'){o.pin=!o.pin;delete o.po;o.updated=Date.now();save();b.setAttribute('aria-pressed',o.pin);return}
   if(a==='del'){if(!txt){closeCard(cid);return}const i=S.notes.indexOf(o);S.notes.splice(i,1);const tid=tossNote(o);closeCard(cid);if(!pn.hidden&&pn.dataset.v==='notes')showNotes();
     showUndo(t('noteTossed'),()=>{untoss(tid);S.notes.splice(Math.min(i,S.notes.length),0,o);save();renderNoteBadge();if(!pn.hidden&&pn.dataset.v==='notes')showNotes()});return}
   if(!txt){c.querySelector('textarea').focus();return}
@@ -2444,10 +2485,11 @@ nBar.onclick=e=>{const tb=e.target.closest('[data-tab]');if(tb){front(tb.dataset
 addEventListener('resize',()=>{if(!noteEl.hidden)layoutCards()});
 /* 有便條時先打開便條夾（裡面有「＋ 新便條」），沒有便條才直接拿新的 */
 $('#bNote').onclick=()=>{if(!noteCount())return openNote();if(!pn.hidden&&pn.dataset.v==='notes')return closePanel();if(noteEl.hidden)showNotes();else closeNotes(()=>showNotes())};
-$('#miniN').onclick=()=>noteCount()||memoGroups().length?openNoteList():openNote();
+$('#miniN').onclick=()=>noteCount()||memoGroups().some(g=>!g[0].done)?openNoteList():openNote();
 function showNotes(){
-  const live=S.notes.filter(n=>n.text.trim()&&!openIds.includes(n.id)),card=n=>`<div class="nc"><button type="button" class="nb" data-nid="${esc(n.id)}"><b>${esc(n.text.trim())}</b><i>${stamp(n.updated)}</i></button><button type="button" class="np" data-pin="${esc(n.id)}" aria-pressed="${!!n.pin}" aria-label="${t('notePin')}" title="${t('notePin')}">${ICON.pin}</button></div>`;
-  const by=(p,q)=>q.updated-p.updated,pins=live.filter(n=>n.pin).sort(by),fresh=live.filter(n=>!n.pin&&!isOldNote(n)).sort(by),old=live.filter(isOldNote).sort(by);
+  const live=S.notes.filter(n=>n.text.trim()&&!openIds.includes(n.id)),by=(p,q)=>q.updated-p.updated,pins=pinNorm().filter(n=>live.includes(n)),fresh=live.filter(n=>!n.pin&&!isOldNote(n)).sort(by),old=live.filter(isOldNote).sort(by);
+  const mv=n=>{const i=pins.indexOf(n);return i<0||pins.length<2?'':`<span class="nmv"><button type="button" data-mv="${esc(n.id)}" data-d="-1" aria-label="${t('pinUp')}" title="${t('pinUp')}"${i?'':' disabled'}>${NMV[0]}</button><button type="button" data-mv="${esc(n.id)}" data-d="1" aria-label="${t('pinDown')}" title="${t('pinDown')}"${i<pins.length-1?'':' disabled'}>${NMV[1]}</button></span>`};
+  const card=n=>`<div class="nc"><button type="button" class="nb" data-nid="${esc(n.id)}"><b>${esc(n.text.trim())}</b><i>${stamp(n.updated)}</i></button>${mv(n)}<button type="button" class="np" data-pin="${esc(n.id)}" aria-pressed="${!!n.pin}" aria-label="${t('notePin')}" title="${t('notePin')}">${ICON.pin}</button></div>`;
   openPanel(`<h2><span>${t('noteBoxT')}</span><button type="button" data-nnew>${t('noteNewBtn')}</button><button type="button" data-close>${t('doneBtn')}</button></h2>`+
     (pins.length+fresh.length?`<div class="notes">${pins.concat(fresh).map(card).join('')}</div>`:`<p>${t('notesEmpty')}</p>`)+
     (old.length?`<details class="nold"><summary>${t('noteOld',{n:old.length})}</summary><div class="notes">${old.map(card).join('')}</div></details>`:'')+
@@ -2456,7 +2498,8 @@ function showNotes(){
 pn.addEventListener('click',e=>{
   if(pn.dataset.v!=='notes')return;
   if(e.target.closest('[data-nnew]')){openNote();return}
-  const p=e.target.closest('[data-pin]');if(p){const n=noteById(p.dataset.pin);if(n){n.pin=!n.pin;n.updated=Date.now();save();showNotes()}return}
+  const p=e.target.closest('[data-pin]');if(p){const n=noteById(p.dataset.pin);if(n){n.pin=!n.pin;delete n.po;n.updated=Date.now();save();showNotes()}return}
+  const m=e.target.closest('[data-mv]');if(m){const n=noteById(m.dataset.mv),V=pinNorm().filter(x=>x.text.trim()&&!openIds.includes(x.id)),i=V.indexOf(n),j=V[i+(+m.dataset.d)];if(n&&j){[n.po,j.po]=[j.po,n.po];save();showNotes();pn.querySelector(`[data-mv="${CSS.escape(n.id)}"][data-d="${m.dataset.d}"]:not([disabled])`)?.focus()}return}
   const o=e.target.closest('[data-nid]');if(o)openNote(o.dataset.nid);
 });
 function renderND(){$('#selND').innerHTML=[1,3,7,14,30,0].map(d=>`<option value="${d}"${d===S.noteDays?' selected':''}>${d?t('nDays',{n:d}):t('nNever')}</option>`).join('')}
@@ -2988,9 +3031,9 @@ trPop.addEventListener('click',e=>{const b=e.target.closest('[data-tb]'),d=e.tar
 document.addEventListener('pointerdown',e=>{if(!trPop.hidden&&!trPop.contains(e.target)&&!e.target.closest('#paperL'))trClose()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!trPop.hidden)trClose()});
 /* 寵物偶爾踢一下地上的紙球（只踢單顆的） */
-function paperGoal(p){const singles=paperGroups().filter(g=>g.items.length===1&&!g.a.y&&!g.a.vx);if(!singles.length)return false;const g=pick(singles),{W}=room(),cx=g.a.x+PBW/2,side=p.x+PW/2<cx?-1:1;
+function paperGoal(p){const singles=paperGroups().filter(g=>g.items.length===1&&!g.a.y&&!g.a.vx);if(!singles.length)return false;const g=pick(singles),{W}=room(),cx=g.a.x+PBW/2,side=cx<PW+4?-1:cx>W-PW-4?1:p.x+PW/2<cx?-1:1;
   return goTo(p,SURF[0],clampN(cx+side*(PW/2+2),PW/2,W-PW/2),{kind:'pkick',tid:g.a.id})}
-function paperKick(p,g){const e=S.trash.find(x=>x.id===g.tid);if(!e||e.held||e.fly||e.y)return setMode(p,'idle',1);const dir=Math.sign(e.x+PBW/2-(p.x+PW/2))||1;p.face=dir;react(p,'jump');e.vx=dir*(60+Math.random()*70);trClose();setMode(p,'idle',1.2)}
+function paperKick(p,g){const e=S.trash.find(x=>x.id===g.tid);if(!e||e.held||e.fly||e.y)return setMode(p,'idle',1);const {W}=room(),ec=e.x+PBW/2,dir=ec<PW+4?1:ec>W-PW-4?-1:(Math.sign(ec-(p.x+PW/2))||1);p.face=dir;react(p,'jump');e.vx=dir*(60+Math.random()*70);trClose();setMode(p,'idle',1.2)}
 function paperSurf(cx,y){let best=null;for(const sf of SURF)if(Math.abs(sf.y-y)<1.6&&cx>=sf.x0-1&&cx<=sf.x1+1&&(!best||sf.y<best.y))best=sf;return best}
 function updatePaper(dt){const {W,F}=room();let moved=false;
   for(const e of S.trash){if(e.held)continue;
@@ -2999,7 +3042,7 @@ function updatePaper(dt){const {W,F}=room();let moved=false;
       if(land!=null){e.fly=false;e.x=e.fx;if(land<F-.5)e.y=land;else delete e.y;e.vx=e.vx*.5;delete e.vy;delete e.fx;delete e.fy;moved=true}else{e.fy=ny;const g=$(`#paperL [data-tid="${CSS.escape(e.id)}"]`);if(g)g.setAttribute('transform',`translate(${e.fx.toFixed(1)} ${e.fy.toFixed(1)})`)}
       continue}
     if(!e.vx)continue;e.x+=e.vx*dt;const sg=Math.sign(e.vx);e.vx-=sg*160*dt;if(Math.sign(e.vx)!==sg)e.vx=0;
-    if(e.x<2){e.x=2;e.vx=-e.vx*.5}if(e.x>W-PBW-2){e.x=W-PBW-2;e.vx=-e.vx*.5}
+    if(e.x<2){e.x=2;e.vx=-e.vx*.75}if(e.x>W-PBW-2){e.x=W-PBW-2;e.vx=-e.vx*.75}
     if(e.y&&!paperSurf(e.x+PBW/2,e.y)){e.fly=true;e.fx=e.x;e.fy=e.y-PBH;e.vy=0;delete e.y;moved=true;continue}
     const g=$(`#paperL [data-tid="${CSS.escape(e.id)}"]`);if(g)g.setAttribute('transform',`translate(${e.x.toFixed(1)} ${(e.y||F)-PBH})`);if(!e.vx){delete e.vx;e.x=Math.round(e.x);save()}}
   if(moved){renderPaper();save()}}
@@ -3255,18 +3298,17 @@ function bubStep(ts){const now=Date.now(),dt=Math.min(.05,(ts-(bubLT||ts))/1000)
   if(Object.keys(bubOn).length||BUBS.length)bubT=requestAnimationFrame(bubStep);else{bubT=0;bubLT=0}}
 /* 小彩蛋：點留言板會晃一下、打開便條夾（商店和說明都不寫，讓使用者自己發現） */
 $('#wallL').addEventListener('click',e=>{if(deco||root.classList.contains('dress'))return;const g=e.target.closest('.fi.ck');if(!g)return;restart(g,'wig');setTimeout(()=>showNotes(),260)});
-$('#floorL').addEventListener('click',e=>{if(deco||root.classList.contains('dress'))return;const g=e.target.closest('.fi.bb');if(!g)return;const it=S.placed.find(x=>x.u===g.dataset.u);if(it)bubToggle(it)});
+$('#floorL').addEventListener('click',e=>{if(deco||root.classList.contains('dress'))return;if(smallTap(e))return;const f=e.target.closest('.fi.pf');if(f){const it=S.placed.find(x=>x.u===f.dataset.u);if(!it||S.pets.length<2)return;const i=S.pets.indexOf(frameDog(it));it.pp=S.pets[(i+1)%S.pets.length].id;save();const o=f.querySelector('.pfp');if(o){o.outerHTML=framePet(it);restart(f.querySelector('.pfl'),'go')}return}const g=e.target.closest('.fi.bb');if(!g)return;const it=S.placed.find(x=>x.u===g.dataset.u);if(it)bubToggle(it)});
 /* ---------- 便條探頭討拍（2026-12-08） ---------- */
 /* 便條開著時，每 1～3 分鐘最多一次：寵物從某張便條上緣探頭 5 秒；打字中不出現（停手 4 秒後才會）。
    一半機率手上拿著一張買過的貼紙：點牠就貼到那張便條上（文字下面、位置隨機）；沒拿貼紙就冒愛心。
    收合成便條（mnote）時沒有上緣可以探頭，改由右下角那隻小寵物跳起來舉著貼紙。⋯ 選單「工作小動畫」關掉、安靜模式時不出現 */
-let pkNext=0,pkType=0,pkOn=null;
-document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('.ncard'))pkType=Date.now()});
+let pkNext=0,pkOn=null;
 const pkGap=()=>6e4+Math.random()*12e4;
 function pkHold(cid){const own=ownedStk(),o=entry(cid)?.obj;return own.length&&o&&!entry(cid).list&&(o.st||[]).length<STKMAX&&Math.random()<.5?pick(own):''}
 const pkHeart=`<svg class="phrt" viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><path d="${HEART}" fill="#e0659f"/></svg>`;
 function peekTap(force){
-  if(noteEl.hidden||!fxOn())return false;const now=Date.now();if(!force&&now-pkType<4000)return false;
+  if(noteEl.hidden||!fxOn())return false;const now=Date.now();
   if(pkOn)return false;
   const ids=openIds.filter(id=>id!==NLIST&&!nDesk.querySelector(`.ncard[data-id="${CSS.escape(id)}"]`)?.matches('.picking,.stkm'));if(!ids.length)return false;
   if(mnote()){const np=$('#notePet');if(!np||!np.innerHTML)return false;const cid=openIds[openIds.length-1];if(cid===NLIST)return false;const s=pkHold(cid);
@@ -3285,13 +3327,31 @@ function pkClick(k){const cid=k.dataset.for,s=k.dataset.s;k.querySelector('.phol
   clearTimeout(k._pk);k._pk=setTimeout(()=>{if(k.id==='notePet')pkEnd(k);else{k.classList.add('out');setTimeout(()=>pkEnd(k),220)}},700)}
 nDesk.addEventListener('click',e=>{const k=e.target.closest('.npeek.tap');if(!k)return;e.stopPropagation();pkClick(k)},true);
 $('#notePet').addEventListener('click',e=>{const k=e.currentTarget;if(!k.classList.contains('pkt')||k.querySelector('.phrt'))return;pkClick(k)});
-let pkHid=true;setInterval(()=>{const now=Date.now();if(noteEl.hidden||S.quiet){pkHid=true;return}if(pkHid){pkHid=false;pkNext=now+pkGap();return}if(now<pkNext)return;if(now-pkType<4000){pkNext=now+5000;return}if(peekTap())pkNext=now+5000+pkGap();else pkNext=now+15000},2000);
+let pkHid=true;setInterval(()=>{const now=Date.now();if(noteEl.hidden||S.quiet){pkHid=true;return}if(pkHid){pkHid=false;pkNext=now+pkGap();return}if(now<pkNext)return;if(peekTap())pkNext=now+5000+pkGap();else pkNext=now+15000},2000);
+/* ---------- 2026-12-09 桌上小東西：馬克杯冒熱氣、沙漏翻面、搖搖玩偶、檯燈開關 ---------- */
+const hgRun={};
+function hgSet(u,i){const g=itemEl(u)?.querySelector('.hgs');if(g)g.innerHTML=HGS[i]}
+function hgFlip(it,el){if(hgRun[it.u])return;restart(el,'flip');hgSet(it.u,0);let i=0;const T=hgRun[it.u]={t0:Date.now(),x:it.x};
+  const w=chasers(it.x+8,2);for(const p of w)chaseTo(p,it.x+8+(p.x+PW/2<it.x+8?-26:26),()=>{p.face=p.x+PW/2<it.x+8?1:-1;setMode(p,'idle',4)});
+  const st=()=>{if(hgRun[it.u]!==T)return;i++;hgSet(it.u,Math.min(i,4));if(i<4)T.k=setTimeout(st,2500);else delete hgRun[it.u]};T.k=setTimeout(st,2500)}
+function dollWob(el){if(el.classList.contains('wob')&&Date.now()-(el._w||0)<1300)return;el._w=Date.now();restart(el,'wob')}
+function smallTap(e){const g=e.target.closest('.fi.mg,.fi.hg,.fi.dl,.fi.lp');if(!g)return false;const it=S.placed.find(x=>x.u===g.dataset.u);if(!it)return true;
+  if(g.classList.contains('mg')){restart(g,'go');clearTimeout(g._s);g._s=setTimeout(()=>g.classList.remove('go'),3300)}
+  else if(g.classList.contains('hg'))hgFlip(it,g);
+  else if(g.classList.contains('dl'))dollWob(g);
+  else{if(it.on)delete it.on;else it.on=1;g.classList.toggle('on',!!it.on);save()}
+  return true}
+/* 寵物走過搖搖玩偶時碰到會晃一下 */
+setInterval(()=>{if(deco||document.hidden)return;for(const it of S.placed){if(it.item!=='doll')continue;const el=itemEl(it.u);if(!el)continue;const x0=it.x,x1=it.x+16,yb=it.y+20;
+  for(const p of PETS){if(p.mode!=='walk'&&p.mode!=='jump'&&p.mode!=='fall')continue;const c=p.x+PW/2;if(c>x0-6&&c<x1+6&&Math.abs(p.y-yb)<6){dollWob(el);break}}}},300);
+
 /* ---------- start ---------- */
 scene.querySelector('defs').insertAdjacentHTML('beforeend',Object.values(WALLS).map(w=>w.def).join('')+Object.values(FLOORS).map(f=>f.def).join(''));
 applyLang();buildPets();renderRoom();setQuiet(!!S.quiet);questEnsure();qRender();requestAnimationFrame(tick);renderFortBtn();renderSticker();renderCoins();renderAddCats();renderTodos();renderSeg();
 setState(['exp','nest','mini'].includes(S.state)?S.state:'exp');
 
 setTimeout(checkReturns,1500);
+setTimeout(()=>{let g=false;for(const k in EVGIFT)if(S.found[k]&&evGift(k))g=true;if(g)save()},2500);
 if(!S.pets.length)setTimeout(showWelcome,300);
 initDesktop();
 }
