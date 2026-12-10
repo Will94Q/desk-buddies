@@ -137,6 +137,7 @@ html.quiet .sw::before{opacity:1}
 .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5s infinite}
 .look{transition:transform .25s ease-out}
 .slp{display:none}
+.hap{display:none}.pet.happy .hap{display:inline}.pet.happy .eyes{display:none}html.quiet .hap{display:none!important}   /* 笑眼 ^ ^（蹺蹺板） */
 #c4 .slp{display:inline}#c4 .eyes{display:none}#c4.awake .slp{display:none}#c4.awake .eyes{display:inline}
 .qz{opacity:0}
 .walk{animation:walk 24s ease-in-out infinite}.bob{animation:bob .8s ease-in-out infinite alternate}
@@ -368,6 +369,9 @@ html.s-exp.l-stack .rfb{display:flex;align-items:center;justify-content:center;p
 html.s-exp.l-stack .rfb:hover{opacity:1;color:var(--ink,currentColor);transform:scale(1.08)}
 .rfb svg{width:14px;height:14px;display:block}
 .pn.inroom{border-radius:0}
+/* 蹺蹺板三種姿勢、紙飛機三種角度（2026-12-10） */
+.sL,.sR,.plU,.plG{display:none}.fi.ssw.tL .s0,.fi.ssw.tR .s0,.fi.pln.up .plL,.fi.pln.gl .plL{display:none}.fi.ssw.tL .sL,.fi.ssw.tR .sR,.fi.pln.up .plU,.fi.pln.gl .plG{display:inline}
+.fi.ssw .fhit{pointer-events:all;cursor:pointer}html.deco .fi.ssw .fhit{cursor:grab}html.dress .fi.ssw .fhit{pointer-events:none}
 .fi.ac .fhit{pointer-events:all;cursor:pointer}html.deco .fi.ac .fhit{cursor:grab}html.dress .fi.ac .fhit{pointer-events:none}.fi.ac .led{fill:#a9b3b0}.fi.ac.on .led{fill:#5cc48a}.fi .wind{display:none}.fi.ac.on .wind{display:inline}html.quiet .fi.ac.on .wind{display:none}.fi.ac.on .wind rect{opacity:0;animation:acw 2.4s ease-in infinite}.fi.ac.on .wind rect:nth-child(2){animation-delay:.8s}.fi.ac.on .wind rect:nth-child(3){animation-delay:1.6s}@keyframes acw{0%{opacity:0;transform:translateY(0)}25%{opacity:.85}100%{opacity:0;transform:translateY(3px)}}@media (prefers-reduced-motion:reduce){.fi.ac.on .wind rect{animation:none;opacity:.8}}
 .fi.jar{cursor:pointer}html.deco .fi.jar{cursor:grab}.fi.shk>*:not(.fhit){animation:jshk .35s ease-in-out}
 @keyframes jshk{25%{transform:translateX(-.35px)}75%{transform:translateX(.35px)}}
@@ -992,6 +996,7 @@ wore:['{name} 穿上了{item}','{name} put on the {item}','{name}が{item}を着
 wearGroup:['衣服','Clothes','服'],petOut:['這隻正在出門，回家後再換裝吧','This buddy is out. Dress them when they’re home.','おでかけ中なので帰ってきてから着替えよう'],
 it_teaser:['逗貓棒','Teaser wand','ねこじゃらし'],it_bubbles:['吹泡泡','Bubbles','シャボン玉'],it_beanbag:['懶骨頭','Beanbag','ビーズクッション'],it_books:['一疊書','Stack of books','本の山'],it_cactus:['小仙人掌','Little cactus','ミニサボテン'],it_frame:['相框','Photo frame','写真立て'],it_mug:['馬克杯','Mug','マグカップ'],it_hourglass:['小沙漏','Hourglass','すなどけい'],it_doll:['搖搖玩偶','Wobble doll','ゆらゆら人形'],it_desklamp:['檯燈','Desk lamp','デスクライト'],it_cork:['軟木留言板','Corkboard','コルクボード'],it_sofa:['沙發','Sofa','ソファ'],it_bed:['床','Bed','ベッド'],it_ball:['球','Ball','ボール'],it_swing:['鞦韆','Swing','ブランコ'],it_slide:['溜滑梯','Slide','すべり台'],it_aquarium:['魚缸','Fish tank','水槽'],it_computer:['電腦桌','Computer desk','パソコンデスク'],it_tramp:['彈簧床','Trampoline','トランポリン'],it_tower:['貓跳台','Climbing tower','キャットタワー'],
 ds_teaser:['按住揮一揮，寵物會追著撲','Hold and wave it. Pets will pounce.','つかんでふると、ペットが飛びつくよ'],ds_bubbles:['點一下吹泡泡，寵物會跳起來戳破','Tap to blow bubbles. Pets jump to pop them.','タップでシャボン玉。ペットがはじきに跳ぶよ'],ds_sofa:['會去坐著休息','Takes a seat here','座ってくつろぐ'],ds_bed:['會去睡覺，安靜模式也睡這','Naps here, even in quiet mode','ここで寝る。おやすみ中も'],ds_ball:['會去踢著玩','Kicks it around','けって遊ぶ'],ds_swing:['會去盪鞦韆','Swings on it','こいで遊ぶ'],ds_slide:['爬上去再溜下來','Climbs up, slides down','のぼってすべる'],ds_aquarium:['會去看魚','Watches the fish','魚をながめる'],ds_computer:['會假裝在打字','Pretends to type','タイピングのまね'],ds_tramp:['會在上面彈跳','Bounces on it','ぴょんぴょん跳ねる'],ds_tower:['可以一層層爬上去','Climbs level by level','一段ずつのぼる'],
+it_seesaw:['蹺蹺板','Seesaw','シーソー'],it_plane:['紙飛機','Paper plane','紙ひこうき'],ds_seesaw:['兩隻寵物｜會一起玩','Pets ride it together.','ペットが｜いっしょに遊ぶよ'],ds_plane:['抓起來｜丟丟看','Grab it and give it a toss.','つかんで｜投げてみて'],stSeesaw:['{n} 在玩蹺蹺板','{n} is on the seesaw','{n}はシーソーで遊んでる'],
 we_strawhat:['草帽','Straw hat','麦わら帽子'],we_beanie:['毛帽','Beanie','ニット帽'],we_bow:['蝴蝶結','Bow','リボン'],we_glasses:['圓眼鏡','Round glasses','丸めがね'],we_shades:['墨鏡','Sunglasses','サングラス'],we_scarf:['圍巾','Scarf','マフラー'],we_bowtie:['領結','Bow tie','蝶ネクタイ'],we_cape:['小披風','Little cape','ちいさなマント'],
 it_sv_leaf:['圓葉子','Round leaf','まるい葉っぱ'],it_sv_stone:['小石頭','Smooth stone','すべすべの石'],it_sv_shell:['貝殼','Seashell','貝がら'],it_sv_acorn:['橡實','Acorn','どんぐり'],it_sv_sea:['明信片：海邊','Postcard: seaside','ポストカード：海'],it_sv_mtn:['明信片：山上','Postcard: mountains','ポストカード：山'],it_sv_night:['明信片：夜市','Postcard: night market','ポストカード：夜市'],it_sv_photo:['拍立得','Polaroid','チェキ'],
 sl_sv_leaf:['在公園撿到一片很圓的葉子，圓得剛剛好。','Found a perfectly round leaf in the park.','公園でまんまるの葉っぱを拾ったよ。'],
@@ -1261,6 +1266,12 @@ STICKERS.clover={price:0,gift:1,art:`<svg width="12" height="12" viewBox="-.5 -.
 SHOP.sticker=Object.keys(STICKERS).filter(k=>!STICKERS[k].gift);
 /* 已下架的貼紙：舊存檔買過的會退回金幣 */
 const STK_GONE={cake:30,money:50};
+/* 2026-12-10 新增：蹺蹺板、紙飛機（互動）
+   蹺蹺板：兩端是 ssw 平台（平的時候木板頂端，3 格高）；三種姿勢 .s0 平、.sL 左邊低、.sR 右邊低（furnG 依 ssTilt 加 .tL／.tR）
+   紙飛機：可以抓起來丟、會滑翔；三種角度 .plL 平放、.plU 往上飛、.plG 滑翔（updateBalls 依飛行狀態加 .up／.gl），往哪飛就朝哪 */
+ITEMS.seesaw={z:'floor',tab:'toy',stand:1,w:24,h:7,price:200,cls:'ssw',tops:[[0,10,3,'ssw'],[14,24,3,'ssw']],art:"<g transform=\"scale(0.5)\"><g class=\"s0\"><path fill=\"#c9925e\" d=\"M0 6h1v1h-1zM47 6h1v1h-1z\"/><path fill=\"#8a5f3c\" d=\"M0 7h48v1h-48z\"/><path fill=\"#b03e3a\" d=\"M1 6h1v1h-1zM5 6h1v1h-1zM42 6h1v1h-1zM46 6h1v1h-1z\"/><path fill=\"#d9534f\" d=\"M1 5h5v1h-5zM42 5h5v1h-5zM2 6h3v1h-3zM43 6h3v1h-3z\"/><path fill=\"#e0b07c\" d=\"M6 6h36v1h-36z\"/><path fill=\"#8d8a86\" d=\"M11 2h3v1h-3zM34 2h3v1h-3zM12 3h1v1h-1zM35 3h1v1h-1zM12 4h1v1h-1zM35 4h1v1h-1zM12 5h1v1h-1zM35 5h1v1h-1z\"/><path fill=\"#7aa7dc\" d=\"M22 8h1v1h-1zM21 9h1v1h-1zM20 10h1v1h-1zM19 11h1v1h-1zM18 12h1v1h-1zM17 13h1v1h-1z\"/><path fill=\"#4a7fc1\" d=\"M23 8h2v1h-2zM22 9h1v1h-1zM25 9h1v1h-1zM21 10h6v1h-6zM20 11h8v1h-8zM19 12h10v1h-10zM18 13h12v1h-12z\"/><path fill=\"#33609c\" d=\"M25 8h1v1h-1zM23 9h2v1h-2zM26 9h1v1h-1zM27 10h1v1h-1zM28 11h1v1h-1zM29 12h1v1h-1zM30 13h1v1h-1z\"/></g><g class=\"sL\"><path fill=\"#c9925e\" d=\"M47 1h1v1h-1zM0 11h1v1h-1z\"/><path fill=\"#8a5f3c\" d=\"M45 2h3v1h-3zM40 3h5v1h-5zM36 4h4v1h-4zM31 5h5v1h-5zM26 6h5v1h-5zM22 7h4v1h-4zM17 8h5v1h-5zM12 9h5v1h-5zM8 10h4v1h-4zM3 11h5v1h-5zM0 12h3v1h-3z\"/><path fill=\"#b03e3a\" d=\"M46 1h1v1h-1zM42 2h1v1h-1zM5 10h1v1h-1zM1 11h1v1h-1z\"/><path fill=\"#d9534f\" d=\"M45 0h2v1h-2zM42 1h4v1h-4zM43 2h2v1h-2zM3 9h3v1h-3zM1 10h4v1h-4zM2 11h1v1h-1z\"/><path fill=\"#e0b07c\" d=\"M40 2h2v1h-2zM36 3h4v1h-4zM31 4h5v1h-5zM26 5h5v1h-5zM22 6h4v1h-4zM17 7h5v1h-5zM12 8h5v1h-5zM8 9h4v1h-4zM6 10h2v1h-2z\"/><path fill=\"#8d8a86\" d=\"M36 -1h1v1h-1zM34 0h2v1h-2zM35 1h1v1h-1zM35 2h1v1h-1zM35 3h1v1h-1zM12 4h2v1h-2zM11 5h2v1h-2zM12 6h1v1h-1zM12 7h1v1h-1z\"/><path fill=\"#7aa7dc\" d=\"M22 8h1v1h-1zM21 9h1v1h-1zM20 10h1v1h-1zM19 11h1v1h-1zM18 12h1v1h-1zM17 13h1v1h-1z\"/><path fill=\"#4a7fc1\" d=\"M23 8h2v1h-2zM22 9h1v1h-1zM25 9h1v1h-1zM21 10h6v1h-6zM20 11h8v1h-8zM19 12h10v1h-10zM18 13h12v1h-12z\"/><path fill=\"#33609c\" d=\"M25 8h1v1h-1zM23 9h2v1h-2zM26 9h1v1h-1zM27 10h1v1h-1zM28 11h1v1h-1zM29 12h1v1h-1zM30 13h1v1h-1z\"/></g><g class=\"sR\"><path fill=\"#c9925e\" d=\"M0 1h1v1h-1zM47 11h1v1h-1z\"/><path fill=\"#8a5f3c\" d=\"M0 2h3v1h-3zM3 3h5v1h-5zM8 4h4v1h-4zM12 5h5v1h-5zM17 6h5v1h-5zM22 7h4v1h-4zM26 8h5v1h-5zM31 9h5v1h-5zM36 10h4v1h-4zM40 11h5v1h-5zM45 12h3v1h-3z\"/><path fill=\"#b03e3a\" d=\"M1 1h1v1h-1zM5 2h1v1h-1zM42 10h1v1h-1zM46 11h1v1h-1z\"/><path fill=\"#d9534f\" d=\"M1 0h2v1h-2zM2 1h4v1h-4zM3 2h2v1h-2zM42 9h3v1h-3zM43 10h4v1h-4zM45 11h1v1h-1z\"/><path fill=\"#e0b07c\" d=\"M6 2h2v1h-2zM8 3h4v1h-4zM12 4h5v1h-5zM17 5h5v1h-5zM22 6h4v1h-4zM26 7h5v1h-5zM31 8h5v1h-5zM36 9h4v1h-4zM40 10h2v1h-2z\"/><path fill=\"#8d8a86\" d=\"M11 -1h1v1h-1zM12 0h2v1h-2zM12 1h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM34 4h2v1h-2zM35 5h2v1h-2zM35 6h1v1h-1zM35 7h1v1h-1z\"/><path fill=\"#7aa7dc\" d=\"M25 8h1v1h-1zM26 9h1v1h-1zM27 10h1v1h-1zM28 11h1v1h-1zM29 12h1v1h-1zM30 13h1v1h-1z\"/><path fill=\"#4a7fc1\" d=\"M23 8h2v1h-2zM22 9h1v1h-1zM25 9h1v1h-1zM21 10h6v1h-6zM20 11h8v1h-8zM19 12h10v1h-10zM18 13h12v1h-12z\"/><path fill=\"#33609c\" d=\"M22 8h1v1h-1zM21 9h1v1h-1zM23 9h2v1h-2zM20 10h1v1h-1zM19 11h1v1h-1zM18 12h1v1h-1zM17 13h1v1h-1z\"/></g></g>"};
+ITEMS.plane={z:'sit',tab:'toy',w:9,h:4.5,price:60,ball:1,use:'launch',cls:'pln',art:"<g class=\"plL\" transform=\"scale(0.5) translate(0 0)\"><path fill=\"#ffffff\" d=\"M1 1h1v1h-1zM2 2h4v1h-4zM3 3h6v1h-6zM4 4h9v1h-9zM12 5h5v1h-5z\"/><path fill=\"#c5dcf0\" d=\"M5 5h7v1h-7zM6 6h10v1h-10zM7 7h3v1h-3z\"/><path fill=\"#4f78a8\" d=\"M1 0h1v1h-1zM0 1h1v1h-1zM2 1h4v1h-4zM1 2h1v1h-1zM6 2h3v1h-3zM2 3h1v1h-1zM9 3h4v1h-4zM3 4h1v1h-1zM13 4h4v1h-4zM4 5h1v1h-1zM17 5h1v1h-1zM5 6h1v1h-1zM16 6h1v1h-1zM6 7h1v1h-1zM10 7h6v1h-6zM7 8h3v1h-3z\"/></g><g class=\"plU\" transform=\"scale(0.5) translate(0 -5)\"><path fill=\"#ffffff\" d=\"M14 2h2v1h-2zM12 3h3v1h-3zM9 4h5v1h-5zM6 5h6v1h-6zM4 6h7v1h-7zM1 7h9v1h-9zM2 8h7v1h-7zM5 9h3v1h-3z\"/><path fill=\"#8fb3d9\" d=\"M17 1h1v1h-1zM16 2h1v1h-1zM15 3h1v1h-1zM14 4h1v1h-1zM12 5h3v1h-3zM11 6h3v1h-3zM10 7h3v1h-3zM9 8h3v1h-3zM8 9h4v1h-4zM8 10h3v1h-3z\"/><path fill=\"#c5dcf0\" d=\"M15 4h1v1h-1zM12 8h1v1h-1zM7 10h1v1h-1zM8 11h3v1h-3zM8 12h2v1h-2z\"/><path fill=\"#4f78a8\" d=\"M17 0h1v1h-1zM14 1h3v1h-3zM18 1h1v1h-1zM12 2h2v1h-2zM17 2h1v1h-1zM9 3h3v1h-3zM16 3h1v1h-1zM6 4h3v1h-3zM16 4h1v1h-1zM4 5h2v1h-2zM15 5h1v1h-1zM1 6h3v1h-3zM14 6h1v1h-1zM0 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM13 8h1v1h-1zM2 9h3v1h-3zM12 9h1v1h-1zM5 10h2v1h-2zM11 10h1v1h-1zM7 11h1v1h-1zM11 11h1v1h-1zM7 12h1v1h-1zM10 12h1v1h-1zM8 13h2v1h-2z\"/></g><g class=\"plG\" transform=\"scale(0.5) translate(0 -4)\"><path fill=\"#ffffff\" d=\"M1 1h1v1h-1zM2 2h3v1h-3zM3 3h5v1h-5zM4 4h7v1h-7zM5 5h9v1h-9zM6 6h11v1h-11z\"/><path fill=\"#8fb3d9\" d=\"M7 7h10v1h-10zM8 8h5v1h-5z\"/><path fill=\"#c5dcf0\" d=\"M17 7h1v1h-1zM7 8h1v1h-1zM13 8h2v1h-2zM7 9h5v1h-5zM6 10h4v1h-4zM6 11h1v1h-1z\"/><path fill=\"#4f78a8\" d=\"M1 0h1v1h-1zM0 1h1v1h-1zM2 1h3v1h-3zM1 2h1v1h-1zM5 2h3v1h-3zM2 3h1v1h-1zM8 3h3v1h-3zM3 4h1v1h-1zM11 4h3v1h-3zM4 5h1v1h-1zM14 5h3v1h-3zM5 6h1v1h-1zM17 6h1v1h-1zM6 7h1v1h-1zM18 7h1v1h-1zM6 8h1v1h-1zM15 8h3v1h-3zM6 9h1v1h-1zM12 9h3v1h-3zM5 10h1v1h-1zM10 10h2v1h-2zM5 11h1v1h-1zM7 11h3v1h-3zM6 12h1v1h-1z\"/></g>"};
+SHOP.toy.push('seesaw','plane');
 
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
@@ -1344,7 +1355,7 @@ function applyLang(){
 /* ---------- drawing ---------- */
 const eyes=dx=>`<g class="eyes"><g class="look"><rect class="e" x="${4+dx}" y="2" width="1" height="1.5"/><rect class="e" x="${9+dx}" y="2" width="1" height="1.5"/></g></g><g class="slp"><rect class="e" x="3.6" y="3" width="1.8" height=".5"/><rect class="e" x="8.6" y="3" width="1.8" height=".5"/></g>`;
 const body=(fill='o')=>`<rect class="${fill}" x="2" y="0" width="10" height="6"/><rect class="${fill}" x="0" y="3" width="2" height="2"/><rect class="${fill}" x="12" y="3" width="2" height="2"/>`;
-const eyesAt=e=>`<g class="eyes"><g class="look">${e.map(([x,y])=>`<rect class="e" x="${x}" y="${y}" width="1" height="1.5"/>`).join('')}</g></g><g class="slp">${e.map(([x,y])=>`<rect class="e" x="${x-.4}" y="${y+1}" width="1.8" height=".5"/>`).join('')}</g>`;
+const eyesAt=e=>`<g class="eyes"><g class="look">${e.map(([x,y])=>`<rect class="e" x="${x}" y="${y}" width="1" height="1.5"/>`).join('')}</g></g><g class="slp">${e.map(([x,y])=>`<rect class="e" x="${x-.4}" y="${y+1}" width="1.8" height=".5"/>`).join('')}</g><g class="hap">${e.map(([x,y])=>`<rect class="e" x="${x-.5}" y="${y+.75}" width=".5" height=".5"/><rect class="e" x="${x}" y="${y+.25}" width="1" height=".5"/><rect class="e" x="${x+1}" y="${y+.75}" width=".5" height=".5"/>`).join('')}</g>`;
 const SP=sp=>SPECIES[sp]||SPECIES.clawd;
 function petHTML(sp){const q=SP(sp);return `<title></title><g class="pact act fb"><ellipse class="sh psh" cx="7" cy="8.2" rx="6" ry=".7"/><g class="oBack"></g><g class="pbob fb">${q.body}${eyesAt(q.eyes)}<g class="oFront"></g><g class="ptop">${q.top}</g></g><g class="legA">${q.legA}</g><g class="legB">${q.legB}</g><rect class="o pball" x="6" y="-4" width="2" height="2"/><g class="pz" transform="translate(12 -4)"><use href="#zp" class="z zz fc"/><use href="#zp" class="z zz fc" style="animation-delay:-2s"/><use href="#zp" class="z zz fc" style="animation-delay:-4s"/></g><rect class="hit" x="-1" y="-4" width="16" height="13"/></g>`}
 function anchorDy(q,sl){const a=sl==='face'?q.eyes[0][1]+.75:q.at[sl];return +(a-WEAR_REF[sl]).toFixed(2)}
@@ -1377,8 +1388,9 @@ function furnTr(p){const it=ITEMS[p.item];return p.flip?`translate(${p.x+it.w*4}
 const frameDog=p=>S.pets.find(d=>d.id===p.pp)||S.pets[0];
 const FRAMEPH={frame:{x:.5,y:.5,w:5,h:5.5,s:.34,fy:6.05}};
 function framePet(p){const d=frameDog(p),F=FRAMEPH[p.item];if(!d||!F)return '';const q=SP(d.species),s=F.s;return `<svg class="pfp" x="${F.x}" y="${F.y}" width="${F.w}" height="${F.h}" viewBox="${F.x} ${F.y} ${F.w} ${F.h}" overflow="hidden"><g transform="translate(${(F.x+F.w/2-7*s).toFixed(3)} ${(F.fy-8.6*s).toFixed(3)}) scale(${s})">${outfitParts(d.species,d.outfit,true)}${q.body}${q.eyes.map(([x,y])=>`<rect fill="var(--e)" x="${x}" y="${y}" width="1" height="1.5"/>`).join('')}${outfitParts(d.species,d.outfit,false)}${q.top}${q.legA}</g><rect class="pfl" x="${F.x}" y="${F.y}" width="${F.w}" height="${F.h}" fill="#fff" opacity="0"/></svg>`}
-function furnG(p){const it=ITEMS[p.item];return `<g class="fi${p.item==='snackjar'?' jar':''}${it.ball?' kick':''}${it.cls?' '+it.cls:''}${p.held?' held':''}${p.item==='aircon'?' ac'+(p.on?' on':''):''}${p.item==='desklamp'&&p.on?' on':''}" data-u="${esc(p.u)}" transform="${furnTr(p)}">${it.art}${FRAMEPH[p.item]?framePet(p):''}<rect class="fhit" x="0" y="${p.item==='table'?-2:0}" width="${it.w}" height="${it.h+(p.item==='table'?2:0)}"/></g>`}
+function furnG(p){const it=ITEMS[p.item];return `<g class="fi${p.item==='snackjar'?' jar':''}${it.ball?' kick':''}${it.cls?' '+it.cls:''}${p.held?' held':''}${p.item==='aircon'?' ac'+(p.on?' on':''):''}${p.item==='desklamp'&&p.on?' on':''}${p.item==='seesaw'&&ssTilt[p.u]?' t'+(p.flip?{L:'R',R:'L'}:{L:'L',R:'R'})[ssTilt[p.u]]:''}${p.item==='plane'&&p.pf?' '+p.pf:''}" data-u="${esc(p.u)}" transform="${furnTr(p)}">${it.art}${FRAMEPH[p.item]?framePet(p):''}<rect class="fhit" x="0" y="${p.item==='table'?-2:0}" width="${it.w}" height="${it.h+(p.item==='table'?2:0)}"/></g>`}
 let SURF=[];
+const SSW={},ssTilt={};   /* 蹺蹺板：誰坐在哪一邊、現在哪邊低（程式在「蹺蹺板、紙飛機」區塊） */
 function computeSurfaces(){
   const {W,F}=room();SURF=[{x0:0,x1:W,y:F,floor:1}];
   for(const p of S.placed){const it=ITEMS[p.item];if(!it.stand)continue;
@@ -1413,7 +1425,7 @@ function renderRoom(){
 /* ---------- pets: walking, jumping, falling, being carried, playing ---------- */
 const JUP=40,JGAP=56,SPEED=32,GRAV=900;
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ROLEACT={seat:'sit',bed:'bed',tramp:'bounce',swing:'swing',perch:'perch'};
+const ROLEACT={seat:'sit',bed:'bed',tramp:'bounce',swing:'swing',perch:'perch',ssw:'seesaw'};
 let PETS=[],grab=null;
 const petName=d=>d.name||PETNAMES[li()][0];
 function makePet(d,i){
@@ -1469,13 +1481,15 @@ function toyGoal(p,A,only){
   const {F}=room(),floor=SURF[0],opts=[];
   for(const it of S.placed){const def=ITEMS[it.item];if(def.tab!=='toy'||(only&&it.item!==only))continue;
     const roleS=SURF.filter(s=>s.u===it.u&&s.role);
+    if(it.item==='seesaw'){const o=ssOpt(p,it);if(o)opts.push(o);continue}
+    if(def.use==='launch'&&!it.vx&&it.vy==null&&!it.held&&(only||Math.random()<.5)){const sf=ballSurf(it);if(sf){const dir=it.x+def.w*2<room().W/2?1:-1;opts.push({surf:sf,kind:'launch',u:it.u,dir,spotX:it.x+def.w*2-dir*(PW/2+2)})}}
     for(const s of roleS)opts.push({surf:s,spotX:clampN(s.x0+(s.x1-s.x0)*(.3+Math.random()*.4),s.x0+12,s.x1-12),kind:ROLEACT[s.role],u:it.u});
     if(def.use==='kick')opts.push(kickGoal(it));
     if(def.use==='watch'){const left=it.x-PW/2-2>PW/2;opts.push({surf:floor,kind:'watch',u:it.u,spotX:left?it.x-PW/2+4:it.x+def.w*4+PW/2-4,faceTo:left?1:-1})}
     if(def.use==='type')opts.push({surf:floor,kind:'type',u:it.u,spotX:it.x+def.w*2,faceTo:pick([1,-1])});
     if(def.use==='slide')opts.push({surf:floor,kind:'slide',u:it.u,spotX:it.flip?it.x+(def.w-1.5)*4:it.x+1.5*4});
   }
-  const ok=opts.filter(o=>!PETS.some(q=>q!==p&&q.using===o.u&&o.kind!=='kick'));
+  const ok=opts.filter(o=>!PETS.some(q=>q!==p&&q.using===o.u&&o.kind!=='kick'&&o.kind!=='seesaw'));
   if(!ok.length)return false;
   const o=pick(ok);const {W}=room();o.spotX=clampN(o.spotX,PW/2,W-PW/2);
   return goTo(p,o.surf,o.spotX,o);
@@ -1536,6 +1550,8 @@ function startAction(p,g){
     case 'perch':p.face=pick([1,-1]);return setMode(p,'perch',5+Math.random()*5);
     case 'bounce':use(g.u);return setMode(p,'bounce',4+Math.random()*2);
     case 'swing':use(g.u);return setMode(p,'swing',8+Math.random()*6);
+    case 'seesaw':return ssSit(p,g,it);
+    case 'launch':return planeLaunch(p,g,it);
     case 'watch':p.face=g.faceTo||1;return setMode(p,'watch',6+Math.random()*4);
     case 'type':use(g.u);p.face=g.faceTo||1;return setMode(p,'type',6+Math.random()*6);
     case 'eat':return eatAt(p,g.snack);
@@ -1607,7 +1623,7 @@ function ballSurf(b){const def=ITEMS[b.item],cx=b.x+def.w*2,by=b.y+def.h*4;let b
 const kickGoal=b=>({surf:ballSurf(b)||SURF[0],kind:'kick',u:b.u,spotX:b.x+8});
 function updateBalls(dt){
   const {W}=room();
-  for(const b of S.placed){if(b.held||(!b.vx&&b.vy==null))continue;const def=ITEMS[b.item],w=def.w*4,h=def.h*4;
+  for(const b of S.placed){if(b.held||(!b.vx&&b.vy==null))continue;if(b.item==='plane'){planeStep(b,dt,W);continue}const def=ITEMS[b.item],w=def.w*4,h=def.h*4;
     b.x+=(b.vx||0)*dt;
     if(b.x<0){b.x=0;b.vx=-(b.vx||0)*.75}if(b.x>W-w){b.x=W-w;b.vx=-(b.vx||0)*.75}
     if(b.vy!=null){if(b.y<0&&b.vy<0){b.y=0;b.vy=0}const by=b.y+h;b.vy+=GRAV*dt;const ny=b.y+b.vy*dt,cx=b.x+w/2;let land=null;
@@ -1619,16 +1635,16 @@ function updateBalls(dt){
 }
 function drawPet(p){
   if(p.mode==='out'||p.mode==='away')return;
-  const tr=p.face>0?`translate(${p.x.toFixed(1)} ${(p.y-PH).toFixed(1)}) scale(${PS})`:`translate(${(p.x+PW).toFixed(1)} ${(p.y-PH).toFixed(1)}) scale(${-PS} ${PS})`;
+  const py=p.y-PH+(p.mode==='seesaw'?p.oy||0:0),tr=p.face>0?`translate(${p.x.toFixed(1)} ${py.toFixed(1)}) scale(${PS})`:`translate(${(p.x+PW).toFixed(1)} ${py.toFixed(1)}) scale(${-PS} ${PS})`;
   if(p._tr!==tr){p.el.setAttribute('transform',tr);p._tr=tr}
   const m=p.mode,cl=p.el.classList;
   if(p._m!==m){
-    const C={walking:m==='walk'||m==='leave'||m==='arrive'||m==='climb',air:m==='jump'||m==='fall'||m==='held'||m==='slide',held:m==='held',sleep:m==='sleep'||m==='nap',juggle:m==='juggle',hopping:m==='hop',sitting:m==='sit'||m==='perch'||(m==='brk'&&p.brk==='zone'),bouncing:m==='bounce',swinging:m==='swing',typing:m==='type',eating:m==='eat',nope:m==='sniff',sliding:m==='slide',floating:m==='float',waving:m==='wave',twitching:m==='twitch'};
+    const C={walking:m==='walk'||m==='leave'||m==='arrive'||m==='climb',air:m==='jump'||m==='fall'||m==='held'||m==='slide',held:m==='held',sleep:m==='sleep'||m==='nap',juggle:m==='juggle',hopping:m==='hop',sitting:m==='sit'||m==='perch'||m==='seesaw'||(m==='brk'&&p.brk==='zone'),bouncing:m==='bounce',swinging:m==='swing',typing:m==='type',eating:m==='eat',nope:m==='sniff',sliding:m==='slide',floating:m==='float',waving:m==='wave',twitching:m==='twitch'};
     for(const k in C)cl.toggle(k,C[k]);p._m=m;
   }
 }
 let lastT=performance.now();
-function tick(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;updateBalls(dt);if(window.__pr)updatePaper(dt);updateSnacks(dt);for(const p of PETS){updatePet(p,dt);drawPet(p)}funFrame();qDraw();requestAnimationFrame(tick)}
+function tick(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;updateBalls(dt);ssUpdate(dt);if(window.__pr)updatePaper(dt);updateSnacks(dt);for(const p of PETS){updatePet(p,dt);drawPet(p)}funFrame();qDraw();requestAnimationFrame(tick)}
 
 /* ---------- outings and souvenirs ---------- */
 function sendOut(p){
@@ -1842,6 +1858,8 @@ const SHOPIC={decor:shopI('<rect x="1.5" y="2" width="9" height="8" rx=".6"/><pa
  wear:shopI('<path d="M4.3 1.8L1.5 3.4l1.1 2 1.3-.6v5.5h4.2V4.8l1.3.6 1.1-2-2.8-1.6c-.3.9-1 1.4-1.7 1.4s-1.4-.5-1.7-1.4z"/>'),
  sticker:shopI('<path d="M6 1l1.4 3 3.3.4-2.4 2.2.6 3.3L6 8.3 3.1 9.9l.6-3.3L1.3 4.4 4.6 4z"/>'),
  room:shopI('<rect x="1.8" y="1.6" width="7" height="2.8" rx=".6"/><path d="M8.8 3h1.4v2.7H6v1.5"/><rect x="5.3" y="7.2" width="1.4" height="3.4" rx=".4"/>')};
+/* 互動的一句介紹：有 ｜ 的就照 ｜ 分段、不在段中間斷行（2026-12-10 起的新玩具） */
+const dsTx=id=>{const x=t('ds_'+id);return x.includes('｜')?x.split('｜').map(y=>`<span class="hseg">${y}</span>`).join(''):x};
 function showShop(tab){
   shopTab=tab||shopTab;
   const tabs=`<div class="tabs stab">${[['decor','tDecor'],['furn','tFurn'],['toy','tToy'],['wear','tWear'],['sticker','tSticker'],['room','tRoomT']].map(([k,l])=>`<button type="button" class="tipD" data-tab="${k}" aria-pressed="${shopTab===k}" aria-label="${t(l)}" data-tip="${t(l)}">${SHOPIC[k]}</button>`).join('')}</div>`;
@@ -1858,7 +1876,7 @@ function showShop(tab){
     list=SHOP.sticker.map(id=>{const own=S.stk&&S.stk[id],q=buyQ==='stk:'+id,pr=STICKERS[id].price;return `<li><span class="pv stkpv">${stkSVG(id)}</span><b>${t('stk_'+id)}</b><small>${t('stkShopNote')}</small>${own?`<button type="button" class="buy use" disabled>${t('ownedStk')}</button>`:`<button type="button" class="buy${q?' q':''}" data-sbuy="${id}" ${S.coins<pr?`disabled title="${t('noCoins')}"`:''}>${q?t('buyQ'):COIN+pr}</button>`}</li>`}).join('');
   }else{
     const W_=shopTab==='wear';
-    list=SHOP[shopTab].map(id=>{const it=W_?WEAR[id]:ITEMS[id],q=buyQ===id;return `<li><span class="pv">${W_?wv(id):pv(id)}</span><b>${t((W_?'we_':'it_')+id)}</b><small>${shopTab==='toy'?t('ds_'+id)+' · ':''}${t('owned',{n:ownedN(id)})}</small><button type="button" class="buy${q?' q':''}" data-buy="${id}" ${S.coins<it.price?`disabled title="${t('noCoins')}"`:''}>${q?t('buyQ'):it.price?COIN+it.price:t('free')}</button></li>`}).join('');
+    list=SHOP[shopTab].map(id=>{const it=W_?WEAR[id]:ITEMS[id],q=buyQ===id;return `<li><span class="pv">${W_?wv(id):pv(id)}</span><b>${t((W_?'we_':'it_')+id)}</b><small>${shopTab==='toy'?dsTx(id)+' · ':''}${t('owned',{n:ownedN(id)})}</small><button type="button" class="buy${q?' q':''}" data-buy="${id}" ${S.coins<it.price?`disabled title="${t('noCoins')}"`:''}>${q?t('buyQ'):it.price?COIN+it.price:t('free')}</button></li>`}).join('');
   }
   openPanel(head(t('shopTitle'),`<span class="wallet">${COIN}${S.coins}</span><button type="button" id="goDeco">${t('goDeco')}</button>`)+tabs+`<ul class="shop">${list}</ul><small>${t('shopNote')}</small>`,'shop');
   $('#goDeco').onclick=()=>startDeco(shopTab==='wear'?'wear':'furn');
@@ -2199,7 +2217,7 @@ function showSnack(text,fn){
 $('#snackB').onclick=()=>{if(undo)undo();undo=null;$('#snack').hidden=true};
 function cheer(){const h=home();if(S.quiet||deco)return;if(S.state==='mini'){if(!mnote())miniJump();return}if(!h.length)return;react(pick(h),'jump')}
 let stEv='',stEvUntil=0,stLast='',stCur=null,stNext=0;
-const STMODE={sit:'stSit',sleep:'stSleep',nap:'stNap',bounce:'stBounce',swing:'stSwing',perch:'stPerch',watch:'stWatch',type:'stType',climb:'stClimb',slide:'stSlide',kick:'stKick',juggle:'stJuggle',held:'stHeld'};
+const STMODE={seesaw:'stSeesaw',sit:'stSit',sleep:'stSleep',nap:'stNap',bounce:'stBounce',swing:'stSwing',perch:'stPerch',watch:'stWatch',type:'stType',climb:'stClimb',slide:'stSlide',kick:'stKick',juggle:'stJuggle',held:'stHeld'};
 function stLines(){
   const L=[],hm=home(),hr=new Date().getHours();
   const P=(s,ok)=>L.push({s,ok});
@@ -2924,7 +2942,7 @@ let hideNext=Date.now()+(10+Math.random()*15)*60000;
 function hideTick(now,force){
   if(!roomOn()||PETS.some(p=>p.hiding)||(!force&&now<hideNext))return false;hideNext=now+(15+Math.random()*25)*60000;if(!force&&Math.random()<.4)return false;
   const {F,W}=room(),spots=[];
-  for(const it of S.placed){const d=ITEMS[it.item];if(d.z==='wall'||d.flat||d.h*4<18||Math.abs(it.y+d.h*4-F)>1.5)continue;const L=it.x,R=it.x+d.w*4;spots.push({u:it.u,spotX:L+PW*.15,face:-1},{u:it.u,spotX:R-PW*.15,face:1})}
+  for(const it of S.placed){const d=ITEMS[it.item];if(d.z==='wall'||d.flat||it.item==='seesaw'||d.h*4<18||Math.abs(it.y+d.h*4-F)>1.5)continue;const L=it.x,R=it.x+d.w*4;spots.push({u:it.u,spotX:L+PW*.15,face:-1},{u:it.u,spotX:R-PW*.15,face:1})}
   const ok=spots.filter(o=>o.spotX>PW/2&&o.spotX<W-PW/2),p=pick(home().filter(q=>freePet(q)&&supportOf(q)?.floor));if(!ok.length||!p)return false;
   const o=pick(ok);clearUse(p);p.plan=[];p.next=null;p.after=null;const went=goTo(p,SURF[0],o.spotX,{kind:'hide',u:o.u,face:o.face});
   if(went&&Math.random()<.5){if(qSay)qSayEnd();qSayLine(p,t('hideSay'),2600)}  /* 一半會先說一聲再躲 */
@@ -2934,7 +2952,7 @@ function hideTick(now,force){
 function hideWhy(){
   if(S.quiet)return 'quiet';if(deco)return 'deco';if(S.state==='mini')return 'mini';if(!pn.hidden)return 'panel';if(sillMode())return 'sill';
   if(PETS.some(p=>p.hiding))return 'hiding';
-  const {F}=room();if(!S.placed.some(it=>{const d=ITEMS[it.item];return d&&d.z!=='wall'&&!d.flat&&d.h*4>=18&&Math.abs(it.y+d.h*4-F)<=1.5}))return 'furn';
+  const {F}=room();if(!S.placed.some(it=>{const d=ITEMS[it.item];return d&&d.z!=='wall'&&!d.flat&&it.item!=='seesaw'&&d.h*4>=18&&Math.abs(it.y+d.h*4-F)<=1.5}))return 'furn';
   if(!home().some(q=>freePet(q)&&supportOf(q)?.floor))return 'pet';return 'path';
 }
 function unhide(p){p.hiding=false;$('#cws').appendChild(p.el)}
@@ -3057,14 +3075,14 @@ scene.addEventListener('pointermove',e=>{if(!tgrab)return;const g=tgrab;if(!g.mo
   g.hist.push([pt.x,pt.y,performance.now()]);if(g.hist.length>6)g.hist.shift();
   if(!g.moved){g.moved=true;trClose();
     if(g.kind==='paper'){const grp=paperGroups().find(x=>x.a.id===g.gid);if(!grp){tgrab=null;return}const en=grp.items[grp.items.length-1];g.e=en;delete en.pile;delete en.vx;en.held=true;scene.classList.add('tgrab')}
-    else{const b=S.placed.find(x=>x.u===g.u);if(!b){tgrab=null;return}g.b=b;b.held=true;delete b.vx;delete b.vy;scene.classList.add('tgrab');itemEl(b.u)?.classList.add('held');if(ITEMS[b.item].cls==='tz')tzStart(b)}}
+    else{const b=S.placed.find(x=>x.u===g.u);if(!b){tgrab=null;return}g.b=b;b.held=true;delete b.vx;delete b.vy;scene.classList.add('tgrab');itemEl(b.u)?.classList.add('held');if(ITEMS[b.item].cls==='tz')tzStart(b);if(b.item==='plane')planeFrame(b,'gl')}}
   if(g.e){const en=g.e;en.fx=clampN(pt.x-PBW/2,0,W-PBW);en.fy=clampN(pt.y-PBH/2,0,F-PBH);if(!$(`#paperL .pfly[data-tid="${CSS.escape(en.id)}"]`))renderPaper();else $(`#paperL .pfly[data-tid="${CSS.escape(en.id)}"]`).setAttribute('transform',`translate(${en.fx.toFixed(1)} ${en.fy.toFixed(1)})`)}
   if(g.b){const b=g.b,d=ITEMS[b.item];b.x=clampN(pt.x-d.w*2,0,W-d.w*4);b.y=clampN(pt.y-d.h*2,0,F-(d.cls==='tz'?48:d.h*4));itemEl(b.u)?.setAttribute('transform',furnTr(b))}});
 function tgrabEnd(){const g=tgrab;tgrab=null;scene.classList.remove('tgrab');if(!g)return;
   if(!g.moved){if(g.kind==='paper'){trFor===g.gid&&!trPop.hidden?trClose():trShow(g.gid)}return}
   const h=g.hist,a=h[0],z=h[h.length-1],dt=Math.max(.016,(z[2]-a[2])/1000),vx=clampN((z[0]-a[0])/dt,-420,420),vy=clampN((z[1]-a[1])/dt,-420,420);
   if(g.e){const en=g.e;delete en.held;en.fly=true;en.vx=vx;en.vy=vy;renderPaper();save()}
-  if(g.b){const b=g.b;delete b.held;itemEl(b.u)?.classList.remove('held');tzStop();const tz=ITEMS[b.item].cls==='tz';b.vx=tz?0:vx;b.vy=tz?0:vy}}
+  if(g.b){const b=g.b;delete b.held;itemEl(b.u)?.classList.remove('held');tzStop();const tz=ITEMS[b.item].cls==='tz';b.vx=tz?0:vx;b.vy=tz?0:vy;if(b.item==='plane')b.thrown=1}}
 scene.addEventListener('pointerup',e=>{if(tgrab){e.stopPropagation();tgrabEnd()}});
 scene.addEventListener('pointercancel',()=>{if(tgrab)tgrabEnd()});
 /* 便條飛到待辦：小寵物抱著紙條飛過去 */
@@ -3300,7 +3318,59 @@ function bubStep(ts){const now=Date.now(),dt=Math.min(.05,(ts-(bubLT||ts))/1000)
   if(Object.keys(bubOn).length||BUBS.length)bubT=requestAnimationFrame(bubStep);else{bubT=0;bubLT=0}}
 /* 小彩蛋：點留言板會晃一下、打開便條夾（商店和說明都不寫，讓使用者自己發現） */
 $('#wallL').addEventListener('click',e=>{if(deco||root.classList.contains('dress'))return;const g=e.target.closest('.fi.ck');if(!g)return;restart(g,'wig');setTimeout(()=>showNotes(),260)});
-$('#floorL').addEventListener('click',e=>{if(deco||root.classList.contains('dress'))return;if(smallTap(e))return;const f=e.target.closest('.fi.pf');if(f){const it=S.placed.find(x=>x.u===f.dataset.u);if(!it||S.pets.length<2)return;const i=S.pets.indexOf(frameDog(it));it.pp=S.pets[(i+1)%S.pets.length].id;save();const o=f.querySelector('.pfp');if(o){o.outerHTML=framePet(it);restart(f.querySelector('.pfl'),'go')}return}const g=e.target.closest('.fi.bb');if(!g)return;const it=S.placed.find(x=>x.u===g.dataset.u);if(it)bubToggle(it)});
+$('#floorL').addEventListener('click',e=>{if(deco||root.classList.contains('dress'))return;const sw=e.target.closest('.fi.ssw');if(sw){ssTap(sw);return}if(smallTap(e))return;const f=e.target.closest('.fi.pf');if(f){const it=S.placed.find(x=>x.u===f.dataset.u);if(!it||S.pets.length<2)return;const i=S.pets.indexOf(frameDog(it));it.pp=S.pets[(i+1)%S.pets.length].id;save();const o=f.querySelector('.pfp');if(o){o.outerHTML=framePet(it);restart(f.querySelector('.pfl'),'go')}return}const g=e.target.closest('.fi.bb');if(!g)return;const it=S.placed.find(x=>x.u===g.dataset.u);if(it)bubToggle(it)});
+/* ---------- 蹺蹺板、紙飛機（2026-12-10） ---------- */
+/* 蹺蹺板：兩端各一個 ssw 平台。寵物坐上去（mode 'seesaw'），另一邊有人就一起一上一下（每 0.6 秒換邊），玩 6～8 秒；
+   只有一隻時坐在低的那邊等，七成五會叫一隻有空的寵物過來；這時點蹺蹺板＝幫牠壓下另一頭，牠會被翹起來 0.6 秒（等待時間延長）。
+   開心：一起玩時兩隻都笑眼（.pet.happy），換邊時翹高的那隻 25% 冒愛心；你點一下時笑眼 1.2 秒（e.joy）＋每次愛心；一隻在等時維持平常表情。
+   木板姿勢是三張像素圖（.s0／.sL／.sR），寵物的上下位移 p.oy 依牠所在位置的木板高度算（drawPet 只在 seesaw 模式套用） */
+const ssMid=it=>it.x+ITEMS.seesaw.w*2;
+function ssSpot(it,sd){const s=SURF.find(f=>f.u===it.u&&f.role==='ssw'&&(sd==='L'?f.x0<ssMid(it):f.x0>=ssMid(it)));return s?{surf:s,spotX:sd==='L'?s.x0+18:s.x1-18}:null}
+function ssTaken(it,sd,me){const e=SSW[it.u];if(e&&e[sd]&&e[sd]!==me)return true;return PETS.some(q=>q!==me&&q.goal&&q.goal.kind==='seesaw'&&q.goal.u===it.u&&q.goal.side===sd)}
+function ssOpt(p,it){const sides=['L','R'].filter(sd=>!ssTaken(it,sd,p));if(!sides.length)return null;const sd=pick(sides),o=ssSpot(it,sd);return o&&Object.assign(o,{kind:'seesaw',u:it.u,side:sd})}
+function ssSit(p,g,it){
+  if(!it)return setMode(p,'idle',1);const sd=g.side||(p.x+PW/2<ssMid(it)?'L':'R'),e=SSW[it.u]||(SSW[it.u]={L:null,R:null,ph:0,push:0});
+  if(e[sd]&&e[sd]!==p)return setMode(p,'idle',1);
+  e[sd]=p;p.using=it.u;p.face=sd==='L'?1:-1;p.oy=0;const mate=e[sd==='L'?'R':'L'];
+  if(mate){const T=6+Math.random()*2;setMode(p,'seesaw',T);mate.t=T;e.ph=0;e.push=0}
+  else{setMode(p,'seesaw',6+Math.random()*2);ssInvite(p,it,sd==='L'?'R':'L')}
+}
+function ssInvite(p,it,sd){if(Math.random()>=.75)return;const o=ssSpot(it,sd);if(!o)return;
+  const q=home().filter(x=>x!==p&&freePet(x)&&!x.goal&&!x.using).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x))[0];if(!q)return;
+  clearUse(q);q.plan=[];q.next=null;q.after=null;goTo(q,o.surf,o.spotX,{kind:'seesaw',u:it.u,side:sd})}
+function ssUpdate(dt){
+  for(const u in SSW){const e=SSW[u],it=S.placed.find(x=>x.u===u&&x.item==='seesaw');
+    for(const sd of ['L','R']){const q=e[sd];if(q&&(!it||q.mode!=='seesaw'||q.using!==u)){q.oy=0;q.el.classList.remove('happy');e[sd]=null}}
+    let tilt=0;
+    if(e.joy>0)e.joy-=dt;
+    if(e.L&&e.R){e.ph+=dt;tilt=Math.floor(e.ph/.6)%2?'R':'L'}
+    else if(e.L||e.R){const sd=e.L?'L':'R';if(e.push>0){e.push-=dt;tilt=sd==='L'?'R':'L'}else tilt=sd}
+    for(const sd of ['L','R'])if(e[sd])e[sd].el.classList.toggle('happy',!!(e.L&&e.R)||e.joy>0);
+    if(e.L&&e.R&&tilt&&ssTilt[u]&&ssTilt[u]!==tilt&&Math.random()<.25){const up=e[tilt==='L'?'R':'L'];popAt(up.el,HEART,'o',5.5,-4)}
+    if(ssTilt[u]!==(tilt||undefined)){if(tilt)ssTilt[u]=tilt;else delete ssTilt[u];const g=it&&itemEl(u);if(g){g.classList.remove('tL','tR');if(tilt)g.classList.add('t'+(it.flip?{L:'R',R:'L'}:{L:'L',R:'R'})[tilt])}}
+    for(const sd of ['L','R']){const q=e[sd];if(!q)continue;const rows=Math.round((23.5-(q.x+PW/2-it.x)/2)/23.5*5);q.oy=!tilt?0:(tilt==='L'?rows:-rows)*2}
+    if(!e.L&&!e.R)delete SSW[u]}
+}
+function ssTap(g){const it=S.placed.find(x=>x.u===g.dataset.u),e=it&&SSW[it.u];if(!e||(e.L&&e.R)||e.push>0)return;const q=e.L||e.R;if(!q)return;
+  e.push=.6;e.joy=1.2;q.t=Math.min(q.t+1.5,14);popAt(q.el,HEART,'o',5.5,-4)}
+/* 紙飛機：丟出去（或寵物射出去）先往上衝、再慢慢滑翔下來（下降速度上限 55），撞牆會掉頭；
+   往哪飛就朝哪（b.flip），角度依狀態換圖：.up 往上、.gl 滑翔、平放沒有 class（b.pf 記目前的圖）。落地後最近的寵物跳過去撲 */
+function planeFrame(b,f){if((b.pf||'')===f)return;if(f)b.pf=f;else delete b.pf;const g=itemEl(b.u);if(g){g.classList.remove('up','gl');if(f)g.classList.add(f)}}
+function planeStep(b,dt,W){const def=ITEMS.plane,w=def.w*4,h=def.h*4;
+  b.x+=(b.vx||0)*dt;
+  if(b.x<0){b.x=0;b.vx=Math.abs(b.vx||0)*.35}if(b.x>W-w){b.x=W-w;b.vx=-Math.abs(b.vx||0)*.35}
+  if(b.vy!=null){if(b.y<0&&b.vy<0){b.y=0;b.vy=0}
+    b.vy+=(b.vy<0?GRAV*.55:260)*dt;if(b.vy>55)b.vy=Math.max(55,b.vy-700*dt);b.vx=(b.vx||0)*Math.pow(.6,dt);
+    const by=b.y+h,ny=b.y+b.vy*dt,cx=b.x+w/2;let land=null;
+    for(const sf of SURF)if(cx>=sf.x0&&cx<=sf.x1&&sf.y>=by-.5&&sf.y<=ny+h&&(land==null||sf.y<land))land=sf.y;
+    if(land!=null){b.y=land-h;b.vy=null;b.vx=(b.vx||0)*.4;planeFrame(b,'');if(b.thrown){delete b.thrown;const p=chasers(b.x+w/2,1)[0];if(p)chaseTo(p,b.x+w/2)}}
+    else{b.y=ny;if(Math.abs(b.vx)>6)b.flip=b.vx<0;planeFrame(b,b.vy<-15?'up':'gl')}}
+  else if(b.vx){const sgn=Math.sign(b.vx);b.vx-=sgn*260*dt;if(Math.sign(b.vx)!==sgn)b.vx=0;if(!ballSurf(b))b.vy=0}
+  const g=itemEl(b.u);if(g)g.setAttribute('transform',furnTr(b));
+  if(!b.vx&&b.vy==null){b.x=Math.round(b.x);b.y=Math.round(b.y);delete b.vx;delete b.vy;delete b.thrown;save()}}
+/* 寵物自己射紙飛機：走到紙飛機旁邊，往房間中間射出去（toyGoal 有一半機率列入） */
+function planeLaunch(p,g,it){if(!it||it.held||it.vx||it.vy!=null)return setMode(p,'idle',1);const dir=g.dir||1;p.face=dir;react(p,'jump');
+  it.vx=dir*(140+Math.random()*60);it.vy=-(220+Math.random()*60);it.flip=dir<0;it.thrown=1;setMode(p,'idle',1.2)}
 /* ---------- 便條探頭討拍（2026-12-08） ---------- */
 /* 便條開著時，每 1～3 分鐘最多一次：寵物從某張便條上緣探頭 5 秒；打字中不出現（停手 4 秒後才會）。
    一半機率手上拿著一張買過的貼紙：點牠就貼到那張便條上（文字下面、位置隨機）；沒拿貼紙就冒愛心。
