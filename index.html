@@ -137,6 +137,8 @@ html.quiet .sw::before{opacity:1}
 .eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5s infinite}
 .look{transition:transform .25s ease-out}
 .slp{display:none}
+.fi.pnw .pwh{transform-box:fill-box;transform-origin:center}.fi.pnw.spin .pwh{animation:pwr .36s steps(4) infinite}@keyframes pwr{to{transform:rotate(360deg)}}   /* 小風車：一次轉 90 度，像素不變形 */
+.gprop.gbl{transform-box:fill-box;transform-origin:50% 100%;animation:gbl .45s ease-out}@keyframes gbl{from{transform:scale(0)}}   /* 表演時冒出來的旗子、葉子、花 */
 .hap{display:none}.pet.happy .hap{display:inline}.pet.happy .eyes{display:none}html.quiet .hap{display:none!important}   /* 笑眼 ^ ^（蹺蹺板） */
 #c4 .slp{display:inline}#c4 .eyes{display:none}#c4.awake .slp{display:none}#c4.awake .eyes{display:inline}
 .qz{opacity:0}
@@ -219,7 +221,7 @@ html.quiet .qz{opacity:1;transition:opacity 1s}
 #giver.run{visibility:visible;animation:give 6s ease-in-out forwards}
 #giver.run .clv{animation:clv 6s ease-in-out forwards}
 .fhit{fill:transparent;pointer-events:none}
-.tzH,.fi.tz.held .tzF{display:none}.fi.tz.held .tzH{display:inline}.fi.bb .fhit,.fi.ck .fhit,.fi.pf .fhit,.fi.mg .fhit,.fi.hg .fhit,.fi.dl .fhit,.fi.lp .fhit{pointer-events:all;cursor:pointer}html.deco .fi.bb .fhit,html.deco .fi.ck .fhit,html.deco .fi.pf .fhit,html.deco .fi.mg .fhit,html.deco .fi.hg .fhit,html.deco .fi.dl .fhit,html.deco .fi.lp .fhit{cursor:grab}html.dress .fi.bb .fhit,html.dress .fi.ck .fhit,html.dress .fi.pf .fhit,html.dress .fi.mg .fhit,html.dress .fi.hg .fhit,html.dress .fi.dl .fhit,html.dress .fi.lp .fhit{pointer-events:none}
+.tzH,.fi.tz.held .tzF{display:none}.fi.tz.held .tzH{display:inline}.fi.bb .fhit,.fi.ck .fhit,.fi.pf .fhit,.fi.mg .fhit,.fi.hg .fhit,.fi.dl .fhit,.fi.lp .fhit,.fi.pnw .fhit{pointer-events:all;cursor:pointer}html.deco .fi.bb .fhit,html.deco .fi.ck .fhit,html.deco .fi.pf .fhit,html.deco .fi.mg .fhit,html.deco .fi.hg .fhit,html.deco .fi.dl .fhit,html.deco .fi.lp .fhit,html.deco .fi.pnw .fhit{cursor:grab}html.dress .fi.bb .fhit,html.dress .fi.ck .fhit,html.dress .fi.pf .fhit,html.dress .fi.mg .fhit,html.dress .fi.hg .fhit,html.dress .fi.dl .fhit,html.dress .fi.lp .fhit,html.dress .fi.pnw .fhit{pointer-events:none}
 .stm{display:none}.fi.mg.go .stm{display:inline}.fi.mg.go .sw{opacity:0;animation:stm 1.6s ease-out 2}.fi.mg.go .sw+.sw{animation-delay:.5s}@keyframes stm{0%{opacity:0;transform:translateY(.6px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-1.2px)}}
 .fi.hg .hgb{transform-box:fill-box;transform-origin:50% 50%}.fi.hg.flip .hgb{animation:hgf .45s ease-in-out}@keyframes hgf{from{transform:rotate(-180deg)}to{transform:rotate(0)}}
 .fi.dl .dlw{transform-box:fill-box;transform-origin:50% 100%}.fi.dl.wob .dlw{animation:dlw 1.3s ease-out}@keyframes dlw{12%{transform:rotate(-16deg)}30%{transform:rotate(12deg)}48%{transform:rotate(-8deg)}66%{transform:rotate(5deg)}84%{transform:rotate(-2deg)}}
@@ -997,6 +999,11 @@ wearGroup:['衣服','Clothes','服'],petOut:['這隻正在出門，回家後再�
 it_teaser:['逗貓棒','Teaser wand','ねこじゃらし'],it_bubbles:['吹泡泡','Bubbles','シャボン玉'],it_beanbag:['懶骨頭','Beanbag','ビーズクッション'],it_books:['一疊書','Stack of books','本の山'],it_cactus:['小仙人掌','Little cactus','ミニサボテン'],it_frame:['相框','Photo frame','写真立て'],it_mug:['馬克杯','Mug','マグカップ'],it_hourglass:['小沙漏','Hourglass','すなどけい'],it_doll:['搖搖玩偶','Wobble doll','ゆらゆら人形'],it_desklamp:['檯燈','Desk lamp','デスクライト'],it_cork:['軟木留言板','Corkboard','コルクボード'],it_sofa:['沙發','Sofa','ソファ'],it_bed:['床','Bed','ベッド'],it_ball:['球','Ball','ボール'],it_swing:['鞦韆','Swing','ブランコ'],it_slide:['溜滑梯','Slide','すべり台'],it_aquarium:['魚缸','Fish tank','水槽'],it_computer:['電腦桌','Computer desk','パソコンデスク'],it_tramp:['彈簧床','Trampoline','トランポリン'],it_tower:['貓跳台','Climbing tower','キャットタワー'],
 ds_teaser:['按住揮一揮，寵物會追著撲','Hold and wave it. Pets will pounce.','つかんでふると、ペットが飛びつくよ'],ds_bubbles:['點一下吹泡泡，寵物會跳起來戳破','Tap to blow bubbles. Pets jump to pop them.','タップでシャボン玉。ペットがはじきに跳ぶよ'],ds_sofa:['會去坐著休息','Takes a seat here','座ってくつろぐ'],ds_bed:['會去睡覺，安靜模式也睡這','Naps here, even in quiet mode','ここで寝る。おやすみ中も'],ds_ball:['會去踢著玩','Kicks it around','けって遊ぶ'],ds_swing:['會去盪鞦韆','Swings on it','こいで遊ぶ'],ds_slide:['爬上去再溜下來','Climbs up, slides down','のぼってすべる'],ds_aquarium:['會去看魚','Watches the fish','魚をながめる'],ds_computer:['會假裝在打字','Pretends to type','タイピングのまね'],ds_tramp:['會在上面彈跳','Bounces on it','ぴょんぴょん跳ねる'],ds_tower:['可以一層層爬上去','Climbs level by level','一段ずつのぼる'],
 it_seesaw:['蹺蹺板','Seesaw','シーソー'],it_plane:['紙飛機','Paper plane','紙ひこうき'],ds_seesaw:['兩隻寵物｜會一起玩','Pets ride it together.','ペットが｜いっしょに遊ぶよ'],ds_plane:['抓起來｜丟丟看','Grab it and give it a toss.','つかんで｜投げてみて'],stSeesaw:['{n} 在玩蹺蹺板','{n} is on the seesaw','{n}はシーソーで遊んでる'],
+/* 2026-12-11 同品種聚會、專屬布景、小舞台 */
+it_stonehill:['石頭小山','Stone hill','石の小山'],it_pinwheel:['小風車','Pinwheel','かざぐるま'],it_flowerpot:['小花盆','Flower pot','植木鉢'],it_burrow:['兔子洞','Bunny burrow','うさぎの穴'],it_stage:['小舞台','Little stage','ミニステージ'],
+ds_stonehill:['小石頭｜會爬上去','Pebbles climb it.','こいしが｜のぼるよ'],ds_pinwheel:['雲朵｜會來吹','Clouds come to blow it.','くもが｜ふきにくるよ'],ds_flowerpot:['豆芽｜會跳進去','Sprouts hop in.','ふたばが｜とびこむよ'],ds_burrow:['麻糬兔｜會鑽來鑽去','Mochi bunnies pop in and out.','もちうさが｜もぐりこむよ'],ds_stage:['寵物｜會上台表演','Pets put on a show.','ペットが｜発表するよ'],
+stGPebble:['{n} 和夥伴疊成一座小山','{n} and friends stacked into a little mountain','{n}たちが重なって小さな山になった'],stGCloud:['{n} 和夥伴擠成一朵大雲','{n} and friends puffed into one big cloud','{n}たちがくっついて大きなくもになった'],stGSprout:['{n} 和夥伴排成一排小花圃','{n} and friends lined up like a little garden','{n}たちが並んで小さな花だんになった'],stGBunny:['{n} 和夥伴在疊高高','{n} and a friend are stacking up','{n}たちが上に重なってる'],stGBunny3:['{n} 和夥伴輪流跳過彼此','{n} and friends are playing leapfrog','{n}たちがかわりばんこにとびこえてる'],
+stMtn:['{n} 坐在石頭小山的山頂','{n} is sitting on top of the stone hill','{n}は石の小山のてっぺんにすわってる'],stPin:['{n} 在吹小風車','{n} is blowing the pinwheel','{n}はかざぐるまをふいてる'],stPot:['{n} 把自己種在小花盆裡','{n} planted itself in the flower pot','{n}は植木鉢に植わってる'],stBur:['{n} 在兔子洞鑽來鑽去','{n} is popping in and out of the burrow','{n}はうさぎの穴を出たり入ったりしてる'],stStage:['{n} 在小舞台上表演','{n} is performing on the little stage','{n}はミニステージで発表中'],stAud:['{n} 在台下看表演','{n} is watching the show','{n}は客席で見てる'],
 we_strawhat:['草帽','Straw hat','麦わら帽子'],we_beanie:['毛帽','Beanie','ニット帽'],we_bow:['蝴蝶結','Bow','リボン'],we_glasses:['圓眼鏡','Round glasses','丸めがね'],we_shades:['墨鏡','Sunglasses','サングラス'],we_scarf:['圍巾','Scarf','マフラー'],we_bowtie:['領結','Bow tie','蝶ネクタイ'],we_cape:['小披風','Little cape','ちいさなマント'],
 it_sv_leaf:['圓葉子','Round leaf','まるい葉っぱ'],it_sv_stone:['小石頭','Smooth stone','すべすべの石'],it_sv_shell:['貝殼','Seashell','貝がら'],it_sv_acorn:['橡實','Acorn','どんぐり'],it_sv_sea:['明信片：海邊','Postcard: seaside','ポストカード：海'],it_sv_mtn:['明信片：山上','Postcard: mountains','ポストカード：山'],it_sv_night:['明信片：夜市','Postcard: night market','ポストカード：夜市'],it_sv_photo:['拍立得','Polaroid','チェキ'],
 sl_sv_leaf:['在公園撿到一片很圓的葉子，圓得剛剛好。','Found a perfectly round leaf in the park.','公園でまんまるの葉っぱを拾ったよ。'],
@@ -1273,6 +1280,16 @@ ITEMS.seesaw={z:'floor',tab:'toy',stand:1,w:24,h:7,price:200,cls:'ssw',tops:[[0,
 ITEMS.plane={z:'sit',tab:'toy',w:9,h:4.5,price:60,ball:1,use:'launch',cls:'pln',art:"<g class=\"plL\" transform=\"scale(0.5) translate(0 0)\"><path fill=\"#ffffff\" d=\"M1 1h1v1h-1zM2 2h4v1h-4zM3 3h6v1h-6zM4 4h9v1h-9zM12 5h5v1h-5z\"/><path fill=\"#c5dcf0\" d=\"M5 5h7v1h-7zM6 6h10v1h-10zM7 7h3v1h-3z\"/><path fill=\"#4f78a8\" d=\"M1 0h1v1h-1zM0 1h1v1h-1zM2 1h4v1h-4zM1 2h1v1h-1zM6 2h3v1h-3zM2 3h1v1h-1zM9 3h4v1h-4zM3 4h1v1h-1zM13 4h4v1h-4zM4 5h1v1h-1zM17 5h1v1h-1zM5 6h1v1h-1zM16 6h1v1h-1zM6 7h1v1h-1zM10 7h6v1h-6zM7 8h3v1h-3z\"/></g><g class=\"plU\" transform=\"scale(0.5) translate(0 -5)\"><path fill=\"#ffffff\" d=\"M14 2h2v1h-2zM12 3h3v1h-3zM9 4h5v1h-5zM6 5h6v1h-6zM4 6h7v1h-7zM1 7h9v1h-9zM2 8h7v1h-7zM5 9h3v1h-3z\"/><path fill=\"#8fb3d9\" d=\"M17 1h1v1h-1zM16 2h1v1h-1zM15 3h1v1h-1zM14 4h1v1h-1zM12 5h3v1h-3zM11 6h3v1h-3zM10 7h3v1h-3zM9 8h3v1h-3zM8 9h4v1h-4zM8 10h3v1h-3z\"/><path fill=\"#c5dcf0\" d=\"M15 4h1v1h-1zM12 8h1v1h-1zM7 10h1v1h-1zM8 11h3v1h-3zM8 12h2v1h-2z\"/><path fill=\"#4f78a8\" d=\"M17 0h1v1h-1zM14 1h3v1h-3zM18 1h1v1h-1zM12 2h2v1h-2zM17 2h1v1h-1zM9 3h3v1h-3zM16 3h1v1h-1zM6 4h3v1h-3zM16 4h1v1h-1zM4 5h2v1h-2zM15 5h1v1h-1zM1 6h3v1h-3zM14 6h1v1h-1zM0 7h1v1h-1zM13 7h1v1h-1zM1 8h1v1h-1zM13 8h1v1h-1zM2 9h3v1h-3zM12 9h1v1h-1zM5 10h2v1h-2zM11 10h1v1h-1zM7 11h1v1h-1zM11 11h1v1h-1zM7 12h1v1h-1zM10 12h1v1h-1zM8 13h2v1h-2z\"/></g><g class=\"plG\" transform=\"scale(0.5) translate(0 -4)\"><path fill=\"#ffffff\" d=\"M1 1h1v1h-1zM2 2h3v1h-3zM3 3h5v1h-5zM4 4h7v1h-7zM5 5h9v1h-9zM6 6h11v1h-11z\"/><path fill=\"#8fb3d9\" d=\"M7 7h10v1h-10zM8 8h5v1h-5z\"/><path fill=\"#c5dcf0\" d=\"M17 7h1v1h-1zM7 8h1v1h-1zM13 8h2v1h-2zM7 9h5v1h-5zM6 10h4v1h-4zM6 11h1v1h-1z\"/><path fill=\"#4f78a8\" d=\"M1 0h1v1h-1zM0 1h1v1h-1zM2 1h3v1h-3zM1 2h1v1h-1zM5 2h3v1h-3zM2 3h1v1h-1zM8 3h3v1h-3zM3 4h1v1h-1zM11 4h3v1h-3zM4 5h1v1h-1zM14 5h3v1h-3zM5 6h1v1h-1zM17 6h1v1h-1zM6 7h1v1h-1zM18 7h1v1h-1zM6 8h1v1h-1zM15 8h3v1h-3zM6 9h1v1h-1zM12 9h3v1h-3zM5 10h1v1h-1zM10 10h2v1h-2zM5 11h1v1h-1zM7 11h3v1h-3zM6 12h1v1h-1z\"/></g>"};
 SHOP.toy.push('seesaw','plane');
 
+/* 2026-12-11 新增：同品種的專屬布景＋共用小舞台（「互動」分頁，放地上）。
+   sp：哪個品種會去玩（'*'＝大家都會）；use:'show' 表示由「同品種聚會、專屬布景」區塊的表演程式控制；nohide：不給躲貓貓躲。
+   石頭小山的山頂是 U 形石座（寬度剛好是小石頭）；小風車的風車頭包在 .pwh，轉的時候整個轉 90 度一格 */
+ITEMS.stonehill={z:'floor',tab:'toy',w:23,h:11,price:120,use:'show',sp:'pebble',cls:'sth',art:"<g transform=\"scale(0.5)\"><path fill=\"#6f9a4a\" d=\"M13 0h1v1h-1zM33 0h1v1h-1zM13 1h1v1h-1zM16 5h15v1h-15zM4 12h1v1h-1zM3 13h2v1h-2zM41 13h2v1h-2z\"/><path fill=\"#b3ada4\" d=\"M14 0h1v1h-1zM32 0h1v1h-1zM8 7h30v1h-30zM1 14h44v1h-44z\"/><path fill=\"#5d5853\" d=\"M15 0h1v1h-1zM31 0h1v1h-1zM15 1h1v1h-1zM31 1h1v1h-1zM15 2h1v1h-1zM31 2h1v1h-1zM15 3h1v1h-1zM31 3h1v1h-1z\"/><path fill=\"#7f7a73\" d=\"M14 1h1v1h-1zM14 2h1v1h-1zM13 3h2v1h-2zM13 4h3v1h-3zM13 5h3v1h-3zM12 6h20v1h-20zM11 8h23v1h-23zM10 9h25v1h-25zM8 10h14v1h-14zM23 10h12v1h-12zM8 11h15v1h-15zM24 11h11v1h-11zM7 12h29v1h-29zM7 13h29v1h-29zM4 15h37v1h-37zM4 16h37v1h-37zM2 17h10v1h-10zM13 17h28v1h-28zM1 18h12v1h-12zM14 18h16v1h-16zM31 18h11v1h-11zM1 19h30v1h-30zM32 19h10v1h-10zM1 20h41v1h-41z\"/><path fill=\"#6a655f\" d=\"M32 1h1v1h-1zM32 2h1v1h-1zM32 3h2v1h-2zM31 4h3v1h-3zM31 5h3v1h-3zM32 6h3v1h-3zM34 8h3v1h-3zM35 9h3v1h-3zM22 10h1v1h-1zM35 10h3v1h-3zM23 11h1v1h-1zM35 11h3v1h-3zM36 12h3v1h-3zM36 13h3v1h-3zM41 15h3v1h-3zM41 16h3v1h-3zM12 17h1v1h-1zM41 17h3v1h-3zM13 18h1v1h-1zM30 18h1v1h-1zM42 18h3v1h-3zM31 19h1v1h-1zM42 19h3v1h-3zM42 20h3v1h-3z\"/><path fill=\"#55514c\" d=\"M33 1h1v1h-1zM13 2h1v1h-1zM33 2h1v1h-1zM12 3h1v1h-1zM34 3h1v1h-1zM12 4h1v1h-1zM34 4h1v1h-1zM12 5h1v1h-1zM34 5h1v1h-1zM11 6h1v1h-1zM35 6h1v1h-1zM8 8h1v1h-1zM37 8h1v1h-1zM7 9h1v1h-1zM38 9h1v1h-1zM7 10h1v1h-1zM38 10h1v1h-1zM7 11h1v1h-1zM38 11h1v1h-1zM6 12h1v1h-1zM39 12h1v1h-1zM6 13h1v1h-1zM39 13h1v1h-1zM1 15h1v1h-1zM44 15h1v1h-1zM1 16h1v1h-1zM44 16h1v1h-1zM1 17h1v1h-1zM44 17h1v1h-1zM0 18h1v1h-1zM45 18h1v1h-1zM0 19h1v1h-1zM45 19h1v1h-1zM0 20h1v1h-1zM45 20h1v1h-1zM0 21h46v1h-46z\"/><path fill=\"#86b85a\" d=\"M16 4h15v1h-15z\"/><path fill=\"#918b83\" d=\"M9 8h2v1h-2zM8 9h2v1h-2zM2 15h2v1h-2zM2 16h2v1h-2z\"/></g>"};
+ITEMS.pinwheel={z:'floor',tab:'toy',w:7,h:11.5,price:80,use:'show',sp:'cloud',cls:'pnw',nohide:1,art:"<g transform=\"scale(0.5)\"><g class=\"pwh\"><path fill=\"#b2dc94\" d=\"M0 0h1v1h-1zM0 1h2v1h-2zM1 2h2v1h-2zM2 3h2v1h-2zM3 4h2v1h-2zM4 5h2v1h-2zM5 6h1v1h-1z\"/><path fill=\"#e57373\" d=\"M7 0h5v1h-5zM7 1h4v1h-4zM7 2h3v1h-3zM7 3h2v1h-2zM7 4h1v1h-1z\"/><path fill=\"#f3a3a3\" d=\"M12 0h2v1h-2zM11 1h2v1h-2zM10 2h2v1h-2zM9 3h2v1h-2zM8 4h2v1h-2zM7 5h2v1h-2z\"/><path fill=\"#86c46a\" d=\"M0 2h1v1h-1zM0 3h2v1h-2zM0 4h3v1h-3zM0 5h4v1h-4zM0 6h5v1h-5z\"/><path fill=\"#6b5038\" d=\"M6 6h2v1h-2zM6 7h2v1h-2z\"/><path fill=\"#f7e08a\" d=\"M8 7h1v1h-1zM8 8h2v1h-2zM9 9h2v1h-2zM10 10h2v1h-2zM11 11h2v1h-2zM12 12h2v1h-2zM13 13h1v1h-1z\"/><path fill=\"#f2c94c\" d=\"M9 7h5v1h-5zM10 8h4v1h-4zM11 9h3v1h-3zM12 10h2v1h-2zM13 11h1v1h-1z\"/><path fill=\"#a9cdea\" d=\"M5 8h2v1h-2zM4 9h2v1h-2zM3 10h2v1h-2zM2 11h2v1h-2zM1 12h2v1h-2zM0 13h2v1h-2z\"/><path fill=\"#74abe0\" d=\"M6 9h1v1h-1zM5 10h2v1h-2zM4 11h3v1h-3zM3 12h4v1h-4zM2 13h5v1h-5z\"/></g><path fill=\"#b9875a\" d=\"M6 13h2v1h-2zM6 14h1v1h-1zM6 15h1v1h-1zM6 16h1v1h-1zM6 17h1v1h-1zM6 18h1v1h-1zM6 19h1v1h-1zM6 20h1v1h-1z\"/><path fill=\"#8a5f3c\" d=\"M7 14h1v1h-1zM7 15h1v1h-1zM7 16h1v1h-1zM7 17h1v1h-1zM7 18h1v1h-1zM7 19h1v1h-1zM7 20h1v1h-1zM5 21h4v1h-4zM4 22h6v1h-6z\"/></g>"};
+ITEMS.flowerpot={z:'floor',tab:'toy',w:12,h:5.5,price:100,use:'show',sp:'sprout',cls:'fpt',nohide:1,art:"<g transform=\"scale(0.5)\"><path fill=\"#d98256\" d=\"M1 0h22v1h-22zM0 1h2v1h-2zM22 1h2v1h-2zM0 2h24v1h-24z\"/><path fill=\"#5a3d28\" d=\"M2 1h20v1h-20z\"/><path fill=\"#a5532f\" d=\"M0 3h24v1h-24zM21 5h1v1h-1zM20 6h1v1h-1zM20 7h1v1h-1zM19 8h1v1h-1zM19 9h1v1h-1zM4 10h16v1h-16z\"/><path fill=\"#c2673f\" d=\"M1 4h22v1h-22zM1 5h1v1h-1zM3 5h18v1h-18zM22 5h1v1h-1zM2 6h1v1h-1zM4 6h16v1h-16zM21 6h1v1h-1zM2 7h18v1h-18zM21 7h1v1h-1zM3 8h16v1h-16zM20 8h1v1h-1zM3 9h16v1h-16zM20 9h1v1h-1z\"/><path fill=\"#dd9670\" d=\"M2 5h1v1h-1zM3 6h1v1h-1z\"/></g>"};
+ITEMS.burrow={z:'floor',tab:'toy',w:32.5,h:5,price:150,use:'show',sp:'bunny',cls:'brw',nohide:1,art:"<g transform=\"scale(0.5)\"><path fill=\"#6f9a4a\" d=\"M13 0h2v1h-2zM16 0h1v1h-1z\"/><path fill=\"#c09468\" d=\"M8 1h13v1h-13zM5 2h11v1h-11zM3 3h4v1h-4zM2 4h2v1h-2zM1 5h2v1h-2zM1 6h1v1h-1zM0 7h1v1h-1z\"/><path fill=\"#a57a4e\" d=\"M16 2h8v1h-8zM7 3h19v1h-19zM4 4h2v1h-2zM23 4h3v1h-3zM3 5h1v1h-1zM25 5h1v1h-1zM2 6h2v1h-2zM25 6h1v1h-1zM1 7h3v1h-3zM25 7h1v1h-1zM0 8h26v1h-26zM0 9h25v1h-25z\"/><path fill=\"#3b2a1d\" d=\"M6 4h17v1h-17zM4 5h21v1h-21zM4 6h21v1h-21zM4 7h21v1h-21z\"/><path fill=\"#7d5a38\" d=\"M26 4h1v1h-1zM26 5h2v1h-2zM26 6h3v1h-3zM26 7h4v1h-4zM26 8h4v1h-4zM25 9h5v1h-5z\"/><path fill=\"#6f9a4a\" d=\"M48 0h2v1h-2zM51 0h1v1h-1z\"/><path fill=\"#c09468\" d=\"M43 1h13v1h-13zM40 2h11v1h-11zM38 3h4v1h-4zM37 4h2v1h-2zM36 5h2v1h-2zM36 6h1v1h-1zM35 7h1v1h-1z\"/><path fill=\"#a57a4e\" d=\"M51 2h8v1h-8zM42 3h19v1h-19zM39 4h2v1h-2zM58 4h3v1h-3zM38 5h1v1h-1zM60 5h1v1h-1zM37 6h2v1h-2zM60 6h1v1h-1zM36 7h3v1h-3zM60 7h1v1h-1zM35 8h26v1h-26zM35 9h25v1h-25z\"/><path fill=\"#3b2a1d\" d=\"M41 4h17v1h-17zM39 5h21v1h-21zM39 6h21v1h-21zM39 7h21v1h-21z\"/><path fill=\"#7d5a38\" d=\"M61 4h1v1h-1zM61 5h2v1h-2zM61 6h3v1h-3zM61 7h4v1h-4zM61 8h4v1h-4zM60 9h5v1h-5z\"/></g>"};
+ITEMS.stage={z:'floor',tab:'toy',w:24,h:15,price:180,use:'show',sp:'*',cls:'stg',nohide:1,art:"<g transform=\"scale(0.5)\"><path fill=\"#e8b931\" d=\"M0 0h2v1h-2zM46 0h2v1h-2zM10 4h3v1h-3zM16 4h3v1h-3zM22 4h3v1h-3zM28 4h3v1h-3zM34 4h3v1h-3zM2 11h3v1h-3zM43 11h3v1h-3zM2 26h1v1h-1zM7 26h1v1h-1zM12 26h1v1h-1zM17 26h1v1h-1zM22 26h1v1h-1zM27 26h1v1h-1zM32 26h1v1h-1zM37 26h1v1h-1zM42 26h1v1h-1zM47 26h1v1h-1z\"/><path fill=\"#8a5f3c\" d=\"M2 0h44v1h-44zM0 1h1v1h-1zM47 1h1v1h-1zM0 2h1v1h-1zM47 2h1v1h-1zM0 3h1v1h-1zM47 3h1v1h-1zM0 4h1v1h-1zM47 4h1v1h-1zM0 5h1v1h-1zM47 5h1v1h-1zM0 6h1v1h-1zM47 6h1v1h-1zM0 7h1v1h-1zM47 7h1v1h-1zM0 8h1v1h-1zM47 8h1v1h-1zM0 9h1v1h-1zM47 9h1v1h-1zM0 10h1v1h-1zM47 10h1v1h-1zM0 11h1v1h-1zM47 11h1v1h-1zM0 12h1v1h-1zM47 12h1v1h-1zM0 13h1v1h-1zM47 13h1v1h-1zM0 14h1v1h-1zM47 14h1v1h-1zM0 15h1v1h-1zM47 15h1v1h-1zM0 16h1v1h-1zM47 16h1v1h-1zM0 17h1v1h-1zM47 17h1v1h-1zM0 18h1v1h-1zM47 18h1v1h-1zM0 19h1v1h-1zM47 19h1v1h-1zM0 20h1v1h-1zM47 20h1v1h-1zM0 21h1v1h-1zM47 21h1v1h-1zM0 22h1v1h-1zM47 22h1v1h-1zM0 23h1v1h-1zM47 23h1v1h-1zM0 25h48v1h-48z\"/><path fill=\"#d9b48a\" d=\"M1 1h1v1h-1zM46 1h1v1h-1zM1 2h1v1h-1zM46 2h1v1h-1zM1 3h1v1h-1zM46 3h1v1h-1zM1 4h1v1h-1zM46 4h1v1h-1zM1 5h1v1h-1zM46 5h1v1h-1zM1 6h1v1h-1zM46 6h1v1h-1zM1 7h1v1h-1zM46 7h1v1h-1zM1 8h1v1h-1zM46 8h1v1h-1zM1 9h1v1h-1zM46 9h1v1h-1zM1 10h1v1h-1zM46 10h1v1h-1zM1 11h1v1h-1zM46 11h1v1h-1zM1 12h1v1h-1zM46 12h1v1h-1zM1 13h1v1h-1zM46 13h1v1h-1zM1 14h1v1h-1zM46 14h1v1h-1zM1 15h1v1h-1zM46 15h1v1h-1zM1 16h1v1h-1zM46 16h1v1h-1zM1 17h1v1h-1zM46 17h1v1h-1zM1 18h1v1h-1zM46 18h1v1h-1zM1 19h1v1h-1zM46 19h1v1h-1zM1 20h1v1h-1zM46 20h1v1h-1zM1 21h1v1h-1zM46 21h1v1h-1zM1 22h1v1h-1zM46 22h1v1h-1zM1 23h1v1h-1zM46 23h1v1h-1zM0 24h48v1h-48z\"/><path fill=\"#c94a4a\" d=\"M2 1h44v1h-44zM2 2h44v1h-44zM2 3h6v1h-6zM9 3h5v1h-5zM15 3h5v1h-5zM21 3h5v1h-5zM27 3h5v1h-5zM33 3h5v1h-5zM39 3h7v1h-7zM2 4h6v1h-6zM40 4h6v1h-6zM2 5h2v1h-2zM5 5h2v1h-2zM41 5h2v1h-2zM44 5h2v1h-2zM2 6h2v1h-2zM5 6h2v1h-2zM41 6h2v1h-2zM44 6h2v1h-2zM2 7h2v1h-2zM5 7h2v1h-2zM41 7h2v1h-2zM44 7h2v1h-2zM2 8h2v1h-2zM5 8h2v1h-2zM41 8h2v1h-2zM44 8h2v1h-2zM2 9h2v1h-2zM5 9h2v1h-2zM41 9h2v1h-2zM44 9h2v1h-2zM2 10h2v1h-2zM5 10h2v1h-2zM41 10h2v1h-2zM44 10h2v1h-2zM2 12h2v1h-2zM44 12h2v1h-2zM2 13h2v1h-2zM44 13h2v1h-2zM2 14h2v1h-2zM44 14h2v1h-2zM2 15h2v1h-2zM44 15h2v1h-2zM2 16h2v1h-2zM44 16h2v1h-2zM2 17h2v1h-2zM44 17h2v1h-2zM2 18h2v1h-2zM44 18h2v1h-2zM2 19h2v1h-2zM5 19h1v1h-1zM42 19h1v1h-1zM44 19h2v1h-2zM2 20h2v1h-2zM5 20h1v1h-1zM42 20h1v1h-1zM44 20h2v1h-2zM2 21h2v1h-2zM5 21h1v1h-1zM42 21h1v1h-1zM44 21h2v1h-2zM2 22h2v1h-2zM5 22h2v1h-2zM41 22h2v1h-2zM44 22h2v1h-2zM2 23h2v1h-2zM5 23h2v1h-2zM41 23h2v1h-2zM44 23h2v1h-2z\"/><path fill=\"#9e3535\" d=\"M4 5h1v1h-1zM7 5h1v1h-1zM40 5h1v1h-1zM43 5h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM40 6h1v1h-1zM43 6h1v1h-1zM4 7h1v1h-1zM7 7h1v1h-1zM40 7h1v1h-1zM43 7h1v1h-1zM4 8h1v1h-1zM7 8h1v1h-1zM40 8h1v1h-1zM43 8h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM40 9h1v1h-1zM43 9h1v1h-1zM4 10h1v1h-1zM7 10h1v1h-1zM40 10h1v1h-1zM43 10h1v1h-1zM4 12h1v1h-1zM43 12h1v1h-1zM4 13h1v1h-1zM43 13h1v1h-1zM4 14h1v1h-1zM43 14h1v1h-1zM4 15h2v1h-2zM42 15h2v1h-2zM4 16h2v1h-2zM42 16h2v1h-2zM4 17h2v1h-2zM42 17h2v1h-2zM4 18h2v1h-2zM42 18h2v1h-2zM4 19h1v1h-1zM6 19h1v1h-1zM41 19h1v1h-1zM43 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM41 20h1v1h-1zM43 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM41 21h1v1h-1zM43 21h1v1h-1zM4 22h1v1h-1zM7 22h1v1h-1zM40 22h1v1h-1zM43 22h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM40 23h1v1h-1zM43 23h1v1h-1z\"/><path fill=\"#b9875a\" d=\"M0 26h2v1h-2zM3 26h4v1h-4zM8 26h4v1h-4zM13 26h4v1h-4zM18 26h4v1h-4zM23 26h4v1h-4zM28 26h4v1h-4zM33 26h4v1h-4zM38 26h4v1h-4zM43 26h4v1h-4zM0 27h48v1h-48zM0 28h48v1h-48z\"/><path fill=\"#6f4b2e\" d=\"M0 29h48v1h-48z\"/></g>"};
+SHOP.toy.push('stonehill','pinwheel','flowerpot','burrow','stage');
+
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement;
@@ -1388,9 +1405,10 @@ function furnTr(p){const it=ITEMS[p.item];return p.flip?`translate(${p.x+it.w*4}
 const frameDog=p=>S.pets.find(d=>d.id===p.pp)||S.pets[0];
 const FRAMEPH={frame:{x:.5,y:.5,w:5,h:5.5,s:.34,fy:6.05}};
 function framePet(p){const d=frameDog(p),F=FRAMEPH[p.item];if(!d||!F)return '';const q=SP(d.species),s=F.s;return `<svg class="pfp" x="${F.x}" y="${F.y}" width="${F.w}" height="${F.h}" viewBox="${F.x} ${F.y} ${F.w} ${F.h}" overflow="hidden"><g transform="translate(${(F.x+F.w/2-7*s).toFixed(3)} ${(F.fy-8.6*s).toFixed(3)}) scale(${s})">${outfitParts(d.species,d.outfit,true)}${q.body}${q.eyes.map(([x,y])=>`<rect fill="var(--e)" x="${x}" y="${y}" width="1" height="1.5"/>`).join('')}${outfitParts(d.species,d.outfit,false)}${q.top}${q.legA}</g><rect class="pfl" x="${F.x}" y="${F.y}" width="${F.w}" height="${F.h}" fill="#fff" opacity="0"/></svg>`}
-function furnG(p){const it=ITEMS[p.item];return `<g class="fi${p.item==='snackjar'?' jar':''}${it.ball?' kick':''}${it.cls?' '+it.cls:''}${p.held?' held':''}${p.item==='aircon'?' ac'+(p.on?' on':''):''}${p.item==='desklamp'&&p.on?' on':''}${p.item==='seesaw'&&ssTilt[p.u]?' t'+(p.flip?{L:'R',R:'L'}:{L:'L',R:'R'})[ssTilt[p.u]]:''}${p.item==='plane'&&p.pf?' '+p.pf:''}" data-u="${esc(p.u)}" transform="${furnTr(p)}">${it.art}${FRAMEPH[p.item]?framePet(p):''}<rect class="fhit" x="0" y="${p.item==='table'?-2:0}" width="${it.w}" height="${it.h+(p.item==='table'?2:0)}"/></g>`}
+function furnG(p){const it=ITEMS[p.item];return `<g class="fi${p.item==='snackjar'?' jar':''}${it.ball?' kick':''}${it.cls?' '+it.cls:''}${p.held?' held':''}${p.item==='aircon'?' ac'+(p.on?' on':''):''}${p.item==='desklamp'&&p.on?' on':''}${p.item==='seesaw'&&ssTilt[p.u]?' t'+(p.flip?{L:'R',R:'L'}:{L:'L',R:'R'})[ssTilt[p.u]]:''}${p.item==='plane'&&p.pf?' '+p.pf:''}${p.item==='pinwheel'&&millOn(p.u)?' spin':''}" data-u="${esc(p.u)}" transform="${furnTr(p)}">${it.art}${FRAMEPH[p.item]?framePet(p):''}<rect class="fhit" x="0" y="${p.item==='table'?-2:0}" width="${it.w}" height="${it.h+(p.item==='table'?2:0)}"/></g>`}
 let SURF=[];
-const SSW={},ssTilt={};   /* 蹺蹺板：誰坐在哪一邊、現在哪邊低（程式在「蹺蹺板、紙飛機」區塊） */
+const SSW={},ssTilt={};
+const SHOWS=[],MILL={},millOn=u=>MILL[u]>Date.now();   /* 同品種聚會、專屬布景的表演、小風車轉到什麼時候（程式在「同品種聚會、專屬布景、小舞台」區塊） */   /* 蹺蹺板：誰坐在哪一邊、現在哪邊低（程式在「蹺蹺板、紙飛機」區塊） */
 function computeSurfaces(){
   const {W,F}=room();SURF=[{x0:0,x1:W,y:F,floor:1}];
   for(const p of S.placed){const it=ITEMS[p.item];if(!it.stand)continue;
@@ -1482,6 +1500,7 @@ function toyGoal(p,A,only){
   for(const it of S.placed){const def=ITEMS[it.item];if(def.tab!=='toy'||(only&&it.item!==only))continue;
     const roleS=SURF.filter(s=>s.u===it.u&&s.role);
     if(it.item==='seesaw'){const o=ssOpt(p,it);if(o)opts.push(o);continue}
+    if(def.use==='show'){opts.push(...propOpts(p,A,it));continue}
     if(def.use==='launch'&&!it.vx&&it.vy==null&&!it.held&&(only||Math.random()<.5)){const sf=ballSurf(it);if(sf){const dir=it.x+def.w*2<room().W/2?1:-1;opts.push({surf:sf,kind:'launch',u:it.u,dir,spotX:it.x+def.w*2-dir*(PW/2+2)})}}
     for(const s of roleS)opts.push({surf:s,spotX:clampN(s.x0+(s.x1-s.x0)*(.3+Math.random()*.4),s.x0+12,s.x1-12),kind:ROLEACT[s.role],u:it.u});
     if(def.use==='kick')opts.push(kickGoal(it));
@@ -1503,6 +1522,7 @@ function decide(p){
   if(A.role&&Math.random()<.55){const sp=clampN(p.x+PW/2,A.x0+12,A.x1-12);p.goal={surf:A,spotX:sp,kind:ROLEACT[A.role],u:A.u};return arrive(p)}
   const r=Math.random();
   if(window.__pr&&S.trash.length&&A.floor&&Math.random()<.07&&paperGoal(p))return;
+  if(r<.07&&gatherTry(p,A))return;
   if(r<.24&&toyGoal(p,A))return;
   if(r>=.24&&r<.36&&social(p,A))return;
   if(r<.42)return setMode(p,'idle',1.5+Math.random()*3);
@@ -1552,6 +1572,8 @@ function startAction(p,g){
     case 'swing':use(g.u);return setMode(p,'swing',8+Math.random()*6);
     case 'seesaw':return ssSit(p,g,it);
     case 'launch':return planeLaunch(p,g,it);
+    case 'prop':return propStart(p,g,it);
+    case 'aud':return audStart(p,g);
     case 'watch':p.face=g.faceTo||1;return setMode(p,'watch',6+Math.random()*4);
     case 'type':use(g.u);p.face=g.faceTo||1;return setMode(p,'type',6+Math.random()*6);
     case 'eat':return eatAt(p,g.snack);
@@ -1635,7 +1657,7 @@ function updateBalls(dt){
 }
 function drawPet(p){
   if(p.mode==='out'||p.mode==='away')return;
-  const py=p.y-PH+(p.mode==='seesaw'?p.oy||0:0),tr=p.face>0?`translate(${p.x.toFixed(1)} ${py.toFixed(1)}) scale(${PS})`:`translate(${(p.x+PW).toFixed(1)} ${py.toFixed(1)}) scale(${-PS} ${PS})`;
+  const py=p.y-PH+(p.mode==='seesaw'||p.mode==='show'?p.oy||0:0),tr=p.face>0?`translate(${p.x.toFixed(1)} ${py.toFixed(1)}) scale(${PS})`:`translate(${(p.x+PW).toFixed(1)} ${py.toFixed(1)}) scale(${-PS} ${PS})`;
   if(p._tr!==tr){p.el.setAttribute('transform',tr);p._tr=tr}
   const m=p.mode,cl=p.el.classList;
   if(p._m!==m){
@@ -1644,7 +1666,7 @@ function drawPet(p){
   }
 }
 let lastT=performance.now();
-function tick(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;updateBalls(dt);ssUpdate(dt);if(window.__pr)updatePaper(dt);updateSnacks(dt);for(const p of PETS){updatePet(p,dt);drawPet(p)}funFrame();qDraw();requestAnimationFrame(tick)}
+function tick(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;updateBalls(dt);ssUpdate(dt);shUpdate(dt);if(window.__pr)updatePaper(dt);updateSnacks(dt);for(const p of PETS){updatePet(p,dt);drawPet(p)}funFrame();qDraw();requestAnimationFrame(tick)}
 
 /* ---------- outings and souvenirs ---------- */
 function sendOut(p){
@@ -1903,7 +1925,7 @@ pn.addEventListener('click',e=>{
 /* ---------- pet register: names, clothes, outings, adoption, living out ---------- */
 let adoptQ=null,adoptPick=false;
 const r10=n=>Math.round(n/10)*10;
-const priceOf=()=>300+150*Math.max(0,S.pets.length-1);
+const priceOf=()=>300;   /* 領養固定 300（隨機 7 折＝210）。2026-12-11 Will 決定：原本每多一隻貴 150，後面太貴 */
 const petIcon=d=>spIcon(d.species,d.outfit);
 function newPet(sp){
   const used=S.pets.map(d=>d.name),pool=(SPNAMES[sp]||SPNAMES.clawd)[li()],name=pool.find(x=>!used.includes(x))||pool[S.pets.length%pool.length]+(S.pets.length+1);
@@ -2227,7 +2249,7 @@ function stLines(){
     if(p.d.out&&m!=='arrive'){P(t('stOut',{n,m:Math.max(1,Math.ceil((p.d.out.until-Date.now())/60000))}),()=>!!p.d.out&&p.mode!=='arrive');continue}
     if(p.d.away){P(t('stAway',{n,p:(RENT[p.d.away.place]||RENT[0])[li()]}),()=>!!p.d.away&&!p.visiting);continue}
     if(m==='leave'||m==='out'||m==='arrive')continue;
-    if(STMODE[m])P(t(STMODE[m],{n}),()=>p.mode===m);else P(t(pick(['stIdle1','stIdle2','stIdle3','stIdle4']),{n}),()=>home().includes(p)&&!STMODE[p.mode])}
+    const sk=m==='show'?p.stk:STMODE[m];if(sk)P(t(sk,{n}),()=>p.mode===m&&(m!=='show'||p.stk===sk));else P(t(pick(['stIdle1','stIdle2','stIdle3','stIdle4']),{n}),()=>home().includes(p)&&!STMODE[p.mode]&&p.mode!=='show')}
   const any=hm.length?petName(pick(hm).d):'';
   if(hr>=5&&hr<11)P(t('stMorning'));else if(hr>=11&&hr<14)P(t('stLunch'));else if(hr>=14&&hr<17)P(t('stAfternoon'));else if(hr>=18&&hr<22)P(t('stEvening'));else if((hr>=23||hr<5)&&any)P(t('stLate',{n:any}));
   const now=Date.now(),open=S.todos.filter(x=>!x.done),dueT=open.filter(x=>x.due===today()&&!isLate(x,now)).length,over=open.filter(x=>isLate(x,now)).length,doneT=S.log.filter(l=>ymd(new Date(l.t))===today()).length;
@@ -2901,7 +2923,7 @@ nDesk.addEventListener('pointerdown',e=>{
   dragWith(e,ev=>{const x=Math.max(0,Math.min(W-STKSZ,x0+ev.clientX-sx)),y=Math.max(0,Math.min(H-STKSZ,y0+ev.clientY-sy));sk.style.left=x+'px';sk.style.top=y+'px';o.st[k].x=Math.round(x);o.st[k].y=Math.round(y)},()=>{sk.classList.remove('drag');save()},sk);
 },true);
 /* ---------- 房間互動：零食罐、休息邀請、躲貓貓、學打字、戳戳、嚇一跳 ---------- */
-const SPECIAL=['eat','sniff','hide','brk'];
+const SPECIAL=['eat','sniff','hide','brk','show'];
 const freePet=p=>p&&!BUSY.includes(p.mode)&&!SPECIAL.includes(p.mode)&&!p.hiding&&!(S.quiet&&p.mode==='sleep')&&supportOf(p);
 const BANG='M1 0h1v3H1zM1 4h1v1H1z',PUFF='M0 1h1v1H0zM2 0h1v1H2zM4 1h1v1H4zM1 3h1v1H1zM3 3h1v1H3z';
 /* 零食：地上最多 2 份；沒被吃掉 1 分鐘後消失；每隻 3 小時內吃 3 次就飽了 */
@@ -2942,7 +2964,7 @@ let hideNext=Date.now()+(10+Math.random()*15)*60000;
 function hideTick(now,force){
   if(!roomOn()||PETS.some(p=>p.hiding)||(!force&&now<hideNext))return false;hideNext=now+(15+Math.random()*25)*60000;if(!force&&Math.random()<.4)return false;
   const {F,W}=room(),spots=[];
-  for(const it of S.placed){const d=ITEMS[it.item];if(d.z==='wall'||d.flat||it.item==='seesaw'||d.h*4<18||Math.abs(it.y+d.h*4-F)>1.5)continue;const L=it.x,R=it.x+d.w*4;spots.push({u:it.u,spotX:L+PW*.15,face:-1},{u:it.u,spotX:R-PW*.15,face:1})}
+  for(const it of S.placed){const d=ITEMS[it.item];if(d.z==='wall'||d.flat||it.item==='seesaw'||d.nohide||d.h*4<18||Math.abs(it.y+d.h*4-F)>1.5)continue;const L=it.x,R=it.x+d.w*4;spots.push({u:it.u,spotX:L+PW*.15,face:-1},{u:it.u,spotX:R-PW*.15,face:1})}
   const ok=spots.filter(o=>o.spotX>PW/2&&o.spotX<W-PW/2),p=pick(home().filter(q=>freePet(q)&&supportOf(q)?.floor));if(!ok.length||!p)return false;
   const o=pick(ok);clearUse(p);p.plan=[];p.next=null;p.after=null;const went=goTo(p,SURF[0],o.spotX,{kind:'hide',u:o.u,face:o.face});
   if(went&&Math.random()<.5){if(qSay)qSayEnd();qSayLine(p,t('hideSay'),2600)}  /* 一半會先說一聲再躲 */
@@ -2952,7 +2974,7 @@ function hideTick(now,force){
 function hideWhy(){
   if(S.quiet)return 'quiet';if(deco)return 'deco';if(S.state==='mini')return 'mini';if(!pn.hidden)return 'panel';if(sillMode())return 'sill';
   if(PETS.some(p=>p.hiding))return 'hiding';
-  const {F}=room();if(!S.placed.some(it=>{const d=ITEMS[it.item];return d&&d.z!=='wall'&&!d.flat&&it.item!=='seesaw'&&d.h*4>=18&&Math.abs(it.y+d.h*4-F)<=1.5}))return 'furn';
+  const {F}=room();if(!S.placed.some(it=>{const d=ITEMS[it.item];return d&&d.z!=='wall'&&!d.flat&&it.item!=='seesaw'&&!d.nohide&&d.h*4>=18&&Math.abs(it.y+d.h*4-F)<=1.5}))return 'furn';
   if(!home().some(q=>freePet(q)&&supportOf(q)?.floor))return 'pet';return 'path';
 }
 function unhide(p){p.hiding=false;$('#cws').appendChild(p.el)}
@@ -3371,6 +3393,176 @@ function planeStep(b,dt,W){const def=ITEMS.plane,w=def.w*4,h=def.h*4;
 /* 寵物自己射紙飛機：走到紙飛機旁邊，往房間中間射出去（toyGoal 有一半機率列入） */
 function planeLaunch(p,g,it){if(!it||it.held||it.vx||it.vy!=null)return setMode(p,'idle',1);const dir=g.dir||1;p.face=dir;react(p,'jump');
   it.vx=dir*(140+Math.random()*60);it.vy=-(220+Math.random()*60);it.flip=dir<0;it.thrown=1;setMode(p,'idle',1.2)}
+/* ---------- 同品種聚會、專屬布景、小舞台（2026-12-11） ---------- */
+/* 表演模式（mode 'show'）：寵物照一串步驟動。每一步 d 秒內移到 x（左上角）與 oy（相對 p.y 的高度，負數＝往上），
+   h 是跳躍弧高；cut 是世界座標的一條橫線，寵物在線以下的部分被遮住（坐進石座、花盆、鑽進兔子洞），用每隻寵物自己的 clipPath。
+   p.y 一直留在地板上（所以 supportOf 不會出錯），結束時 oy 歸零；在空中被中斷的會直接掉下來。
+   被抓起來、安靜模式、物品被收回、進裝潢時整場結束。表演中的寵物算 SPECIAL（其他功能不會挑牠）。
+   同品種聚會：同品種 2 隻以上在地板上有空時，decide() 偶爾發起（clawd 沒有）。專屬布景只有 ITEMS 的 sp 那個品種會玩；小舞台大家都會 */
+let shN=0;   /* SHOWS、MILL、millOn 寫在前面 SSW 旁邊（furnG 開檔時就會用到） */
+const shWk=x=>({x,spd:36,walk:1}),shHp=(x,oy,h,d,o)=>Object.assign({x,oy,h:h??12,d:d??.45},o),shWt=(d,o)=>Object.assign({d},o);
+const shHappy=on=>p=>p.el.classList.toggle('happy',on);
+function shStep(p,...s){p.sq.push(...s)}
+function shNew(o,ps){const S1=Object.assign({t:0,ps:[],main:[],fx:[]},o);SHOWS.push(S1);for(const p of ps)shJoin(p,S1);if(!S1.main.length)S1.main=[...S1.ps];return S1}
+function shJoin(p,S1,stk){clearUse(p);p.plan=[];p.next=null;p.goal=null;p.after=null;p.fast=0;if(p.brk)brkEnd(p);setMode(p,'show',1e9);p.oy=0;p.sq=[];p.ss=null;p.cut=null;p.sh=S1;p.stk=stk||S1.stk;if(S1.it)p.using=S1.it.u;S1.ps.push(p)}
+function shProp(p,html,cls,inSprout){const host=(inSprout&&p.el.querySelector('.sprout'))||p.el.querySelector('.pbob');host.insertAdjacentHTML('beforeend',`<g class="gprop ${cls||''}">${html}</g>`)}
+function shClip(p){
+  if(p.cut==null){if(p._clipOn){p.el.removeAttribute('clip-path');p._clipOn=0}return}
+  if(!p._clip){const c=document.createElementNS('http://www.w3.org/2000/svg','clipPath');c.id='pcl'+(++shN);c.innerHTML='<rect x="-8" y="-16" width="30" height="1"/>';$('#scene defs').appendChild(c);p._clip=c}
+  const top=p.y-PH+(p.oy||0);p._clip.firstChild.setAttribute('height',Math.max(0,(p.cut-top)/PS+16).toFixed(2));
+  if(!p._clipOn){p.el.setAttribute('clip-path',`url(#${p._clip.id})`);p._clipOn=1}}
+function shAdvance(p,S1,dt){
+  let s=p.ss;
+  if(!s){s=p.sq.shift();if(!s)return false;p.ss=s;s.t=0;s.x0=p.x;s.oy0=p.oy||0;if(s.x==null)s.x=p.x;if(s.oy==null)s.oy=s.oy0;
+    if(s.spd)s.d=Math.max(.05,Math.abs(s.x-s.x0)/s.spd);
+    if(s.f)p.face=s.f;else if(Math.abs(s.x-s.x0)>1)p.face=s.x>s.x0?1:-1;
+    const cl=p.el.classList;cl.toggle('walking',!!s.walk);cl.toggle('air',!!s.h);
+    if('cut' in s)p.cut=s.cut;if(s.on)s.on(p,S1)}
+  s.t+=dt;const k=Math.min(1,s.t/Math.max(.001,s.d));
+  p.x=s.x0+(s.x-s.x0)*k;p.oy=s.oy0+(s.oy-s.oy0)*k-(s.h||0)*4*k*(1-k)+(s.bob?Math.sin(S1.t*2.4)*s.bob:0);
+  if(s.mid&&k>=.5){const m=s.mid;s.mid=null;m(p,S1)}
+  if(k>=1){p.oy=s.oy;p.ss=null;p.el.classList.remove('walking','air');
+    if(s.h&&!s.soft){const a=p.el.querySelector('.pact');a.classList.remove('land');void a.getBoundingClientRect();a.classList.add('land')}
+    if(s.end)s.end(p,S1)}
+  shClip(p);return true}
+function shUpdate(dt){
+  for(const S1 of [...SHOWS]){
+    if(S1.it&&!S.placed.some(x=>x.u===S1.it.u)||deco||S1.ps.some(p=>p.sh!==S1||p.mode!=='show')){shEnd(S1,1);continue}
+    S1.t+=dt;let busy=false;
+    for(const p of S1.ps)if(shAdvance(p,S1,dt)&&S1.main.includes(p))busy=true;
+    if(S1.tk)S1.tk(S1,dt);
+    if(!busy)shEnd(S1)}}
+function shEnd(S1,abort){
+  const i=SHOWS.indexOf(S1);if(i<0)return;SHOWS.splice(i,1);for(const e of S1.fx)e.remove();
+  for(const p of S1.ps){if(p.sh!==S1)continue;p.sh=null;p.sq=[];p.ss=null;p.cut=null;shClip(p);
+    p.el.classList.remove('happy','walking','air','floating','waving','twitching','juggle','hopping','sleep');p.el.querySelectorAll('.gprop').forEach(x=>x.remove());
+    if(S1.it&&p.using===S1.it.u)clearUse(p);const oy=p.oy||0;p.oy=0;p.stk=null;p._m=null;
+    if(p.mode==='show'){if(oy<-3){p.y+=oy;p.mode='fall';p.vy=0}else setMode(p,S.quiet?'sleep':'idle',.6+Math.random())}}
+  if(S1.done)S1.done(S1,abort)}
+const shBusyItem=u=>SHOWS.some(s=>s.it&&s.it.u===u);
+const shFloorFree=q=>freePet(q)&&supportOf(q)?.floor&&!q.goal&&!q.sh;
+/* 大家走到各自的位置，到齊了（等最慢的那隻）才開始；回傳等待結束的時間（秒） */
+function shGather(ps,xs){const ds=ps.map((p,i)=>Math.abs(xs[i]-p.x)/36),T=Math.max(...ds)+.25;ps.forEach((p,i)=>shStep(p,shWk(xs[i]),shWt(T-ds[i])));return T}
+/* x0：整組的中心。offs 是每個位置相對 x0 的左上角，讓整組都在房間裡 */
+function shCenter(ps,offs){const {W}=room(),c=ps.reduce((a,p)=>a+p.x+PW/2,0)/ps.length;return clampN(c,-Math.min(...offs),W-PW-Math.max(...offs))}
+const shFlag=`<g transform="translate(9.6 -5.2)"><rect x="0" y="0" width=".5" height="5.6" fill="#8a5f3c"/><rect x=".5" y="0" width="2.2" height="1.6" fill="#d9534f"/><rect x=".5" y=".4" width="1.6" height=".8" fill="#e8746f"/></g>`;
+const shLeaf=`<rect x="5" y="-2" width="1.5" height="1" fill="#8cc152"/><rect x="7.5" y="-1.4" width="1.5" height="1" fill="#8cc152"/>`;
+const shBloom=`<rect x="6.5" y="-4" width="1" height="1.2" fill="#5e8f34"/><rect x="6" y="-6.6" width="3" height="1" fill="#f08fb0"/><rect x="5.4" y="-5.8" width="4.2" height="1.6" fill="#f08fb0"/><rect x="6" y="-4.4" width="3" height="1" fill="#f08fb0"/><rect x="6.8" y="-5.6" width="1.4" height="1.2" fill="#f2c94c"/><rect x="6.2" y="-6.4" width=".8" height=".6" fill="#f7b6cc"/>`;
+const SPARK='M1 0h1v1h1v1h-1v1h-1v-1h-1v-1h1z';
+const shFront=p=>{const c=$('#cws');if(p.el.parentNode===c)c.appendChild(p.el)};
+const shHeart=p=>popAt(p.el,HEART,'o',5.5,-4);
+
+/* ---- 同品種聚會（不用布景） ---- */
+const GSP=['pebble','cloud','sprout','bunny'];
+function gatherTry(p,A,force){
+  if(!A||!A.floor||!GSP.includes(p.d.species)||p.sh||S.state==='mini'||deco||S.quiet)return false;
+  if(!force&&SHOWS.some(s=>s.g))return false;
+  const m=home().filter(q=>q!==p&&q.d.species===p.d.species&&shFloorFree(q)).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x));if(!m.length)return false;
+  const sp=p.d.species,ps=[p,...m].slice(0,sp==='pebble'?5:3);GATHER[sp](ps);return true}
+const GATHER={
+  pebble(ps){const n=ps.length;
+    if(n===2){const [A,B]=ps,x0=shCenter(ps,[-21,14]);const S1=shNew({g:1,stk:'stGPebble'},ps);const T=shGather(ps,[x0-21,x0+14]);
+      shStep(A,shWt(.55,{on:shHappy(true)}),shWt(6),shWt(.5));
+      shStep(B,shHp(x0-21,-23,8,.55,{on:shHappy(true),end:shHeart}),shWt(6),shHp(x0+16,0,6,.45));return S1}
+    const [A,B,C,...E]=ps,offs=[-36,-6,30,...E.map((_,i)=>44+i*36)],x0=shCenter(ps,offs);const S1=shNew({g:1,stk:'stGPebble'},ps);shGather(ps,offs.map(o=>x0+o));
+    shStep(A,shWt(.55,{on:shHappy(true)}),shWt(7.6));shStep(B,shWt(.55,{on:shHappy(true)}),shWt(7.6));
+    shStep(C,shHp(x0-21,-23,9,.55,{end:(p)=>{shProp(p,shFlag,'gbl');shHappy(true)(p);shHeart(p)}}),shWt(7),shHp(x0+30,0,8,.5));
+    E.forEach((q,i)=>{shStep(q,shWt(.6+i*.3,{on:shHappy(true),f:-1}));for(let k=0;k<4;k++)shStep(q,shHp(q.x,0,7,.4,{x:x0+44+i*36,end:k%2?shHeart:null}),shWt(1.2));});
+    return S1},
+  cloud(ps){
+    if(ps.length===2){const [A,B]=ps,x0=shCenter(ps,[-21,-1,24]);const S1=shNew({g:1,stk:'stGCloud'},ps);shGather(ps,[x0-21,x0-1]);
+      shStep(B,shWt(0,{on:()=>shFront(A),f:-1}),shWt(.1),{oy:-7,d:.6,on:shHappy(true)},shWt(6,{bob:1,oy:-7}),{oy:0,d:.5},shWk(x0+24));
+      shStep(A,shWt(.7,{on:shHappy(true),f:1}),shWt(6,{bob:1}),shWt(.6));return S1}
+    const [A,B,C]=ps,x0=shCenter(ps,[-39,-3,-21,-60,20]);const S1=shNew({g:1,stk:'stGCloud',tk:cloudRain},ps);shGather(ps,[x0-39,x0-3,x0-21]);S1.x0=x0;
+    const rise=(oy,d)=>({oy,d,on:shHappy(true)}),hold={d:8,bob:2};
+    shStep(C,shWt(0,{on:()=>{shFront(A);shFront(B)}}),rise(-38,1.4),Object.assign({oy:-38},hold),{oy:0,d:1.2});
+    shStep(A,rise(-20,1.2),shWt(.2),Object.assign({oy:-20},hold),{x:x0-60,oy:0,d:1.2});
+    shStep(B,rise(-20,1.2),shWt(.2),Object.assign({oy:-20},hold),{x:x0+20,oy:0,d:1.2});
+    return S1},
+  sprout(ps){
+    if(ps.length===2){const [A,B]=ps,x0=shCenter(ps,[-42,-14]);const S1=shNew({g:1,stk:'stGSprout'},ps);shGather(ps,[x0-42,x0-14]);
+      const go=f=>shWt(.1,{f,on:p=>{shProp(p,shLeaf,'gbl',1);p.el.classList.add('waving','happy')}});
+      shStep(A,go(1),shWt(6));shStep(B,shWt(0,{on:()=>shFront(A)}),go(-1),shWt(6));return S1}
+    const [A,B,C]=ps,x0=shCenter(ps,[-48,-21,6]);const S1=shNew({g:1,stk:'stGSprout'},ps);shGather(ps,[x0-48,x0-21,x0+6]);
+    const bloom=(p,i)=>[shWt(.2+i*.35),shWt(.1,{on:q=>{shProp(q,shBloom,'gbl',1);shHappy(true)(q);popAt(q.el,SPARK,'o',i%2?1:10,-6)}}),shWt(7-i*.35)];
+    shStep(B,shWt(0,{on:()=>{shFront(A);shFront(C)}}),{oy:-2,d:.2},...bloom(B,1));shStep(A,...bloom(A,0));shStep(C,...bloom(C,2));return S1},
+  bunny(ps){
+    if(ps.length===2){const [A,B]=ps,x0=shCenter(ps,[-21,14]);const S1=shNew({g:1,stk:'stGBunny'},ps);shGather(ps,[x0-21,x0+14]);
+      shStep(A,shWt(.55,{on:shHappy(true)}),shWt(5),shWt(.5));
+      shStep(B,shHp(x0-21,-22,10,.55,{on:shHappy(true),end:shHeart}),shWt(5),shHp(x0+16,0,6,.45));return S1}
+    const {W}=room(),c=ps.reduce((a,p)=>a+p.x,0)/3,dir=c<W/2?1:-1,offs=dir>0?[-60,-21,18,135]:[60,21,-18,-135],x0=shCenter(ps,offs);
+    const S1=shNew({g:1,stk:'stGBunny3'},ps);const pos=ps.map((_,i)=>x0+offs[i]);shGather(ps,pos);ps.forEach(p=>shStep(p,shWt(.05,{f:dir,on:shHappy(true)})));
+    const line=[...ps];  // line[0] 在最後面
+    for(let r=0;r<3;r++){const back=line.shift(),front=line[line.length-1],nx=pos[ps.indexOf(front)]+39*dir;pos[ps.indexOf(back)]=nx;line.push(back);
+      for(const q of ps)shStep(q,q===back?shHp(nx,0,26,.7,{f:dir,end:r===2?shHeart:null}):shWt(.7),shWt(.4))}
+    return S1}};
+/* 三隻雲朵合成大雲：下面滴小雨、地上一片淡淡的影子 */
+function cloudRain(S1,dt){const {F}=room(),[A]=S1.ps;if(!A||A.oy>-15){if(S1.sh){S1.sh.remove();S1.sh=null}return}
+  if(!S1.sh){S1.sh=fxSprite(`<ellipse cx="0" cy="0" rx="34" ry="2" fill="#000" opacity=".07"/>`,S1.x0,F+1);S1.fx.push(S1.sh)}
+  if((S1.rt=(S1.rt||0)-dt)>0)return;S1.rt=.22;
+  const x=S1.x0-28+Math.random()*56,y0=F+A.oy-2,d=fxSprite('<rect width="1.5" height="3" fill="#8fc3ea"/><rect y="3" width="1.5" height="1.5" fill="#5f9fd6"/>',x,y0);S1.fx.push(d);
+  tween(Math.max(150,(F-y0)*9),k=>d.setAttribute('transform',`translate(${x} ${(y0+(F-6-y0)*k).toFixed(1)})`),()=>d.remove())}
+
+/* ---- 專屬布景與小舞台：toyGoal 只列給對應的品種，寵物走到旁邊（goal kind 'prop'）後由 propStart 接手 ---- */
+const PROPW={stonehill:{l:-14,r:106},pinwheel:{l:-34,r:62},flowerpot:{l:-20,r:68},burrow:{l:-23,r:153},stage:{c:48}};
+function propOpts(p,A,it){const def=ITEMS[it.item];if(def.use!=='show'||!A||!A.floor||p.sh||S.state==='mini'||shBusyItem(it.u))return [];
+  if(def.sp!=='*'&&def.sp!==p.d.species)return [];const {W}=room(),o=PROPW[it.item];
+  if(o.c!=null)return [{surf:SURF[0],kind:'prop',u:it.u,spotX:it.x+o.c}];
+  const sides=[];if(it.x+o.l-PW/2>=0)sides.push(1);if(it.x+o.r+PW/2<=W)sides.push(-1);
+  return sides.map(sd=>({surf:SURF[0],kind:'prop',u:it.u,side:sd,spotX:it.x+(sd>0?o.l:o.r)}))}
+function propStart(p,g,it){if(!it||shBusyItem(it.u)||deco)return setMode(p,'idle',1);return PROP[it.item](p,it,g.side||1)}
+function millSpin(it,ms){MILL[it.u]=Math.max(MILL[it.u]||0,Date.now()+ms);itemEl(it.u)?.classList.add('spin');clearTimeout(MILL['_'+it.u]);MILL['_'+it.u]=setTimeout(()=>{if(MILL[it.u]<=Date.now()+30){delete MILL[it.u];itemEl(it.u)?.classList.remove('spin')}},ms+40)}
+function windFx(x,y,dir){const g=fxSprite(pixG(['bb.bbb','......','.bbb.b','......','bb.bbb'],{b:'#a9cdea'}),x,y);tween(800,k=>{g.setAttribute('transform',`translate(${(x+dir*k*8).toFixed(1)} ${y})`);g.setAttribute('opacity',(1-k*k).toFixed(2))},()=>g.remove())}
+const PROP={
+  /* 石頭小山：一階一階爬到山頂的 U 形石座坐進去（腳被青苔蓋住）、插旗子，坐一會兒打個盹再下來；附近有空的小石頭（最多 2 隻）會坐在兩邊台階上 */
+  stonehill(p,it,sd){const X=it.x,{F}=room(),L=x=>sd>0?x:2*X+50-x,seat=it.y+8;
+    const S1=shNew({it,stk:'stMtn'},[p]);
+    shStep(p,shHp(L(X-15),-16,10,.42),shWt(.15),shHp(L(X-2),-30,10,.42),shWt(.15),
+      shHp(X+26,-33,8,.42,{end:q=>{q.cut=seat;shProp(q,shFlag,'gbl');shHappy(true)(q);shHeart(q)}}),
+      shWt(3.5),shWt(5,{on:q=>{q.el.classList.remove('happy');q.el.classList.add('sleep')}}),shWt(.6,{on:q=>q.el.classList.remove('sleep')}),
+      shHp(L(X+51),-30,10,.42,{mid:q=>{q.cut=null;q.el.querySelectorAll('.gprop').forEach(e=>e.remove())}}),shWt(.1),shHp(L(X+63),-16,10,.42),shWt(.1),shHp(L(X+79),0,10,.42));
+    const m=home().filter(q=>q!==p&&q.d.species==='pebble'&&shFloorFree(q)).sort((a,b)=>Math.abs(a.x-X)-Math.abs(b.x-X)).slice(0,2);
+    m.forEach((q,i)=>{shJoin(q,S1);const fx=L(i?X+79:X-35),lx=L(i?X+56:X-6),d=Math.abs(fx-q.x)/36,t0=Math.max(d,1.4);
+      const out=clampN(fx+(fx<X+26?-30:30),0,room().W-PW);
+      shStep(q,shWk(fx),shWt(t0-d),shHp(lx,-16,10,.42,{end:r=>{r.face=(lx<X+26?1:-1);shHappy(true)(r)}}),shWt(Math.max(1,8.9-t0)),shHp(fx,0,10,.42),shWk(out))});
+    return S1},
+  /* 小風車：雲朵飄起來對著風車吹一口氣，風車轉 4 秒；另一隻有空的雲朵會從另一邊一起吹（轉更久） */
+  pinwheel(p,it,sd){const X=it.x,{F}=room(),blow=(q,s)=>()=>{windFx(s>0?X-10:X+31,F-34,s);millSpin(it,4200);q.el.classList.add('happy')};
+    const S1=shNew({it,stk:'stPin'},[p]);
+    shStep(p,shWt(.1,{f:sd}),{oy:-12,d:.6},shWt(.2),shWt(1.2,{on:blow(p,sd)}),shWt(3,{bob:1,oy:-12}),{oy:0,d:.6});
+    const q=home().find(q=>q!==p&&q.d.species==='cloud'&&shFloorFree(q)),{W}=room(),ox=X+(sd>0?PROPW.pinwheel.r:PROPW.pinwheel.l)-PW/2;
+    if(q&&ox>=0&&ox<=W-PW){shJoin(q,S1);const d=Math.abs(ox-q.x)/36;shStep(q,shWk(ox),shWt(.1,{f:-sd}),{oy:-14,d:.6},shWt(.2),shWt(1.2,{on:blow(q,-sd)}),shWt(2.5,{bob:1,oy:-14}),{oy:0,d:.6})}
+    return S1},
+  /* 小花盆：豆芽跳進去「種」著（下半身被盆子擋住），頭上開一朵花，搖一搖，十秒左右再跳出來 */
+  flowerpot(p,it,sd){const X=it.x,L=x=>sd>0?x:2*X+6-x,rim=it.y+4;
+    const S1=shNew({it,stk:'stPot'},[p]);
+    shStep(p,shHp(X+3,-9,16,.5,{mid:q=>{q.cut=rim}}),shWt(.4),shWt(.1,{on:q=>{shProp(q,shBloom,'gbl',1);shHappy(true)(q);popAt(q.el,SPARK,'o',10,-6)}}),
+      shWt(3),shWt(4,{on:q=>q.el.classList.add('waving')}),shWt(3,{on:q=>q.el.classList.remove('waving')}),
+      shHp(L(X+47),0,18,.55,{mid:q=>{q.cut=null;q.el.querySelectorAll('.gprop').forEach(e=>e.remove());q.el.classList.remove('happy')}}));
+    return S1},
+  /* 兔子洞：從一個洞鑽進去（最後只剩耳朵）、從另一個洞冒出頭來東張西望，有時再鑽回去一次，最後跳出來 */
+  burrow(p,it,sd){const X=it.x,{F}=room(),L=x=>sd>0?x:2*X+88-x,hb=F-4,h1=L(X+7),h2=L(X+77);
+    const S1=shNew({it,stk:'stBur'},[p]);
+    const dive=(x)=>[shHp(x,-2,14,.45,{end:q=>{q.cut=hb}}),shWt(.15),{oy:40,d:.5},shWt(.8)];
+    const pop=(x)=>[{x,d:.01},{oy:7,d:.45},shWt(.7,{on:shHappy(true)}),shWt(.6,{on:q=>q.face=-q.face}),shWt(.6,{on:q=>{q.face=-q.face;shHeart(q)}})];
+    shStep(p,...dive(h1),...pop(h2));
+    if(Math.random()<.5)shStep(p,{oy:40,d:.45},shWt(.8),...pop(h1),{oy:40,d:.45},shWt(.8),...pop(h2));
+    shStep(p,shHp(L(X+118),0,18,.5,{mid:q=>{q.cut=null}}));
+    return S1},
+  /* 小舞台：跳上台表演自己品種的招牌動作三次（雲朵飄、豆芽搖、麻糬兔抖耳朵、小石頭蹦蹦跳、clawd 拋球）；
+     附近有空的寵物（最多 2 隻）走到台下兩邊看、冒愛心；演完一半機率換台下的一隻上台 */
+  stage(p,it){const X=it.x,{W}=room(),sig={cloud:'floating',sprout:'waving',bunny:'twitching',pebble:'hopping',clawd:'juggle'}[p.d.species]||'hopping';
+    const S1=shNew({it,stk:'stStage',tk:stageTk,done:stageDone},[p]);S1.aud=[];
+    const act=[shWt(2.6,{on:q=>q.el.classList.add(sig)}),shWt(.6,{on:q=>{q.el.classList.remove(sig);shHeart(q)}})];
+    shStep(p,shHp(X+27,-12,10,.45),shWt(.3,{on:shHappy(true)}),...act,...act,...act,shHp(X+27,0,8,.4));
+    const spots=[{x:X-30,f:1},{x:X+126,f:-1}].filter(o=>o.x-PW/2>=0&&o.x+PW/2<=W);
+    const aud=home().filter(q=>q!==p&&shFloorFree(q)).sort((a,b)=>Math.abs(a.x-X)-Math.abs(b.x-X)).slice(0,spots.length);
+    aud.forEach((q,i)=>{const o=spots[i];clearUse(q);q.plan=[];q.next=null;q.after=null;goTo(q,SURF[0],o.x,{kind:'aud',show:S1,faceTo:o.f})});
+    return S1}};
+function audStart(p,g){const S1=g.show;if(!SHOWS.includes(S1)||deco)return setMode(p,'idle',1);shJoin(p,S1,'stAud');S1.aud.push(p);shStep(p,shWt(30,{f:g.faceTo,on:shHappy(true)}))}
+function stageTk(S1,dt){if((S1.ht=(S1.ht||1.4)-dt)>0)return;S1.ht=1.2+Math.random();const q=pick(S1.aud.filter(a=>a.sh===S1));if(q)shHeart(q)}
+function stageDone(S1,abort){if(abort)return;const it=S.placed.find(x=>x.u===S1.it.u),q=S1.aud.find(a=>home().includes(a));if(!it||!q||Math.random()<.5)return;
+  setTimeout(()=>{if(!shFloorFree(q)||shBusyItem(it.u))return;clearUse(q);q.plan=[];q.next=null;q.after=null;goTo(q,SURF[0],it.x+PROPW.stage.c,{kind:'prop',u:it.u})},700)}
 /* ---------- 便條探頭討拍（2026-12-08） ---------- */
 /* 便條開著時，每 1～3 分鐘最多一次：寵物從某張便條上緣探頭 5 秒；打字中不出現（停手 4 秒後才會）。
    一半機率手上拿著一張買過的貼紙：點牠就貼到那張便條上（文字下面、位置隨機）；沒拿貼紙就冒愛心。
@@ -3407,7 +3599,8 @@ function hgFlip(it,el){if(hgRun[it.u])return;restart(el,'flip');hgSet(it.u,0);le
   const w=chasers(it.x+8,2);for(const p of w)chaseTo(p,it.x+8+(p.x+PW/2<it.x+8?-26:26),()=>{p.face=p.x+PW/2<it.x+8?1:-1;setMode(p,'idle',4)});
   const st=()=>{if(hgRun[it.u]!==T)return;i++;hgSet(it.u,Math.min(i,4));if(i<4)T.k=setTimeout(st,2500);else delete hgRun[it.u]};T.k=setTimeout(st,2500)}
 function dollWob(el){if(el.classList.contains('wob')&&Date.now()-(el._w||0)<1300)return;el._w=Date.now();restart(el,'wob')}
-function smallTap(e){const g=e.target.closest('.fi.mg,.fi.hg,.fi.dl,.fi.lp');if(!g)return false;const it=S.placed.find(x=>x.u===g.dataset.u);if(!it)return true;
+function smallTap(e){const g=e.target.closest('.fi.mg,.fi.hg,.fi.dl,.fi.lp,.fi.pnw');if(!g)return false;const it=S.placed.find(x=>x.u===g.dataset.u);if(!it)return true;
+  if(g.classList.contains('pnw')){millSpin(it,3000);return true}
   if(g.classList.contains('mg')){restart(g,'go');clearTimeout(g._s);g._s=setTimeout(()=>g.classList.remove('go'),3300)}
   else if(g.classList.contains('hg'))hgFlip(it,g);
   else if(g.classList.contains('dl'))dollWob(g);
