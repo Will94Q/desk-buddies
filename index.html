@@ -240,6 +240,22 @@ html.dress .pet{cursor:pointer}html.dress .fhit{pointer-events:none}
 .pet.swinging .pact{animation:swg 1.6s ease-in-out infinite}
 .pet.typing .pbob{animation:typ .22s steps(2) infinite}
 .pbk,.tbk,.tpaw{display:none}.pet.tback .pfr,.pet.tback .tfr,.pet.tback .os-face{display:none}.pet.tback .pbk,.pet.tback .tbk,.pet.tback .tpaw{display:inline}.pet.tback .pwL,.pet.tback .pwR{animation:kp .32s steps(1) infinite}.pet.tback .pwR{animation-delay:-.16s}   /* 打電腦時背對我們、小手搭在桌上輪流敲（2026-12-15） */
+/* 稀有事件的線索與贈品（2026-12-15）：線索點了才演；小光點一閃一閃；蝴蝶翅膀慢慢開合；收合安靜模式時變淡、不能點 */
+#clueL .chit{fill:transparent;pointer-events:all;cursor:pointer}html.deco #clueL .chit,html.dress #clueL .chit,html.quiet #clueL .chit{pointer-events:none}html.quiet #clueL{opacity:.5}
+.clu .ctw{animation:ctw 1.8s steps(1) infinite}.clu .ctw.b{animation-delay:-.6s}.clu .ctw.c{animation-delay:-1.2s}@keyframes ctw{0%{opacity:1}35%{opacity:0}70%{opacity:.55}}
+.clu .cbc{opacity:0}.clu.c-butterfly .cbo{animation:cbo 2.6s steps(1) infinite}.clu.c-butterfly .cbc{animation:cbc 2.6s steps(1) infinite}@keyframes cbo{0%{opacity:1}78%{opacity:0}90%{opacity:1}}@keyframes cbc{0%{opacity:0}78%{opacity:1}90%{opacity:0}}
+.clu.carr.c-butterfly .cbo,.clu.carr.c-butterfly .cbc{animation-duration:.32s}
+.clu .cdr{animation:cdr 3.2s ease-in-out infinite}@keyframes cdr{50%{transform:translate(1px,1.5px)}}
+.clu.cbump .cin{animation:cbump .45s ease-out}@keyframes cbump{40%{transform:translateY(-5px)}}
+.clu.cfade{animation:cfade 1.2s both}.clu.c-gold.cfade{animation:none}.clu.c-gold.cfade .cp1{animation:cfade .5s both}.clu.c-gold.cfade .cp2{animation:cfade .5s .4s both}.clu.c-gold.cfade .cp3{animation:cfade .5s .8s both}@keyframes cfade{from{opacity:0}}
+.clu.cgo{animation:cgo .3s forwards;pointer-events:none}@keyframes cgo{to{opacity:0}}
+html.quiet .clu *{animation:none!important}@media (prefers-reduced-motion:reduce){.clu *{animation:none!important}}
+.fi.sbt .sbk{display:none}.fi.sbt.go .sbk{display:inline}.fi.sbt.go .ctw{animation:ctw .6s steps(1) infinite}.fi.sbt.go .ctw.b{animation-delay:-.2s}.fi.sbt.go .ctw.c{animation-delay:-.4s}
+.fi.sbt .fhit{pointer-events:all;cursor:pointer}html.deco .fi.sbt .fhit{cursor:grab}html.dress .fi.sbt .fhit{pointer-events:none}
+.clipask{position:fixed;z-index:80;display:flex;align-items:center;gap:6px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:6px 8px;box-shadow:0 4px 14px #0003;font-size:12.5px;white-space:nowrap}
+.clipask button{border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:999px;height:28px;padding:0 12px;font-size:12.5px;cursor:pointer}
+.bk .bknew{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--o);border-radius:999px;padding:1px 7px;margin-inline-start:6px;vertical-align:2px}
+.bk .bkg svg{width:15px;height:15px;flex:none}.bk .bkrp{margin-top:4px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;height:26px;padding:0 10px;font-size:12px;cursor:pointer}
 /* 聖誕商品包（2026-12-15）：雪花球點一下搖、裡面飄雪 4 秒；聖誕樹燈開關（開著兩組燈輪流閃，安靜模式不閃）；小雪人點一下抖、被摸鼻子時鼻子歪掉 */
 .sgs{display:none}.fi.sg.go .sgs{display:inline}.fi.sg .sgw,.fi.snm .smw{transform-box:fill-box;transform-origin:50% 100%}.fi.sg.go .sgw{animation:sgw .9s ease-in-out}@keyframes sgw{15%{transform:rotate(-10deg)}35%{transform:rotate(9deg)}55%{transform:rotate(-6deg)}75%{transform:rotate(3deg)}}
 .fi.sg.go .sgf{animation:sgf 1.5s steps(6) infinite}@keyframes sgf{0%{transform:translateY(0)}100%{transform:translateY(3px)}}
@@ -321,6 +337,7 @@ html.dress .pet{cursor:pointer}html.dress .fhit{pointer-events:none}
   <g id="paperL"></g>
   <g id="snackL"></g>
   <g id="cws"></g>
+  <g id="clueL"></g>
   <g id="giverW"><g id="giver" class="fb"></g></g>
   <g id="petals"></g>
   <g id="butter" visibility="hidden"><g class="flap"><rect x="0" y="0" width="1.5" height="2" fill="#e8833a"/><rect x="0" y="2" width="1.5" height="1.5" fill="#f1d063"/><rect x="2.5" y="0" width="1.5" height="2" fill="#e8833a"/><rect x="2.5" y="2" width="1.5" height="1.5" fill="#f1d063"/></g><rect x="1.5" y=".6" width="1" height="3" fill="#3a2a2a"/></g>
@@ -659,7 +676,7 @@ html.overlay.s-exp .list{max-height:none;flex:1;min-height:0}
 .pc .po{border:1px solid var(--line);background:transparent;border-radius:10px;height:34px;padding:0 12px;font-size:13px;white-space:nowrap}
 .pc .slots{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
 .pc .slots label{flex:1 1 90px;display:grid;gap:2px;font-size:11.5px;color:var(--mute)}
-.pc .slots select{height:32px;border:1px solid var(--line);border-radius:9px;background:var(--field);font-size:13px;padding:0 6px}
+.pc .slots .sbr{flex-basis:100%;height:0}.slots select{height:32px;border:1px solid var(--line);border-radius:9px;background:var(--field);font-size:13px;padding:0 6px}
 .pc.ad{grid-template-columns:minmax(0,1fr);border-style:dashed}
 .pc .pbtn{display:grid;gap:4px}.pc .po.sub{height:28px;font-size:12px;color:var(--mute)}
 .pc.aw{grid-template-columns:48px minmax(0,1fr) auto;opacity:.92}
@@ -1114,6 +1131,32 @@ evPetalsN:['花瓣雨','Petal shower','花びらの雨'],evPetalsD:['天花板�
 evPlaneN:['紙飛機','Paper plane','紙ひこうき'],evPlaneD:['一架紙飛機降落，上面寫著「今天辛苦了」，還夾著 30 枚金幣。','A paper plane lands with “You did great today” on it, and 30 coins tucked inside.','紙ひこうきが着陸。「今日もおつかれさま」と書いてあって、コイン30枚がはさまってた。'],evPlaneT:['紙飛機送來 30 枚金幣！','A paper plane brought 30 coins!','紙ひこうきがコイン30枚を運んできた！'],
 dtFurn:['家具','Furniture','家具']
 });
+/* 2026-12-15 稀有事件的線索與贈品、髮夾 */
+Object.assign(L,{
+stClue:['房間裡好像多了什麼東西，點點看？','Something new turned up in the room. Tap it?','部屋に何かがあるみたい。タップしてみて？'],
+stClueSniff:['{n} 好奇地盯著那個東西看','{n} is staring at that curious thing','{n}がふしぎなものをじっと見てる'],
+bookNote:['稀有事件會悄悄在房間留下線索，點一下才會開始；安靜模式、裝潢中或完全收合時不會出現。','Rare events leave a little clue in the room. Tap it to see what happens. No clues appear in quiet mode, while decorating, or when tucked away.','レアイベントは部屋に小さな手がかりを残すよ。タップすると始まるよ。おやすみ中・もようがえ中・しまっている時は現れません。'],
+bookNew:['新','New','NEW'],
+bookRp:['重看一次（還有 {n} 次）','Replay ({n} left)','もう一度見る（あと {n} 回）'],
+bookRpT:['重看：{x}','Replay: {x}','もう一度：{x}'],
+bookRpNo:['現在不能重看，回到房間再試試','Can’t replay right now. Try again from the room.','いまは見られないよ。部屋に戻ってからね'],
+bookGiftEach:['附贈：{s}（每次遇到都送）','Bonus: {s} (every time)','おまけ：{s}（毎回もらえる）'],
+bookGiftCoin:['附贈：{n} 金幣（每次遇到都送）','Bonus: {n} coins (every time)','おまけ：コイン{n}枚（毎回もらえる）'],
+bookGiftWp:['附贈：{s}壁紙','Bonus: {s} wallpaper','おまけ：壁紙「{s}」'],
+bookGiftFl:['附贈：{s}地板','Bonus: {s} floor','おまけ：床「{s}」'],
+giftInv:['收到{s}，放進倉庫了！','You got a {s}! It’s in your storage.','{s}をもらったよ！倉庫に入れたよ'],
+giftWear:['收到{s}，放進衣櫃了！','You got a {s}! It’s in your wardrobe.','{s}をもらったよ！クローゼットに入れたよ'],
+giftWp:['收到{s}壁紙，到裝潢換上看看！','You got the {s} wallpaper! Try it in Decorate.','壁紙「{s}」をもらったよ！もようがえで使ってみて'],
+giftFl:['收到{s}地板，到裝潢換上看看！','You got the {s} floor! Try it in Decorate.','床「{s}」をもらったよ！もようがえで使ってみて'],
+it_starbit:['流星碎片','Star shard','流れ星のかけら'],
+we_bfclip:['蝴蝶髮夾','Butterfly clip','ちょうちょのピン'],
+wp_rainbow:['彩虹','Rainbow','にじ'],
+fl_goldstep:['金色腳印','Golden paws','金の足あと'],
+slotClipL:['左髮夾','Left clip','左のピン'],slotClipR:['右髮夾','Right clip','右のピン'],
+clipAskT:['戴在哪一邊？','Which side?','どっちにつける？'],clipL:['左邊','Left','左'],clipR:['右邊','Right','右'],
+clipOffL:['拿下左邊的{s}','Remove left {s}','左の{s}を外す'],clipOffR:['拿下右邊的{s}','Remove right {s}','右の{s}を外す'],
+woreClip:['{name} 戴上了{item}','{name} put on the {item}','{name}が{item}をつけたよ']
+});
 
 /* ===== shop items: pixel art on a unit grid (1 unit = 4 px in the room) ===== */
 const r=(x,y,w,h,f,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${o?` opacity="${o}"`:''}/>`;
@@ -1185,7 +1228,7 @@ const WEAR_REF={head:0,face:2.75,neck:5.25};
 const WEAR={
 strawhat:{slot:'head',price:80,art:r(3.5,-3,7,2,'#e2c08e')+r(3.5,-1.6,7,.6,'#d64545')+r(1,-1,12,1,'#e2c08e')},
 beanie:{slot:'head',price:70,art:r(3,-2.5,8,2.5,'#3b7dd8')+r(2.5,-.6,9,1,'#2c5fa8')+r(6.5,-3.4,1,1,'#fff')},
-bow:{slot:'head',price:40,art:r(9,-1.6,1.6,1.6,'#e0659f')+r(11.4,-1.6,1.6,1.6,'#e0659f')+r(10.4,-1.3,1.2,1.1,'#c94f86')},
+bow:{slot:'clip',price:40,art:r(9,-1.6,1.6,1.6,'#e0659f')+r(11.4,-1.6,1.6,1.6,'#e0659f')+r(10.4,-1.3,1.2,1.1,'#c94f86')},
 glasses:{slot:'face',price:60,art:`<g fill="#2a1a12">${r(3.1,1.4,2.8,.4,'#2a1a12')+r(3.1,3.5,2.8,.4,'#2a1a12')+r(3.1,1.4,.4,2.5,'#2a1a12')+r(5.5,1.4,.4,2.5,'#2a1a12')+r(8.1,1.4,2.8,.4,'#2a1a12')+r(8.1,3.5,2.8,.4,'#2a1a12')+r(8.1,1.4,.4,2.5,'#2a1a12')+r(10.5,1.4,.4,2.5,'#2a1a12')+r(5.9,2.3,2.2,.4,'#2a1a12')}</g>`},
 shades:{slot:'face',price:90,art:r(3,1.5,3,1.9,'#161616')+r(8,1.5,3,1.9,'#161616')+r(6,2,2,.5,'#161616')+r(3.4,1.8,.8,.4,'#fff',.5)+r(8.4,1.8,.8,.4,'#fff',.5)},
 scarf:{slot:'neck',price:70,art:r(2,4.5,10,1.5,'#d64545')+r(9,5.6,1.6,2.2,'#d64545')+r(4,4.5,1,1.5,'#fff',.45)+r(7,4.5,1,1.5,'#fff',.45)},
@@ -1320,6 +1363,15 @@ SPECIES.bunny.topB='<g class="ears">'+sh([[3.5,-3.5,1.6,4],[8.9,-3.5,1.6,4]],'#f
 SPECIES.pebble.back=sh([[3,.4,8,1],[2,1.4,10,4.6],[2,6,10,1]],'#9a958f')+r(3,.4,8,1,'#a7a29b')+r(2,6,10,1,'#85807a')+r(8.5,1.8,2,.6,'#c2bdb6');SPECIES.pebble.paw=['#76716b','#57534e'];
 SPECIES.clawd.back=sh([[2,0,10,6]],'#d97757');SPECIES.clawd.paw=['#d97757','#a9553a'];
 
+/* 2026-12-15 稀有事件的線索與贈品
+   CLUE：事件先在房間留下一個小線索，點了才演（index.src.html「稀有事件的線索與贈品」區塊）。w、h 是格數，1 格＝2px（畫的時候 scale(2)），底邊對齊落腳的平面
+   贈品：gift:1 的東西商店不賣（starbit 流星碎片、bfclip 蝴蝶髮夾、壁紙與地板各一）。髮夾 slot:'clip'，戴在左右兩個位置 clipL／clipR，圖畫的是右邊，左邊鏡射 */
+const CLUE={meteor:{w:9,h:9,art:'<path fill="#c98f1f" d="M4 0h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM0 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM7 4h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM1 6h1v1h-1zM4 6h1v1h-1zM7 6h1v1h-1zM1 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM7 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1z"/><path fill="#f2c13a" d="M4 1h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM2 7h1v1h-1zM6 7h1v1h-1z"/><path fill="#fff6c9" d="M4 2h1v1h-1z"/><g class="ctw a"><path fill="#ffe9a0" d="M-3 -3h1v1h-1zM-4 -2h1v1h-1zM-2 -2h1v1h-1zM-3 -1h1v1h-1z"/><path fill="#ffffff" d="M-3 -2h1v1h-1z"/></g><g class="ctw b"><path fill="#ffe9a0" d="M11 -1h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM11 1h1v1h-1z"/><path fill="#ffffff" d="M11 0h1v1h-1z"/></g><g class="ctw c"><path fill="#ffe9a0" d="M10 6h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM10 8h1v1h-1z"/><path fill="#ffffff" d="M10 7h1v1h-1z"/></g>'},petals:{w:17,h:8,art:'<path fill="#d9829c" d="M1 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM2 7h1v1h-1z"/><path fill="#f6b3c6" d="M1 4h1v1h-1zM3 4h1v1h-1zM1 5h1v1h-1zM3 5h1v1h-1zM2 6h1v1h-1z"/><path fill="#f7d7e0" d="M2 5h1v1h-1z"/><path fill="#d9829c" d="M8 4h1v1h-1zM9 4h1v1h-1zM7 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM7 7h1v1h-1zM10 7h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1z"/><path fill="#f6b3c6" d="M8 5h1v1h-1zM9 5h1v1h-1zM7 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1z"/><path fill="#f7d7e0" d="M8 6h1v1h-1z"/><path fill="#d9829c" d="M13 4h1v1h-1zM14 4h1v1h-1zM12 5h1v1h-1zM15 5h1v1h-1zM13 6h1v1h-1zM16 6h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1z"/><path fill="#f6b3c6" d="M13 5h1v1h-1zM14 5h1v1h-1zM15 6h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1z"/><path fill="#f7d7e0" d="M14 6h1v1h-1z"/><g class="cdr"><path fill="#d9829c" d="M7 -4h1v1h-1zM9 -4h1v1h-1zM6 -3h1v1h-1zM8 -3h1v1h-1zM10 -3h1v1h-1zM6 -2h1v1h-1zM10 -2h1v1h-1zM7 -1h1v1h-1zM9 -1h1v1h-1zM8 0h1v1h-1z"/><path fill="#f6b3c6" d="M7 -3h1v1h-1zM9 -3h1v1h-1zM7 -2h1v1h-1zM9 -2h1v1h-1zM8 -1h1v1h-1z"/><path fill="#f7d7e0" d="M8 -2h1v1h-1z"/></g>'},clover:{w:9,h:10,art:'<path fill="#55a23f" d="M1 0h1v1h-1zM2 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM0 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM0 7h1v1h-1zM1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM1 8h1v1h-1zM2 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1z"/><path fill="#8fd16f" d="M1 1h1v1h-1zM6 1h1v1h-1z"/><path fill="#3f7a33" d="M4 2h1v1h-1zM4 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM4 5h1v1h-1zM4 6h1v1h-1z"/><path fill="#2f5f27" d="M4 4h1v1h-1z"/><path fill="#4d7f33" d="M8 8h1v1h-1zM8 9h1v1h-1z"/><g class="ctw a"><path fill="#ffe9a0" d="M10 -2h1v1h-1zM9 -1h1v1h-1zM11 -1h1v1h-1zM10 0h1v1h-1z"/><path fill="#ffffff" d="M10 -1h1v1h-1z"/></g><g class="ctw b"><path fill="#ffe9a0" d="M-3 5h1v1h-1zM-4 6h1v1h-1zM-2 6h1v1h-1zM-3 7h1v1h-1z"/><path fill="#ffffff" d="M-3 6h1v1h-1z"/></g>'},butterfly:{w:9,h:7,art:'<g class="cbo"><path fill="#c4642a" d="M0 0h1v1h-1zM1 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM0 1h1v1h-1zM2 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM0 2h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM8 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1z"/><path fill="#e8833a" d="M1 1h1v1h-1zM7 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1z"/><path fill="#3a2a2a" d="M4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1z"/><path fill="#c9a636" d="M1 4h1v1h-1zM7 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1z"/><path fill="#f1d063" d="M2 4h1v1h-1zM3 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM1 5h1v1h-1zM7 5h1v1h-1z"/></g><g class="cbc"><path fill="#c4642a" d="M3 0h1v1h-1zM5 0h1v1h-1zM4 1h1v1h-1z"/><path fill="#e8833a" d="M3 1h1v1h-1zM5 1h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM3 3h1v1h-1zM5 3h1v1h-1z"/><path fill="#3a2a2a" d="M4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1z"/><path fill="#f1d063" d="M3 4h1v1h-1zM5 4h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1z"/></g>'},plane:{w:19,h:10,art:'<path fill="#fff7df" d="M1 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1z"/><path fill="#b8861a" d="M13 6h1v1h-1zM14 6h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1z"/><path fill="#eed79c" d="M5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1z"/><path fill="#f2c13a" d="M13 7h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1z"/><path fill="#fff3b8" d="M14 7h1v1h-1z"/><path fill="#a87e2e" d="M1 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM1 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM2 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM3 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM4 6h1v1h-1zM17 6h1v1h-1zM5 7h1v1h-1zM16 7h1v1h-1zM6 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1z"/><path fill="#9a8f80" d="M8 3h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM8 1h1v1h-1zM11 1h1v1h-1zM8 2h1v1h-1zM11 2h1v1h-1zM11 3h1v1h-1z"/><path fill="#ffffff" d="M9 1h1v1h-1zM10 1h1v1h-1zM9 2h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1z"/><path fill="#e2667f" d="M10 2h1v1h-1z"/><g class="ctw a"><path fill="#ffe9a0" d="M17 -2h1v1h-1zM16 -1h1v1h-1zM18 -1h1v1h-1zM17 0h1v1h-1z"/><path fill="#ffffff" d="M17 -1h1v1h-1z"/></g><g class="ctw b"><path fill="#ffe9a0" d="M-2 5h1v1h-1zM-3 6h1v1h-1zM-1 6h1v1h-1zM-2 7h1v1h-1z"/><path fill="#ffffff" d="M-2 6h1v1h-1z"/></g>'},gold:{w:23,h:7,art:'<g class="cp1"><path fill="#d9a520" d="M0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1z"/><path fill="#e8b931" d="M1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1z"/></g><g class="cp2"><path fill="#d9a520" d="M9 0h1v1h-1zM11 0h1v1h-1zM13 0h1v1h-1z"/><path fill="#e8b931" d="M10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1z"/></g><g class="cp3"><path fill="#d9a520" d="M18 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1z"/><path fill="#e8b931" d="M19 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1z"/></g><g class="ctw a"><path fill="#ffe9a0" d="M22 -3h1v1h-1zM21 -2h1v1h-1zM23 -2h1v1h-1zM22 -1h1v1h-1z"/><path fill="#ffffff" d="M22 -2h1v1h-1z"/></g>'},rainbow:{w:15,h:6,art:'<path fill="#7fb0d6" d="M4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM1 2h1v1h-1zM13 2h1v1h-1zM0 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1z"/><path fill="#a9d2ee" d="M4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1z"/><path fill="#e86a6a" d="M4 2h1v1h-1zM5 2h1v1h-1z"/><path fill="#f0a24a" d="M6 2h1v1h-1z"/><path fill="#f2d35a" d="M7 2h1v1h-1zM8 2h1v1h-1z"/><path fill="#7fc06a" d="M9 2h1v1h-1z"/><path fill="#8a7fd6" d="M10 2h1v1h-1z"/><g class="ctw a"><path fill="#ffe9a0" d="M14 -3h1v1h-1zM13 -2h1v1h-1zM15 -2h1v1h-1zM14 -1h1v1h-1z"/><path fill="#ffffff" d="M14 -2h1v1h-1z"/></g>'}};
+ITEMS.starbit={z:'sit',tab:'decor',gift:1,w:4.5,h:5,cls:'sbt',art:'<g transform="scale(0.5)"><path fill="#c98f1f" d="M4 0h1v1h-1zM3 1h1v1h-1zM5 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM7 3h1v1h-1zM2 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1z"/><path fill="#f2c13a" d="M4 1h1v1h-1zM3 2h1v1h-1zM5 2h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM3 5h1v1h-1zM5 5h1v1h-1z"/><path fill="#fff6c9" d="M4 2h1v1h-1z"/><path fill="#2f3a63" d="M1 7h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1z"/><path fill="#4f5f99" d="M1 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1z"/></g><g class="sbk" transform="scale(0.5)"><g class="ctw a"><path fill="#ffe9a0" d="M-2 -2h1v1h-1zM-3 -1h1v1h-1zM-1 -1h1v1h-1zM-2 0h1v1h-1z"/><path fill="#ffffff" d="M-2 -1h1v1h-1z"/></g><g class="ctw b"><path fill="#ffe9a0" d="M9 0h1v1h-1zM8 1h1v1h-1zM10 1h1v1h-1zM9 2h1v1h-1z"/><path fill="#ffffff" d="M9 1h1v1h-1z"/></g><g class="ctw c"><path fill="#ffe9a0" d="M8 5h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM8 7h1v1h-1z"/><path fill="#ffffff" d="M8 6h1v1h-1z"/></g></g>'};
+WEAR.bfclip={slot:'clip',gift:1,art:'<g transform="translate(8.6 -2.4) scale(0.5)"><path fill="#c4642a" d="M0 0h1v1h-1zM1 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM0 1h1v1h-1zM2 1h1v1h-1zM5 1h1v1h-1zM7 1h1v1h-1zM0 2h1v1h-1zM7 2h1v1h-1z"/><path fill="#e8833a" d="M1 1h1v1h-1zM6 1h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1z"/><path fill="#3a2a2a" d="M3 2h1v1h-1zM4 2h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1z"/><path fill="#c9a636" d="M1 3h1v1h-1zM6 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1z"/><path fill="#f1d063" d="M2 3h1v1h-1zM5 3h1v1h-1zM1 4h1v1h-1zM6 4h1v1h-1z"/></g>'};
+WALLS.rainbow={price:0,gift:1,def:'<pattern id="wp_rainbow" width="60" height="40" patternUnits="userSpaceOnUse"><rect width="60" height="40" fill="#fdf3ee"/><rect x="8" y="12" width="10" height="2" fill="#f3b3b3"/><rect x="6" y="14" width="2" height="4" fill="#f3b3b3"/><rect x="18" y="14" width="2" height="4" fill="#f3b3b3"/><rect x="10" y="14" width="6" height="2" fill="#f6d29e"/><rect x="8" y="16" width="2" height="2" fill="#f6d29e"/><rect x="16" y="16" width="2" height="2" fill="#f6d29e"/><rect x="12" y="16" width="2" height="2" fill="#bfe0b0"/><rect x="38" y="32" width="10" height="2" fill="#b9d6f2"/><rect x="36" y="34" width="2" height="4" fill="#b9d6f2"/><rect x="48" y="34" width="2" height="4" fill="#b9d6f2"/><rect x="40" y="34" width="6" height="2" fill="#d7c9f0"/><rect x="38" y="36" width="2" height="2" fill="#d7c9f0"/><rect x="46" y="36" width="2" height="2" fill="#d7c9f0"/></pattern>'};
+FLOORS.goldstep={price:0,gift:1,def:'<pattern id="fl_goldstep" width="36" height="20" patternUnits="userSpaceOnUse"><rect width="36" height="20" fill="#efe2c4"/><path transform="translate(0 0)" fill="#d9b45a" d="M4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1z"/><path transform="translate(0 0)" fill="#e3c377" d="M5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1z"/><path fill="#d9b45a" d="M22 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1z"/><path fill="#e3c377" d="M23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1z"/></pattern>'};
+
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement;
@@ -1364,7 +1416,7 @@ if(!Array.isArray(S.pets))S.pets=[];S.pets=S.pets.slice(0,MAXPETS);
 if(!(S.v>=6)){S.pets.forEach(d=>{if(!d.species)d.species='clawd'});S.v=6;save()}
 S.dex=S.dex&&typeof S.dex==='object'?S.dex:{};S.pets.forEach(d=>{if(!SPECIES[d.species])d.species='clawd';if(!S.dex[d.species])S.dex[d.species]=ymd0()});
 S.pets.forEach((d,i)=>{if(!d.name)d.name=PETNAMES[li()][i]||PETNAMES[li()][0];if(!d.outfit||typeof d.outfit!=='object')d.outfit={}});
-S.wardrobe=S.wardrobe&&typeof S.wardrobe==='object'?S.wardrobe:{};S.souv=S.souv&&typeof S.souv==='object'?S.souv:{};
+S.wardrobe=S.wardrobe&&typeof S.wardrobe==='object'?S.wardrobe:{};S.pets.forEach(d=>fixClip(d.outfit));S.souv=S.souv&&typeof S.souv==='object'?S.souv:{};
 S.wps=Array.isArray(S.wps)?S.wps.filter(k=>WALLS[k]):['cream'];if(!S.wps.includes('cream'))S.wps.unshift('cream');if(!WALLS[S.wp]||!S.wps.includes(S.wp))S.wp='cream';
 S.fls=Array.isArray(S.fls)?S.fls.filter(k=>FLOORS[k]):['plain'];if(!S.fls.includes('plain'))S.fls.unshift('plain');if(!FLOORS[S.fl]||!S.fls.includes(S.fl))S.fl='plain';
 S.alumni=Array.isArray(S.alumni)?S.alumni:[];
@@ -1404,16 +1456,16 @@ const eyes=dx=>`<g class="eyes"><g class="look"><rect class="e" x="${4+dx}" y="2
 const body=(fill='o')=>`<rect class="${fill}" x="2" y="0" width="10" height="6"/><rect class="${fill}" x="0" y="3" width="2" height="2"/><rect class="${fill}" x="12" y="3" width="2" height="2"/>`;
 const eyesAt=e=>`<g class="eyes"><g class="look">${e.map(([x,y])=>`<rect class="e" x="${x}" y="${y}" width="1" height="1.5"/>`).join('')}</g></g><g class="slp">${e.map(([x,y])=>`<rect class="e" x="${x-.4}" y="${y+1}" width="1.8" height=".5"/>`).join('')}</g><g class="hap">${e.map(([x,y])=>`<rect class="e" x="${x-.5}" y="${y+.75}" width=".5" height=".5"/><rect class="e" x="${x}" y="${y+.25}" width="1" height=".5"/><rect class="e" x="${x+1}" y="${y+.75}" width=".5" height=".5"/>`).join('')}</g>`;
 const SP=sp=>SPECIES[sp]||SPECIES.clawd;
-function petHTML(sp){const q=SP(sp);return `<title></title><g class="pact act fb"><ellipse class="sh psh" cx="7" cy="8.2" rx="6" ry=".7"/><g class="oBack"></g><g class="pbob fb"><g class="pfr">${q.body}${eyesAt(q.eyes)}</g>${q.back?`<g class="pbk">${q.back}</g>`:''}<g class="oFront"></g><g class="ptop">${q.topB?`<g class="tfr">${q.top}</g><g class="tbk">${q.topB}</g>`:q.top}</g></g>${q.paw?`<g class="tpaw"><g class="pwL">${sh([[.9,-.15,1.8,1.2]],q.paw[0],q.paw[1])}</g><g class="pwR">${sh([[11.3,-.15,1.8,1.2]],q.paw[0],q.paw[1])}</g></g>`:''}<g class="legA">${q.legA}</g><g class="legB">${q.legB}</g><rect class="o pball" x="6" y="-4" width="2" height="2"/><g class="pz" transform="translate(12 -4)"><use href="#zp" class="z zz fc"/><use href="#zp" class="z zz fc" style="animation-delay:-2s"/><use href="#zp" class="z zz fc" style="animation-delay:-4s"/></g><rect class="hit" x="-1" y="-4" width="16" height="13"/></g>`}
+function petHTML(sp){const q=SP(sp);return `<title></title><g class="pact act fb"><ellipse class="sh psh" cx="7" cy="8.2" rx="6" ry=".7"/><g class="oBack"></g><g class="pbob fb"><g class="pfr">${q.body}${eyesAt(q.eyes)}</g>${q.back?`<g class="pbk">${q.back}</g>`:''}<g class="oFront"></g><g class="ptop">${q.topB?`<g class="tfr">${q.top}</g><g class="tbk">${q.topB}</g>`:q.top}</g><g class="oClip"></g></g>${q.paw?`<g class="tpaw"><g class="pwL">${sh([[.9,-.15,1.8,1.2]],q.paw[0],q.paw[1])}</g><g class="pwR">${sh([[11.3,-.15,1.8,1.2]],q.paw[0],q.paw[1])}</g></g>`:''}<g class="legA">${q.legA}</g><g class="legB">${q.legB}</g><rect class="o pball" x="6" y="-4" width="2" height="2"/><g class="pz" transform="translate(12 -4)"><use href="#zp" class="z zz fc"/><use href="#zp" class="z zz fc" style="animation-delay:-2s"/><use href="#zp" class="z zz fc" style="animation-delay:-4s"/></g><rect class="hit" x="-1" y="-4" width="16" height="13"/></g>`}
 function anchorDy(q,sl){const a=sl==='face'?q.eyes[0][1]+.75:q.at[sl];return +(a-WEAR_REF[sl]).toFixed(2)}
 function outfitParts(sp,o,back){const q=SP(sp);o=o||{};return ['head','face','neck'].map(sl=>{const w=WEAR[o[sl]];if(!w||!!w.back!==back)return '';const dy=anchorDy(q,sl);return `<g class="os-${sl}"${dy?` transform="translate(0 ${dy})"`:''}>${w.art}</g>`}).join('')}
-function spIcon(sp,o){const q=SP(sp);return `<svg viewBox="-1 -5 16 14" aria-hidden="true">${outfitParts(sp,o,true)}${q.body}${q.eyes.map(([x,y])=>`<rect class="e" x="${x}" y="${y}" width="1" height="1.5"/>`).join('')}${outfitParts(sp,o,false)}${q.top}${q.legA}${q.legB}</svg>`}
+function spIcon(sp,o){const q=SP(sp);return `<svg viewBox="-1 -5 16 14" aria-hidden="true">${outfitParts(sp,o,true)}${q.body}${q.eyes.map(([x,y])=>`<rect class="e" x="${x}" y="${y}" width="1" height="1.5"/>`).join('')}${outfitParts(sp,o,false)}${q.top}${clipParts(sp,o)}${q.legA}${q.legB}</svg>`}
 const firstSp=()=>(PETS.find(p=>p.mode!=='away'&&p.mode!=='out')||PETS[0])?.d.species||'cloud';
 const PETICON_=()=>spIcon(firstSp());
 let miniSp=null;
 function renderMini(){const sp=miniSp&&S.pets.some(d=>d.species===miniSp)?miniSp:firstSp(),q=SP(sp),pd=S.pets.find(d=>d.species===sp&&!d.away)||S.pets.find(d=>d.species===sp),o=pd?.outfit,ex=q.eyes;
   const mx=(ex[0][0]+(ex[1]||ex[0])[0])/2,my=ex[0][1];
-  $('#miniB').innerHTML=`<svg viewBox="-1 -8 16 17"><g transform="translate(5 -6) scale(.8)"><path class="mheart" d="M1 0h1v1h1V0h1v1h1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h1z" fill="#d97757"/></g><ellipse class="sh" cx="7" cy="8.3" rx="6" ry=".7"/><g class="qz"><g class="zz"><path transform="translate(11.5 -5) scale(.55)" fill="#8a7a66" d="M0 0h3v1h-1v1h-1v1h2v1h-3v-1h1v-1h1v-1h-2z"/></g></g><g class="mjump fb"><g class="midle fb"><g class="loop"><g class="hop fb">${outfitParts(sp,o,true)}${q.body}<g class="mlook"><g class="eyes">${ex.map(([x,y])=>`<rect class="e" x="${x}" y="${y}" width="1" height="1.5"/>`).join('')}</g></g><g class="slp">${ex.map(([x,y])=>`<rect class="e" x="${x-.2}" y="${y+.8}" width="1.4" height=".45"/>`).join('')}</g><rect class="mmouth" x="${mx}" y="${my+2.1}" width="1" height="1" fill="#2a1a12"/>${outfitParts(sp,o,false)}${window.__pr&&pd?crownSVG(pd):''}${q.top}${q.legA}${q.legB}</g></g></g></g></svg>`}
+  $('#miniB').innerHTML=`<svg viewBox="-1 -8 16 17"><g transform="translate(5 -6) scale(.8)"><path class="mheart" d="M1 0h1v1h1V0h1v1h1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h1z" fill="#d97757"/></g><ellipse class="sh" cx="7" cy="8.3" rx="6" ry=".7"/><g class="qz"><g class="zz"><path transform="translate(11.5 -5) scale(.55)" fill="#8a7a66" d="M0 0h3v1h-1v1h-1v1h2v1h-3v-1h1v-1h1v-1h-2z"/></g></g><g class="mjump fb"><g class="midle fb"><g class="loop"><g class="hop fb">${outfitParts(sp,o,true)}${q.body}<g class="mlook"><g class="eyes">${ex.map(([x,y])=>`<rect class="e" x="${x}" y="${y}" width="1" height="1.5"/>`).join('')}</g></g><g class="slp">${ex.map(([x,y])=>`<rect class="e" x="${x-.2}" y="${y+.8}" width="1.4" height=".45"/>`).join('')}</g><rect class="mmouth" x="${mx}" y="${my+2.1}" width="1" height="1" fill="#2a1a12"/>${outfitParts(sp,o,false)}${window.__pr&&pd?crownSVG(pd):''}${q.top}${clipParts(sp,o)}${q.legA}${q.legB}</g></g></g></g></svg>`}
 const goldArt=sp=>{const q=SP(sp);return `<g class="bob goldv"><ellipse class="sh" cx="7" cy="8.2" rx="6" ry=".7"/>${q.body}${q.top}${q.legA}${q.legB}<rect class="glint" fill="#fff6c9" x="3" y="1" width="3" height="1"/>${eyesAt(q.eyes)}<g fill="var(--gold)"><rect class="tw spk" x="-3" y="-1" width="1" height="1"/><rect class="tw spk" x="-5" y="3" width="1" height="1" style="animation-delay:-2s"/><rect class="tw spk" x="-2" y="6" width="1" height="1" style="animation-delay:-4s"/><rect class="tw spk" x="6" y="-5" width="1" height="1" style="animation-delay:-1s"/></g></g>`};
 const giverArt=sp=>{const q=SP(sp);return `${q.body}${eyesAt(q.eyes)}${q.top}${q.legA}${q.legB}<g class="clv fc"><g transform="translate(5.5 -7)" fill="var(--leaf)"><rect x="1" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="1" y="1" width="1" height="1" opacity=".7"/><rect x="1.4" y="3" width=".4" height="2"/></g></g>`};
 
@@ -1434,7 +1486,7 @@ function furnTr(p){const it=ITEMS[p.item];return p.flip?`translate(${p.x+it.w*4}
 /* 相框裡的寵物照片：p.pp 是照片上的寵物 id，找不到就用第一隻 */
 const frameDog=p=>S.pets.find(d=>d.id===p.pp)||S.pets[0];
 const FRAMEPH={frame:{x:.5,y:.5,w:5,h:5.5,s:.34,fy:6.05}};
-function framePet(p){const d=frameDog(p),F=FRAMEPH[p.item];if(!d||!F)return '';const q=SP(d.species),s=F.s;return `<svg class="pfp" x="${F.x}" y="${F.y}" width="${F.w}" height="${F.h}" viewBox="${F.x} ${F.y} ${F.w} ${F.h}" overflow="hidden"><g transform="translate(${(F.x+F.w/2-7*s).toFixed(3)} ${(F.fy-8.6*s).toFixed(3)}) scale(${s})">${outfitParts(d.species,d.outfit,true)}${q.body}${q.eyes.map(([x,y])=>`<rect fill="var(--e)" x="${x}" y="${y}" width="1" height="1.5"/>`).join('')}${outfitParts(d.species,d.outfit,false)}${q.top}${q.legA}</g><rect class="pfl" x="${F.x}" y="${F.y}" width="${F.w}" height="${F.h}" fill="#fff" opacity="0"/></svg>`}
+function framePet(p){const d=frameDog(p),F=FRAMEPH[p.item];if(!d||!F)return '';const q=SP(d.species),s=F.s;return `<svg class="pfp" x="${F.x}" y="${F.y}" width="${F.w}" height="${F.h}" viewBox="${F.x} ${F.y} ${F.w} ${F.h}" overflow="hidden"><g transform="translate(${(F.x+F.w/2-7*s).toFixed(3)} ${(F.fy-8.6*s).toFixed(3)}) scale(${s})">${outfitParts(d.species,d.outfit,true)}${q.body}${q.eyes.map(([x,y])=>`<rect fill="var(--e)" x="${x}" y="${y}" width="1" height="1.5"/>`).join('')}${outfitParts(d.species,d.outfit,false)}${q.top}${clipParts(d.species,d.outfit)}${q.legA}</g><rect class="pfl" x="${F.x}" y="${F.y}" width="${F.w}" height="${F.h}" fill="#fff" opacity="0"/></svg>`}
 function furnG(p){const it=ITEMS[p.item];return `<g class="fi${p.item==='snackjar'?' jar':''}${it.ball?' kick':''}${it.cls?' '+it.cls:''}${p.held?' held':''}${p.item==='aircon'?' ac'+(p.on?' on':''):''}${(p.item==='desklamp'||p.item==='xtree')&&p.on?' on':''}${p.item==='seesaw'&&ssTilt[p.u]?' t'+(p.flip?{L:'R',R:'L'}:{L:'L',R:'R'})[ssTilt[p.u]]:''}${p.item==='plane'&&p.pf?' '+p.pf:''}${p.item==='pinwheel'&&millOn(p.u)?' spin':''}" data-u="${esc(p.u)}" transform="${furnTr(p)}">${it.art}${FRAMEPH[p.item]?framePet(p):''}<rect class="fhit" x="0" y="${p.item==='table'?-2:0}" width="${it.w}" height="${it.h+(p.item==='table'?2:0)}"/></g>`}
 let SURF=[];
 const SSW={},ssTilt={};
@@ -1451,7 +1503,7 @@ function renderFurniture(){
   const rank=p=>{const it=ITEMS[p.item];return it.flat?0:it.z==='sit'?2:1};floor.sort((a,b)=>rank(a)-rank(b));
   $('#wallL').innerHTML=wall.map(furnG).join('');$('#floorL').innerHTML=floor.map(furnG).join('');
   for(const p of PETS)if(p.using)itemEl(p.using)?.classList.add('inuse');
-  renderSel();
+  renderSel();renderClue();
 }
 function renderRoom(){
   const {W,H,F}=room();
@@ -1486,7 +1538,7 @@ function buildPets(){$('#cws').innerHTML='';PETS=S.pets.map(makePet);renderMini(
 function renderOutfit(p){
   const o=p.d.outfit||{},parts=['head','face','neck'].map(s=>WEAR[o[s]]).filter(Boolean);
   p.el.querySelector('.oBack').innerHTML=outfitParts(p.d.species,o,true);
-  p.el.querySelector('.oFront').innerHTML=outfitParts(p.d.species,o,false)+(window.__pr?crownSVG(p.d):'');
+  p.el.querySelector('.oFront').innerHTML=outfitParts(p.d.species,o,false)+(window.__pr?crownSVG(p.d):'');p.el.querySelector('.oClip').innerHTML=clipParts(p.d.species,o);
   p.el.querySelector('title').textContent=petName(p.d);
 }
 const home=()=>PETS.filter(p=>p.mode!=='out'&&p.mode!=='leave'&&p.mode!=='away');
@@ -1552,6 +1604,7 @@ function decide(p){
   if(A.role&&Math.random()<.55){const sp=clampN(p.x+PW/2,A.x0+12,A.x1-12);p.goal={surf:A,spotX:sp,kind:ROLEACT[A.role],u:A.u};return arrive(p)}
   const r=Math.random();
   if(window.__pr&&S.trash.length&&A.floor&&Math.random()<.07&&paperGoal(p))return;
+  if(S.clue&&A.floor&&Math.random()<.1&&clueGoal(p))return;
   if(r<.07&&gatherTry(p,A))return;
   if(r<.24&&toyGoal(p,A))return;
   if(r>=.24&&r<.36&&social(p,A))return;
@@ -1608,6 +1661,7 @@ function startAction(p,g){
     case 'type':use(g.u);p.face=g.faceTo||1;p.el.classList.add('tback');p.tbk=1;return setMode(p,'type',6+Math.random()*6);
     case 'eat':return eatAt(p,g.snack);
     case 'pkick':return paperKick(p,g);
+    case 'clue':return clueSniffAt(p);
     case 'pdisp':return runDisp(p,g.st);
     case 'walkback':p.goal={surf:SURF[0],spotX:g.back,kind:'walkdone'};p.mode='walk';p.tx=clampN(g.back-PW/2,0,W-PW);return;
     case 'walkdone':popAt(p.el,HEART,'o',5.5,-4);return setMode(p,'idle',1.5);
@@ -1845,8 +1899,9 @@ const toastEl=$('#toast');
 function toast(s){toastEl.textContent=s;toastEl.classList.add('on');clearTimeout(toastEl._t);toastEl._t=setTimeout(()=>toastEl.classList.remove('on'),5000)}
 function follow(){lookAll();raf=requestAnimationFrame(follow)}
 function restart(el,cls){el.classList.remove(cls);void el.getBoundingClientRect();el.classList.add(cls)}
-function runEvent(k){
-  if(busy||deco||S.quiet||S.state==='mini'||!EV[k])return false;busy=true;closePanel();toast(t('ev'+EV[k].k+'T'));stEvent(t('st'+EV[k].k),25000);
+/* o.rp：從收集冊重看（不記錄、不送東西、不改運勢）；其他（點線索、開發工具）都算真的遇到 */
+function runEvent(k,o={}){
+  if(busy||deco||S.quiet||S.state==='mini'||!EV[k])return false;busy=true;closePanel();const rp=!!o.rp;toast(rp?t('bookRpT',{x:t('ev'+EV[k].k+'N')}):t('ev'+EV[k].k+'T'));if(!rp)stEvent(t('st'+EV[k].k),25000);
   if(k==='meteor'){
     restart($('#met'),'go');override={up:true};lookAll();
     setTimeout(()=>{for(const g of $$('.pet'))popAt(g,STAR,'sky',5.5,-5)},1500);
@@ -1855,31 +1910,32 @@ function runEvent(k){
     const g=$('#gold');g.innerHTML=goldArt(pick(SPECIES_ORDER));restart(g,'run');override={el:g};follow();
   }else if(k==='clover'){
     const g=$('#giver');g.innerHTML=giverArt(pick(SPECIES_ORDER));restart(g,'run');override={el:g};follow();
-    setTimeout(()=>{S.cloverDate=today();if(hasToday()){const f=S.fortune;f.cfx=f.lv>0&&f.sp==null?1:2;if(f.cfx===1)f.olv=f.lv;f.lv=0;f.clover=true}
+    if(!rp)setTimeout(()=>{S.cloverDate=today();if(hasToday()){const f=S.fortune;f.cfx=f.lv>0&&f.sp==null?1:2;if(f.cfx===1)f.olv=f.lv;f.lv=0;f.clover=true}
       evGift('clover');save();renderFortBtn()},4200);
   }else if(k==='rainbow'){
     restart($('#rainbow'),'go');override={up:true};lookAll();
     setTimeout(()=>home().forEach(p=>react(p,'jump')),1600);setTimeout(()=>home().forEach(p=>react(p,'jump')),3800);
   }else if(k==='petals'){
-    restart($('#petals'),'go');override={up:true};lookAll();setTimeout(()=>{if(evGift('petals'))save()},4000);
+    restart($('#petals'),'go');override={up:true};lookAll();if(!rp)setTimeout(()=>{if(evGift('petals'))save()},4000);
   }else if(k==='butterfly'){
     const g=$('#butter'),{W}=room(),t0=performance.now();g.setAttribute('visibility','visible');override={el:g};
     const fly=now=>{const u=(now-t0)/8000;if(u>=1||!busy){g.setAttribute('visibility','hidden');return}const x=-14+(W+28)*u,y=46+26*Math.sin(u*Math.PI*5)+12*Math.sin(u*Math.PI*13);g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(3)`);lookAll();requestAnimationFrame(fly)};requestAnimationFrame(fly);
   }else if(k==='plane'){
     const g=$('#plane'),{W,F}=room(),t0=performance.now(),x1=W*.45;g.setAttribute('visibility','visible');override={el:g};
-    const fl=now=>{const u=Math.min(1,(now-t0)/3000),x=-24+(x1+24)*u,y=18+(F-12-18)*u*u;g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(8+14*u).toFixed(0)})`);lookAll();if(u<1)requestAnimationFrame(fl);else{addCoins(30);home().forEach(p=>react(p,'jump'))}};requestAnimationFrame(fl);
+    const fl=now=>{const u=Math.min(1,(now-t0)/3000),x=-24+(x1+24)*u,y=18+(F-12-18)*u*u;g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(8+14*u).toFixed(0)})`);lookAll();if(u<1)requestAnimationFrame(fl);else{if(!rp)addCoins(30);home().forEach(p=>react(p,'jump'))}};requestAnimationFrame(fl);
   }
   setTimeout(()=>{
     cancelAnimationFrame(raf);override=null;lookAll();
     $('#met').classList.remove('go');$('#gold').classList.remove('run');$('#giver').classList.remove('run');$('#rainbow').classList.remove('go');$('#petals').classList.remove('go');$('#butter').setAttribute('visibility','hidden');$('#plane').setAttribute('visibility','hidden');
-    const fd=S.found[k]||{first:today(),count:0};fd.count++;S.found[k]=fd;S.sticker=true;save();renderSticker();busy=false;
+    busy=false;if(rp){lookAll();return}
+    const fd=S.found[k]||{first:today(),count:0};fd.count++;fd.rp=(fd.rp||0)+1;fd.nw=1;S.found[k]=fd;S.sticker=true;evPrize(k);save();renderSticker();
   },EV[k].ms);
   return true;
 }
 function roll(){
-  if(busy||deco||S.quiet||S.state==='mini')return;
+  if(S.clue||busy||deco||S.quiet||S.state==='mini')return;
   let r=Math.random();
-  for(const k of ORDER){if((r-=EV[k].p)<0){if(k==='clover'&&S.cloverDate===today())return;runEvent(k);return}}
+  for(const k of ORDER){if((r-=EV[k].p)<0){if(k==='clover'&&S.cloverDate===today())return;clueSpawn(k);return}}
 }
 setInterval(roll,60000);
 window.__cn=runEvent;window.__pt=()=>({PETS,SURF,startStep,pathTo,supportOf,goTo,toyGoal,sendOut,comeHome,decide,startAction,checkReturns,social});
@@ -1893,14 +1949,15 @@ const EVGIFT={clover:'clover',petals:'sakura'},GIFTTX={clover:'stkGiftClover',sa
 function evGift(k){const id=EVGIFT[k];if(!id||(S.stk&&S.stk[id]))return false;(S.stk=S.stk||{})[id]=1;toastQ(t(GIFTTX[id]));return true}
 function showBook(){
   const n=ORDER.filter(k=>S.found[k]).length;
-  openPanel(head(t('bookTitle',{n,m:ORDER.length}))+`<ul class="bk">${ORDER.map(k=>{const f=S.found[k],E=EV[k].k;const g=EVGIFT[k];return f?`<li><span class="ic">${evIcon(k)}</span><span><b>${t('ev'+E+'N')}</b><p>${t('ev'+E+'D')}</p><p>${t('firstMet',{d:md(f.first),c:f.count})}</p>${g?`<p class="bkg">${stkSVG(g)}<span>${t('bookGift',{s:t('stk_'+g)})}</span></p>`:''}</span></li>`:`<li><span class="ic">?</span><span><b>？？？</b><p>${t('unknownEv')}</p></span></li>`}).join('')}</ul><small>${t('bookNote')}</small>`,'book');
+  openPanel(head(t('bookTitle',{n,m:ORDER.length}))+`<ul class="bk">${ORDER.map(k=>{const f=S.found[k],E=EV[k].k;return f?`<li><span class="ic">${evIcon(k)}</span><span><b>${t('ev'+E+'N')}</b>${f.nw?`<i class="bknew">${t('bookNew')}</i>`:''}<p>${t('ev'+E+'D')}</p><p>${t('firstMet',{d:md(f.first),c:f.count})}</p>${prizeLine(k)}${f.rp>0?`<button type="button" class="bkrp" data-rp="${k}">${t('bookRp',{n:f.rp})}</button>`:''}</span></li>`:`<li><span class="ic">?</span><span><b>？？？</b><p>${t('unknownEv')}</p></span></li>`}).join('')}</ul><small>${t('bookNote')}</small>`,'book');
+  let ch=false;for(const k of ORDER)if(S.found[k]&&S.found[k].nw){delete S.found[k].nw;ch=true}if(ch)save();
 }
 stk.onclick=()=>{S.sticker=false;save();renderSticker();showBook()};
 
 /* ---------- shop ---------- */
 let shopTab='decor',buyQ=null;
 const ownedN=id=>WEAR[id]?(S.wardrobe[id]||0)+S.pets.filter(d=>Object.values(d.outfit||{}).includes(id)).length:(S.inv[id]||0)+S.placed.filter(p=>p.item===id).length;
-const wv=id=>`<svg viewBox="-1 -4.5 16 13" aria-hidden="true">${WEAR[id].back?WEAR[id].art:''}<g opacity=".35">${body()}<use href="#leg4"/></g>${WEAR[id].back?'':WEAR[id].art}</svg>`;
+const wv=id=>WEAR[id].slot==='clip'?`<svg viewBox="7.6 -3.6 6.4 5" aria-hidden="true">${WEAR[id].art}</svg>`:`<svg viewBox="-1 -4.5 16 13" aria-hidden="true">${WEAR[id].back?WEAR[id].art:''}<g opacity=".35">${body()}<use href="#leg4"/></g>${WEAR[id].back?'':WEAR[id].art}</svg>`;
 const pv=id=>{const it=ITEMS[id],m=Math.max(it.w,it.h)+2;return `<svg viewBox="${(it.w-m)/2} ${(it.h-m)/2-(id==='table'?1:0)} ${m} ${m}" aria-hidden="true">${it.art}${FRAMEPH[id]?framePet({item:id}):''}</svg>`};
 /* 商店分頁的單色圖示（跟便條按鈕同一種畫法）：裝飾＝掛畫、家具＝抽屜櫃、互動＝球、衣服＝T恤、貼紙＝星星、房間＝油漆滾筒 */
 const shopI=d=>`<svg viewBox="0 0 12 12" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -1929,7 +1986,7 @@ function showShop(tab){
     const row=(kind,k,price,own,use,label)=>{const q=buyQ===kind+':'+k;const sw=kind==='wp'?(k==='cream'?'url(#dots)':`url(#wp_${k})`):(k==='plain'?'var(--ground)':`url(#fl_${k})`);
       const btn=use?`<button type="button" class="buy use" disabled>${t('inUse')}</button>`:own?`<button type="button" class="buy use" data-${kind}use="${k}">${t('useRoom')}</button>`:`<button type="button" class="buy${q?' q':''}" data-${kind}buy="${k}" ${S.coins<price?`disabled title="${t('noCoins')}"`:''}>${q?t('buyQ'):COIN+price}</button>`;
       return `<li><span class="pv"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="${kind==='wp'&&k==='cream'?'var(--paper)':'none'}"/><rect width="40" height="40" style="fill:${sw}"/></svg></span><b>${label}</b><small></small>${btn}</li>`};
-    list=`<li class="sec">${t('secRoom')}</li>`+list+`<li class="sec">${t('secWall')}</li>`+Object.entries(WALLS).map(([k,w])=>row('wp',k,w.price,S.wps.includes(k),S.wp===k,t('wp_'+k))).join('')+`<li class="sec">${t('secFloor')}</li>`+Object.entries(FLOORS).map(([k,f])=>row('fl',k,f.price,S.fls.includes(k),S.fl===k,t('fl_'+k))).join('');
+    list=`<li class="sec">${t('secRoom')}</li>`+list+`<li class="sec">${t('secWall')}</li>`+Object.entries(WALLS).filter(([k,w])=>!w.gift).map(([k,w])=>row('wp',k,w.price,S.wps.includes(k),S.wp===k,t('wp_'+k))).join('')+`<li class="sec">${t('secFloor')}</li>`+Object.entries(FLOORS).filter(([k,f])=>!f.gift).map(([k,f])=>row('fl',k,f.price,S.fls.includes(k),S.fl===k,t('fl_'+k))).join('');
   }else if(shopTab==='sticker'){
     list=SHOP.sticker.map(id=>{const own=S.stk&&S.stk[id],q=buyQ==='stk:'+id,pr=STICKERS[id].price;return `<li><span class="pv stkpv">${stkSVG(id)}</span><b>${t('stk_'+id)}</b><small>${t('stkShopNote')}</small>${own?`<button type="button" class="buy use" disabled>${t('ownedStk')}</button>`:`<button type="button" class="buy${q?' q':''}" data-sbuy="${id}" ${S.coins<pr?`disabled title="${t('noCoins')}"`:''}>${q?t('buyQ'):COIN+pr}</button>`}</li>`}).join('');
   }else{
@@ -2009,8 +2066,8 @@ function finishAdventure(p){
 function petCard(p,i){
   const d=p.d,out=!!d.out;
   const st=p.mode==='leave'?t('leaving'):out?(()=>{const m=Math.ceil((d.out.until-Date.now())/60000);return m>1?t('outFor',{m}):t('outSoon')})():t('home');
-  const slots=['head','face','neck'].map(sl=>{const cur=(d.outfit||{})[sl],opts=Object.keys(WEAR).filter(id=>WEAR[id].slot===sl&&(id===cur||S.wardrobe[id]>0));
-    return `<label><span>${t('slot'+sl[0].toUpperCase()+sl.slice(1))}</span><select data-slot="${sl}" data-pi="${i}" ${out||!opts.length&&!cur?'disabled':''}><option value="">${t('noWear')}</option>${opts.map(id=>`<option value="${id}"${id===cur?' selected':''}>${t('we_'+id)}</option>`).join('')}</select></label>`}).join('');
+  const slots=['head','face','neck','clipL','clipR'].map(sl=>{const cur=(d.outfit||{})[sl],ws=sl.startsWith('clip')?'clip':sl,opts=Object.keys(WEAR).filter(id=>WEAR[id].slot===ws&&(id===cur||S.wardrobe[id]>0));if(ws==='clip'&&!opts.length&&!cur)return '';
+    return `${sl==='clipL'?'<i class="sbr"></i>':''}<label><span>${t('slot'+sl[0].toUpperCase()+sl.slice(1))}</span><select data-slot="${sl}" data-pi="${i}" ${out||!opts.length&&!cur?'disabled':''}><option value="">${t('noWear')}</option>${opts.map(id=>`<option value="${id}"${id===cur?' selected':''}>${t('we_'+id)}</option>`).join('')}</select></label>`}).join('');
   return `<li class="pc"><span class="pic">${petIcon(d)}</span><div class="pm"><input data-name="${i}" value="${esc(petName(d))}" maxlength="12" aria-label="${t('nameAria')}"><small>${t('sp_'+d.species)} · ${st}</small>${window.__dock?`<button type="button" class="icb" data-icon="${i}" aria-pressed="${d===iconPet()}">${t(d===iconPet()?'isAppIcon':'setAppIcon')}</button>`:''}</div><div class="pbtn"><button type="button" class="po" data-out="${i}">${out||p.mode==='leave'?t('callBack'):t('goOut')}</button><button type="button" class="po sub" data-away="${i}" ${out?'disabled':''}>${t('moveOut')}</button><button type="button" class="po sub adv" data-adv="${i}">${t('adventure')}</button></div><div class="slots">${slots}</div></li>`;
 }
 function awayCard(p,i){
@@ -2033,7 +2090,7 @@ function showWelcome(){
 pn.addEventListener('change',e=>{
   if(pn.dataset.v!=='pets')return;const el=e.target;
   if(el.dataset.name!=null){const d=S.pets[+el.dataset.name],v=el.value.trim().slice(0,12);if(d&&v){d.name=v;save();const p=PETS.find(q=>q.d===d);if(p)renderOutfit(p)}else if(d)el.value=petName(d)}
-  if(el.dataset.slot){const d=S.pets[+el.dataset.pi];if(!d)return;if(el.value)wearOn(d,el.value);else wearOff(d,el.dataset.slot);if(d===iconPet())applyIcon();showPets()}
+  if(el.dataset.slot){const d=S.pets[+el.dataset.pi];if(!d)return;if(el.value)wearOn(d,el.value,el.dataset.slot==='clipL'?'L':'R');else wearOff(d,el.dataset.slot);if(d===iconPet())applyIcon();showPets()}
 });
 const armQ=v=>{adoptQ=v;showPets();clearTimeout(pn._q);pn._q=setTimeout(()=>{if(adoptQ===v){adoptQ=null;if(pn.dataset.v==='pets')showPets()}},3000)};
 pn.addEventListener('click',e=>{
@@ -2073,7 +2130,7 @@ function renderDeco(){
     $('#dinv').innerHTML=wids.length?wids.map(id=>`<button type="button" class="wch" data-wear="${id}" title="${t('we_'+id)}">${wv(id)}<small>×${S.wardrobe[id]}</small></button>`).join(''):`<span class="none">${t('wardrobeEmpty')}</span>`;
     const d=dressSel&&S.pets.find(x=>x.id===dressSel),on=d?Object.entries(d.outfit||{}):[];
     $('#dsel').hidden=!d;$('#dinv').hidden=!!d;
-    if(d)$('#dsel').innerHTML=`<b>${esc(petName(d))}</b>${on.length?on.map(([sl,id])=>`<button type="button" data-off="${sl}">${t('takeOff')}${t('we_'+id)}</button>`).join(''):`<span class="none">${t('nothingOn',{name:esc(petName(d))})}</span>`}${window.__pr&&crownMine(d)?`<button type="button" data-crown="1">${t(S.crown.off?'crownWear':'crownTake')}</button>`:''}<button type="button" data-d="off">${t('deselect')}</button>`;
+    if(d)$('#dsel').innerHTML=`<b>${esc(petName(d))}</b>${on.length?on.map(([sl,id])=>`<button type="button" data-off="${sl}">${sl==='clipL'||sl==='clipR'?t(sl==='clipL'?'clipOffL':'clipOffR',{s:t('we_'+id)}):t('takeOff')+t('we_'+id)}</button>`).join(''):`<span class="none">${t('nothingOn',{name:esc(petName(d))})}</span>`}${window.__pr&&crownMine(d)?`<button type="button" data-crown="1">${t(S.crown.off?'crownWear':'crownTake')}</button>`:''}<button type="button" data-d="off">${t('deselect')}</button>`;
     return;
   }
   $('#dtabs').innerHTML=[['furn','dtFurn'],['wp','secWall'],['fl','secFloor']].map(([k,l])=>`<button type="button" class="ic tipD" data-dt="${k}" aria-pressed="${decoTab===k}" aria-label="${t(l)}" data-tip="${t(l)}">${DECOIC[k]}</button>`).join('');
@@ -2108,15 +2165,16 @@ $('#dinv').addEventListener('pointerup',e=>{
   if(!wdrag)return;const w=wdrag;wdrag=null;w.gh.remove();
   const p=home().find(q=>{const r=q.el.getBoundingClientRect();return e.clientX>=r.left-6&&e.clientX<=r.right+6&&e.clientY>=r.top-10&&e.clientY<=r.bottom+6});
   if(!p){if(Math.hypot(e.clientX-w.sx,e.clientY-w.sy)<6)toast(t('dragWear'));return}
+  if(WEAR[w.id]?.slot==='clip')return clipAsk(p.d,w.id,e.clientX,e.clientY);
   wearOn(p.d,w.id);
 });
 $('#dinv').addEventListener('pointercancel',()=>{if(wdrag){wdrag.gh.remove();wdrag=null}});
-function wearOn(d,id){
-  const w=WEAR[id];if(!w||!(S.wardrobe[id]>0))return false;
-  d.outfit=d.outfit||{};const old=d.outfit[w.slot];if(old)S.wardrobe[old]=(S.wardrobe[old]||0)+1;
-  d.outfit[w.slot]=id;S.wardrobe[id]--;if(!S.wardrobe[id])delete S.wardrobe[id];save();
+function wearOn(d,id,side){
+  const w=WEAR[id];if(!w||!(S.wardrobe[id]>0))return false;const sl=w.slot==='clip'?'clip'+(side==='L'?'L':'R'):w.slot;
+  d.outfit=d.outfit||{};const old=d.outfit[sl];if(old)S.wardrobe[old]=(S.wardrobe[old]||0)+1;
+  d.outfit[sl]=id;S.wardrobe[id]--;if(!S.wardrobe[id])delete S.wardrobe[id];save();
   const p=PETS.find(q=>q.d===d);if(p){renderOutfit(p);if(p.mode!=='out')react(p,'jump')}
-  toast(t('wore',{name:petName(d),item:t('we_'+id)}));if(deco)renderDeco();return true;
+  toast(t(w.slot==='clip'?'woreClip':'wore',{name:petName(d),item:t('we_'+id)}));if(deco)renderDeco();return true;
 }
 function wearOff(d,slot){const id=d.outfit&&d.outfit[slot];if(!id)return;S.wardrobe[id]=(S.wardrobe[id]||0)+1;delete d.outfit[slot];save();const p=PETS.find(q=>q.d===d);if(p)renderOutfit(p)}
 $('#dinv').onclick=e=>{
@@ -2291,6 +2349,7 @@ function stLines(){
     if(m==='leave'||m==='out'||m==='arrive')continue;
     const sk=m==='show'?p.stk:STMODE[m];if(sk)P(t(sk,{n}),()=>p.mode===m&&(m!=='show'||p.stk===sk));else P(t(pick(['stIdle1','stIdle2','stIdle3','stIdle4']),{n}),()=>home().includes(p)&&!STMODE[p.mode]&&p.mode!=='show')}
   const any=hm.length?petName(pick(hm).d):'';
+  if(S.clue)P(t('stClue'),()=>!!S.clue);
   if(hr>=5&&hr<11)P(t('stMorning'));else if(hr>=11&&hr<14)P(t('stLunch'));else if(hr>=14&&hr<17)P(t('stAfternoon'));else if(hr>=18&&hr<22)P(t('stEvening'));else if((hr>=23||hr<5)&&any)P(t('stLate',{n:any}));
   const now=Date.now(),open=S.todos.filter(x=>!x.done),dueT=open.filter(x=>x.due===today()&&!isLate(x,now)).length,over=open.filter(x=>isLate(x,now)).length,doneT=S.log.filter(l=>ymd(new Date(l.t))===today()).length;
   if(dueT)P(t('stDue',{n:dueT}));if(over)P(t('stOver',{n:over}));
@@ -2387,14 +2446,14 @@ $('#fileIn').onchange=async e=>{
     if(v.rest&&typeof v.rest==='object'){const ok=o=>{const r={};for(const k in o||{})if(/^\d{4}-\d{2}-\d{2}$/.test(k))r[k]=1;return r};S.rest={wk:v.rest.wk!==false,on:ok(v.rest.on),off:ok(v.rest.off)}}
     if(v.work&&typeof v.work==='object'){const w={};if(/^\d{2}:\d{2}$/.test(v.work.start))w.start=v.work.start;if(/^\d{2}:\d{2}$/.test(v.work.end))w.end=v.work.end;S.work=w}
     S.log=Array.isArray(v.log)?v.log.filter(l=>l&&+l.t).map(l=>({id:cid(l.id),t:+l.t})):[];
-    S.found={};if(v.found&&typeof v.found==='object')for(const k of ORDER)if(v.found[k])S.found[k]={first:/^\d{4}-\d{2}-\d{2}$/.test(v.found[k].first)?v.found[k].first:today(),count:+v.found[k].count||1};
+    S.found={};if(v.found&&typeof v.found==='object')for(const k of ORDER)if(v.found[k])S.found[k]={first:/^\d{4}-\d{2}-\d{2}$/.test(v.found[k].first)?v.found[k].first:today(),count:+v.found[k].count||1};if(+v.found[k].rp>0)S.found[k].rp=Math.min(99,Math.floor(+v.found[k].rp));
     if(v.fortune&&typeof v.fortune.lv==='number')S.fortune=v.fortune;if(v.cloverDate)S.cloverDate=String(v.cloverDate).slice(0,10);
     if(typeof v.coins==='number')S.coins=Math.round(v.coins);
     S.inv={};if(v.inv&&typeof v.inv==='object')for(const k in v.inv)if(ITEMS[k]&&+v.inv[k]>0)S.inv[k]=Math.floor(+v.inv[k]);
     if(Array.isArray(v.placed))S.placed=v.placed.filter(p=>p&&ITEMS[p.item]).map(p=>({u:cid(p.u)||uid(),item:p.item,x:+p.x||0,y:+p.y||0,flip:!!p.flip,...(p.on?{on:1}:{}),...(p.pp?{pp:String(p.pp).slice(0,60)}:{})}));
     if(Array.isArray(v.rooms))S.rooms=v.rooms.filter(k=>ROOMS[k]);if(!S.rooms.includes('s'))S.rooms.unshift('s');
     S.room=ROOMS[v.room]&&S.rooms.includes(v.room)?v.room:'s';
-    if(Array.isArray(v.pets)&&v.pets.length)S.pets=v.pets.slice(0,MAXPETS).map((d,i)=>{const o={};if(d&&d.outfit)for(const sl of['head','face','neck']){const w=d.outfit[sl];if(WEAR[w]&&WEAR[w].slot===sl)o[sl]=w}return{id:cid(d&&d.id)||uid(),name:typeof d?.name==='string'&&d.name.trim()?d.name.slice(0,12):PETNAMES[li()][i],x:+d?.x||60,y:+d?.y||0,outfit:o,species:SPECIES[d?.species]?d.species:'clawd',away:d?.away?{since:+d.away.since||Date.now(),place:Math.min(RENT.length-1,Math.max(0,+d.away.place||0))}:null,out:d?.out&&+d.out.until?{since:+d.out.since||Date.now(),until:+d.out.until}:null}});
+    if(Array.isArray(v.pets)&&v.pets.length)S.pets=v.pets.slice(0,MAXPETS).map((d,i)=>{const o={};if(d&&d.outfit)for(const sl of['head','face','neck','clipL','clipR']){const w=d.outfit[sl];if(WEAR[w]&&(WEAR[w].slot===(sl.startsWith('clip')?'clip':sl)||WEAR[w].slot==='clip'))o[sl]=w}fixClip(o);return{id:cid(d&&d.id)||uid(),name:typeof d?.name==='string'&&d.name.trim()?d.name.slice(0,12):PETNAMES[li()][i],x:+d?.x||60,y:+d?.y||0,outfit:o,species:SPECIES[d?.species]?d.species:'clawd',away:d?.away?{since:+d.away.since||Date.now(),place:Math.min(RENT.length-1,Math.max(0,+d.away.place||0))}:null,out:d?.out&&+d.out.until?{since:+d.out.since||Date.now(),until:+d.out.until}:null}});
     if(v.dex&&typeof v.dex==='object'){S.dex={};for(const k of SPECIES_ORDER)if(v.dex[k])S.dex[k]=String(v.dex[k]).slice(0,10)}S.pets.forEach(d=>{if(!S.dex[d.species])S.dex[d.species]=today()});
     S.wardrobe={};if(v.wardrobe&&typeof v.wardrobe==='object')for(const k in v.wardrobe)if(WEAR[k]&&+v.wardrobe[k]>0)S.wardrobe[k]=Math.floor(+v.wardrobe[k]);
     S.souv={};if(v.souv&&typeof v.souv==='object')for(const k of SOUV)if(v.souv[k])S.souv[k]={first:/^\d{4}-\d{2}-\d{2}$/.test(v.souv[k].first)?v.souv[k].first:today(),count:+v.souv[k].count||1};
@@ -2747,7 +2806,7 @@ async function topFit(sz){
 }
 function iconPet(){return S.pets.find(d=>d.id===S.iconPet)||S.pets[0]||null}
 function iconURL(){
-  const d=iconPet(),sp=d?d.species:'cloud',q=SP(sp),o=d?.outfit,svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -7 20 20" width="256" height="256"><rect x="-3" y="-7" width="20" height="20" rx="4" fill="#f6efe4"/>${outfitParts(sp,o,true)}${q.body}${q.eyes.map(([x,y])=>`<rect fill="#2a1a12" x="${x}" y="${y}" width="1" height="1.5"/>`).join('')}${outfitParts(sp,o,false)}${q.top}${q.legA}${q.legB}</svg>`;
+  const d=iconPet(),sp=d?d.species:'cloud',q=SP(sp),o=d?.outfit,svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -7 20 20" width="256" height="256"><rect x="-3" y="-7" width="20" height="20" rx="4" fill="#f6efe4"/>${outfitParts(sp,o,true)}${q.body}${q.eyes.map(([x,y])=>`<rect fill="#2a1a12" x="${x}" y="${y}" width="1" height="1.5"/>`).join('')}${outfitParts(sp,o,false)}${q.top}${clipParts(sp,o)}${q.legA}${q.legB}</svg>`;
   return new Promise(res=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(img,0,0,256,256);res(c.toDataURL('image/png'))};img.onerror=()=>res(null);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
 }
 function applyIcon(){if(D&&D.app&&D.app.dock){window.__dock=true;if(!pn.hidden&&pn.dataset.v==='pets')showPets()}else return;iconURL().then(u=>{if(u)D.app.dock.setIcon(u).catch(()=>{})})}
@@ -3298,7 +3357,7 @@ function offFx(kind,force){if(!window.__pr)return false;if(S.state==='mini'&&!mn
   if(qSay)qSayEnd();qSayLine(p,t({sign:'offSign',wave:'offWave',bag:'offBag',yawn:'offYawn'}[kind]),3200);return true}
 function offTick(){if(S.offDay===today()||isRest(today()))return;const hm=hmNow(),e=hm2m(work().end);if(hm<e||hm>e+30)return;if(offFx()){S.offDay=today();save()}}
 /* 6. 待辦全部清空：空白的清單裡有一隻躺著放鬆的寵物；清空的那一刻，房間裡的寵物翻一次肚子 */
-function relaxIcon(d){const q=SP(d.species),o=d.outfit;return `<svg viewBox="-1 -5 16 14" aria-hidden="true">${outfitParts(d.species,o,true)}${q.body}${q.eyes.map(([x,y])=>`<rect class="e" x="${x-.4}" y="${y+1}" width="1.8" height=".5"/>`).join('')}${outfitParts(d.species,o,false)}${q.top}${q.legA}${q.legB}</svg>`}
+function relaxIcon(d){const q=SP(d.species),o=d.outfit;return `<svg viewBox="-1 -5 16 14" aria-hidden="true">${outfitParts(d.species,o,true)}${q.body}${q.eyes.map(([x,y])=>`<rect class="e" x="${x-.4}" y="${y+1}" width="1.8" height=".5"/>`).join('')}${outfitParts(d.species,o,false)}${q.top}${clipParts(d.species,o)}${q.legA}${q.legB}</svg>`}
 function emptyHTML(){const pd=(home()[0]||PETS[0])?.d,has=S.todos.some(x=>x.done);if(!pd)return esc(t(has?'emptyClr1':'emptyNew'));
   const k=has?'emptyClr'+(1+(+today().slice(-2))%3):'emptyNew';return `<div class="rlx"><span class="rlp">${relaxIcon(pd)}<i>z</i><i>z</i></span><span>${esc(t(k,{n:petName(pd)}))}</span></div>`}
 function bellyFx(){if(!window.__pr||!fxOn())return;if(S.state==='mini'){if(!mnote())setTimeout(miniJump,700);return}if(!roomOn())return;
@@ -3675,9 +3734,10 @@ function hgFlip(it,el){if(hgRun[it.u])return;restart(el,'flip');hgSet(it.u,0);le
   const w=chasers(it.x+8,2);for(const p of w)chaseTo(p,it.x+8+(p.x+PW/2<it.x+8?-26:26),()=>{p.face=p.x+PW/2<it.x+8?1:-1;setMode(p,'idle',4)});
   const st=()=>{if(hgRun[it.u]!==T)return;i++;hgSet(it.u,Math.min(i,4));if(i<4)T.k=setTimeout(st,2500);else delete hgRun[it.u]};T.k=setTimeout(st,2500)}
 function dollWob(el){if(el.classList.contains('wob')&&Date.now()-(el._w||0)<1300)return;el._w=Date.now();restart(el,'wob')}
-function smallTap(e){const g=e.target.closest('.fi.mg,.fi.hg,.fi.dl,.fi.lp,.fi.pnw,.fi.sg,.fi.xt,.fi.snm');if(!g)return false;const it=S.placed.find(x=>x.u===g.dataset.u);if(!it)return true;
+function smallTap(e){const g=e.target.closest('.fi.mg,.fi.hg,.fi.dl,.fi.lp,.fi.pnw,.fi.sg,.fi.xt,.fi.snm,.fi.sbt');if(!g)return false;const it=S.placed.find(x=>x.u===g.dataset.u);if(!it)return true;
   if(g.classList.contains('pnw')){millSpin(it,3000);return true}
   if(g.classList.contains('sg')){globeShake(g);return true}
+  if(g.classList.contains('sbt')){restart(g,'go');clearTimeout(g._s);g._s=setTimeout(()=>g.classList.remove('go'),3000);return true}
   if(g.classList.contains('snm')){snowShake(it,g);return true}
   if(g.classList.contains('mg')){restart(g,'go');clearTimeout(g._s);g._s=setTimeout(()=>g.classList.remove('go'),3300)}
   else if(g.classList.contains('hg'))hgFlip(it,g);
@@ -3707,13 +3767,74 @@ async function scrDiag(){if(!D||!D.window)return;
   const mk=(t,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.style.cssText='font:13px sans-serif;padding:4px 10px';b.onclick=f;bar.appendChild(b);return b};
   const cp=mk('複製',()=>{navigator.clipboard.writeText(txt).then(()=>{cp.textContent='已複製'}).catch(()=>{cp.textContent='複製失敗，請截圖'})});mk('重新讀取',scrDiag);mk('關閉',()=>el.remove());
   const pre=document.createElement('div');pre.textContent=txt;el.append(bar,pre)}
+/* ---------- 稀有事件的線索與贈品（2026-12-15） ----------
+   抽中稀有事件時不直接演，而是在房間留一個小線索（S.clue={k,x,y,t}；x 是左緣、y 是落腳平面的高度），使用者點了才演（runEvent），演完才記錄、送東西（evPrize）。
+   同時只有一個線索；寵物偶爾走過去看（clueGoal → startAction 'clue'）；狀態列有一句 stClue。圖在 items.js 的 CLUE。
+   收集冊：每遇到一次多一次重看（found[k].rp），剛遇到標「新」（found[k].nw）。用 var：前面的 renderRoom／renderFurniture 開檔時就會呼叫 renderClue */
+var clueArr=false,clueSniff=0,clueKey='';
+var QMARK='M0 0h3v1H0zM3 1h1v2H3zM1 3h2v1H1zM1 5h1v1H1z';
+var PRIZE={meteor:{inv:'starbit'},butterfly:{wear:'bfclip'},plane:{coin:30},clover:{stk:'clover'},petals:{stk:'sakura'},gold:{fl:'goldstep'},rainbow:{wp:'rainbow'}};
+function clueSpot(k){const c=CLUE[k],{W,F}=room(),w=c.w*2;
+  if(k==='butterfly'){const ss=SURF.filter(s=>!s.floor&&s.x1-s.x0>=w+4&&s.y>26);if(ss.length){const top=Math.min(...ss.map(s=>s.y)),s=pick(ss.filter(q=>q.y===top));return{x:Math.round(s.x0+2+Math.random()*(s.x1-s.x0-w-4)),y:s.y}}}
+  return{x:Math.round(14+Math.random()*Math.max(0,W-w-28)),y:F}}
+function clueFix(){const c=S.clue;if(!c)return;const {W,F}=room(),w=CLUE[c.k].w*2;c.x=Math.round(clampN(c.x,2,W-w-2));
+  if(c.y!==F&&!SURF.some(s=>!s.floor&&Math.abs(s.y-c.y)<1&&c.x+w/2>=s.x0&&c.x+w/2<=s.x1))c.y=F}
+function renderClue(force){const L=$('#clueL');if(!L)return;if(!S.clue||!CLUE[S.clue.k]){if(S.clue)S.clue=null;L.innerHTML='';clueKey='';return}
+  clueFix();const c=S.clue,d=CLUE[c.k],key=c.k+c.x+','+c.y;if(!force&&key===clueKey)return;clueKey=key;
+  L.innerHTML=`<g class="clu c-${c.k}" transform="translate(${c.x} ${c.y-d.h*2})"><g class="cin"><g transform="scale(2)">${d.art}</g></g><rect class="chit" x="-6" y="-8" width="${d.w*2+12}" height="${d.h*2+12}"/></g>`}
+function clueSpawn(k){if(S.clue||!CLUE[k])return false;const p=clueSpot(k);S.clue={k,x:p.x,y:p.y,t:Date.now()};save();renderClue(true);clueArrive();stEvent(t('stClue'),20000);return true}
+/* 線索進場（約 1～2.4 秒，不擋操作）：星星斜斜掉下來、花瓣和四葉草飄下來、蝴蝶飛進來、紙飛機滑進來；其他淡入 */
+function clueArrive(){const g=$('#clueL .clu'),c=S.clue;if(!g||!c||REDUCE)return;const inn=g.querySelector('.cin'),{W}=room(),top=c.y-CLUE[c.k].h*2+12;
+  const mv=(ms,f,done)=>{clueArr=true;g.classList.add('carr');tween(ms,k=>{const [x,y,r]=f(k);inn.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})${r?` rotate(${r.toFixed(0)})`:''}`)},()=>{inn.removeAttribute('transform');g.classList.remove('carr');clueArr=false;done&&done()})};
+  if(c.k==='meteor')mv(900,k=>[80*(1-k),-(top+20)*(1-k),0],()=>restart(g,'cbump'));
+  else if(c.k==='petals'||c.k==='clover')mv(2200,k=>{const e=1-k;return[-34*e+7*Math.sin(k*Math.PI*4)*e,-(top+16)*e,c.k==='clover'?25*Math.sin(k*Math.PI*3)*e:0]});
+  else if(c.k==='butterfly'){const sx=(c.x>W/2?W+24:-30)-c.x;mv(2400,k=>{const e=1-k;return[sx*e,-36*e+9*Math.sin(k*Math.PI*5)*e,0]})}
+  else if(c.k==='plane')mv(1600,k=>{const e=(1-k)*(1-k);return[-(c.x+50)*e,-44*e,-12*e]});
+  else{clueArr=true;g.classList.add('cfade');setTimeout(()=>{g.classList.remove('cfade');clueArr=false},1400)}}
+function clueOpen(){const c=S.clue;if(!c||busy||deco||S.quiet||S.state==='mini'||clueArr||root.classList.contains('dress'))return;
+  S.clue=null;if(!runEvent(c.k)){S.clue=c;return}save();const g=$('#clueL .clu');if(g)g.classList.add('cgo');setTimeout(()=>{if(!S.clue)renderClue()},320)}
+$('#clueL').addEventListener('click',e=>{if(e.target.closest('.clu'))clueOpen()});
+/* 寵物走過去看一看（最多 40 秒一次） */
+function clueGoal(p){const c=S.clue;if(!c||clueArr||busy||Date.now()-clueSniff<40000)return false;const {W}=room(),w=CLUE[c.k].w*2,cx=c.x+w/2,side=p.x+PW/2<cx?-1:1;
+  if(!goTo(p,SURF[0],clampN(cx+side*(w/2+PW/2-6),PW/2,W-PW/2),{kind:'clue'}))return false;clueSniff=Date.now();return true}
+function clueSniffAt(p){const c=S.clue;if(!c)return setMode(p,'idle',1);p.face=c.x+CLUE[c.k].w>p.x+PW/2?1:-1;react(p,'jump');popAt(p.el,QMARK,'o',6,-6);stEvent(t('stClueSniff',{n:petName(p.d)}),5000);return setMode(p,'idle',1.8)}
+/* 贈品：每遇到一次就送（流星碎片、蝴蝶髮夾可以有很多個）；壁紙、地板只送一次。貼紙和紙飛機的金幣在 runEvent 裡給 */
+function evPrize(k){const z=PRIZE[k];if(!z)return false;
+  if(z.inv){S.inv[z.inv]=(S.inv[z.inv]||0)+1;toastQ(t('giftInv',{s:t('it_'+z.inv)}));if(deco)renderDeco();return true}
+  if(z.wear){S.wardrobe[z.wear]=(S.wardrobe[z.wear]||0)+1;toastQ(t('giftWear',{s:t('we_'+z.wear)}));if(deco)renderDeco();return true}
+  if(z.wp&&!S.wps.includes(z.wp)){S.wps.push(z.wp);toastQ(t('giftWp',{s:t('wp_'+z.wp)}));return true}
+  if(z.fl&&!S.fls.includes(z.fl)){S.fls.push(z.fl);toastQ(t('giftFl',{s:t('fl_'+z.fl)}));return true}
+  return false}
+const swatchOf=(isW,id)=>`<svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" style="fill:url(#${isW?'wp_':'fl_'}${id})"/></svg>`;
+function prizeLine(k){const z=PRIZE[k];if(!z)return '';let ic,tx;
+  if(z.stk){ic=stkSVG(z.stk);tx=t('bookGift',{s:t('stk_'+z.stk)})}
+  else if(z.inv){ic=pv(z.inv);tx=t('bookGiftEach',{s:t('it_'+z.inv)})}
+  else if(z.wear){ic=wv(z.wear);tx=t('bookGiftEach',{s:t('we_'+z.wear)})}
+  else if(z.coin){ic=COIN;tx=t('bookGiftCoin',{n:z.coin})}
+  else{const isW=!!z.wp;ic=swatchOf(isW,z.wp||z.fl);tx=t(isW?'bookGiftWp':'bookGiftFl',{s:t((isW?'wp_':'fl_')+(z.wp||z.fl))})}
+  return `<p class="bkg">${ic}<span>${tx}</span></p>`}
+pn.addEventListener('click',e=>{const b=e.target.closest('.bkrp');if(!b)return;const k=b.dataset.rp,f=S.found[k];if(!f||!(f.rp>0))return;
+  if(clueArr||busy||deco||S.quiet||S.state==='mini'){toast(t('bookRpNo'));return}
+  if(runEvent(k,{rp:1})){f.rp--;save()}else toast(t('bookRpNo'))});
+/* 髮夾：左右兩個位置（clipL／clipR），畫在頭頂裝飾（兔子耳朵）上面；圖是右邊，左邊鏡射 */
+/* 2026-12-15 蝴蝶結從「頭」改成髮夾：舊存檔戴在頭上的髮夾類移到右邊（右邊有了就左邊，兩邊都有就收回衣櫃） */
+function fixClip(o){if(!o)return;for(const sl of['head','face','neck']){const w=o[sl];if(!WEAR[w]||WEAR[w].slot!=='clip')continue;delete o[sl];if(!o.clipR)o.clipR=w;else if(!o.clipL)o.clipL=w;else S.wardrobe[w]=(S.wardrobe[w]||0)+1}}
+function clipParts(sp,o){const q=SP(sp);o=o||{};const dy=anchorDy(q,'head');return ['clipL','clipR'].map(sl=>{const w=WEAR[o[sl]];if(!w||w.slot!=='clip')return '';return `<g class="os-clip"${dy?` transform="translate(0 ${dy})"`:''}>${sl==='clipL'?`<g transform="translate(14 0) scale(-1 1)">${w.art}</g>`:w.art}</g>`}).join('')}
+function clipAsk(d,id,x,y){$('#clipAsk')?.remove();const m=document.createElement('div');m.id='clipAsk';m.className='clipask';
+  m.innerHTML=`<span>${t('clipAskT')}</span><button type="button" data-cs="L">${t('clipL')}</button><button type="button" data-cs="R">${t('clipR')}</button>`;
+  document.body.appendChild(m);const r=m.getBoundingClientRect();m.style.left=clampN(x-r.width/2,4,innerWidth-r.width-4)+'px';m.style.top=clampN(y-r.height-14,4,innerHeight-r.height-4)+'px';
+  m.onclick=e=>{const b=e.target.closest('[data-cs]');if(!b)return;m.remove();wearOn(d,id,b.dataset.cs)};
+  setTimeout(()=>{const off=e=>{if(!m.contains(e.target)){m.remove();document.removeEventListener('pointerdown',off,true)}};document.addEventListener('pointerdown',off,true)},0)}
 /* ---------- start ---------- */
 scene.querySelector('defs').insertAdjacentHTML('beforeend',Object.values(WALLS).map(w=>w.def).join('')+Object.values(FLOORS).map(f=>f.def).join(''));
 applyTheme();applyLang();buildPets();renderRoom();setQuiet(!!S.quiet);questEnsure();qRender();requestAnimationFrame(tick);renderFortBtn();renderSticker();renderCoins();renderAddCats();renderTodos();renderSeg();
 setState(['exp','nest','mini'].includes(S.state)?S.state:'exp');
 
 setTimeout(checkReturns,1500);
-setTimeout(()=>{let g=false;for(const k in EVGIFT)if(S.found[k]&&evGift(k))g=true;if(g)save()},2500);
+setTimeout(()=>{let g=false;for(const k in EVGIFT)if(S.found[k]&&evGift(k))g=true;
+  /* 2026-12-15：之前就遇過的事件補送一次贈品，並給一次重看的機會（以前的事件可能沒看到） */
+  if(!S.prizeFix){S.prizeFix=1;g=true;for(const k of ORDER){const f=S.found[k];if(!f)continue;if(!(f.rp>0))f.rp=1;evPrize(k)}}
+  if(g)save()},2500);
 if(!S.pets.length)setTimeout(showWelcome,300);
 initDesktop();
 }
