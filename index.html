@@ -223,7 +223,14 @@ html.quiet .qz{opacity:1;transition:opacity 1s}
 #gold.run{visibility:visible;animation:gold 11s linear forwards}
 #giver.run{visibility:visible;animation:give 6s ease-in-out forwards}
 #giver.run .clv{animation:clv 6s ease-in-out forwards}
-.fhit{fill:transparent;pointer-events:none}.fhx{pointer-events:none!important}html.deco .fhx{pointer-events:all!important;cursor:grab}html.deco .selbox.thin{pointer-events:all;cursor:grab}
+.fhit{fill:transparent;pointer-events:none}
+/* 2026-12-17 小地球儀（點一下轉）、吊椅（寵物坐進去一起晃） */
+.fi.glb .fhit{pointer-events:all;cursor:pointer}html.deco .fi.glb .fhit{cursor:grab}html.dress .fi.glb .fhit{pointer-events:none}
+.gf1,.gf2,.gf3{opacity:0}.fi.glb.go .gf{animation:glf .6s steps(1) 3}.fi.glb.go .gf1{animation-delay:-.45s}.fi.glb.go .gf2{animation-delay:-.3s}.fi.glb.go .gf3{animation-delay:-.15s}
+@keyframes glf{0%{opacity:1}25%,100%{opacity:0}}
+#frontL{pointer-events:none}
+.rch{pointer-events:none}.rch rect{fill:var(--ink);opacity:.82}.rch text{fill:var(--paper);font-size:9px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.fi.glb.go .gf{animation:none}}.fhx{pointer-events:none!important}html.deco .fhx{pointer-events:all!important;cursor:grab}html.deco .selbox.thin{pointer-events:all;cursor:grab}
 .tzH,.fi.tz.held .tzF{display:none}.fi.tz.held .tzH{display:inline}.fi.bb .fhit,.fi.ck .fhit,.fi.pf .fhit,.fi.mg .fhit,.fi.hg .fhit,.fi.dl .fhit,.fi.lp .fhit,.fi.pnw .fhit,.fi.sg .fhit,.fi.xt .fhit,.fi.snm .fhit{pointer-events:all;cursor:pointer}html.deco .fi.bb .fhit,html.deco .fi.ck .fhit,html.deco .fi.pf .fhit,html.deco .fi.mg .fhit,html.deco .fi.hg .fhit,html.deco .fi.dl .fhit,html.deco .fi.lp .fhit,html.deco .fi.pnw .fhit,html.deco .fi.sg .fhit,html.deco .fi.xt .fhit,html.deco .fi.snm .fhit{cursor:grab}html.dress .fi.bb .fhit,html.dress .fi.ck .fhit,html.dress .fi.pf .fhit,html.dress .fi.mg .fhit,html.dress .fi.hg .fhit,html.dress .fi.dl .fhit,html.dress .fi.lp .fhit,html.dress .fi.pnw .fhit,html.dress .fi.sg .fhit,html.dress .fi.xt .fhit,html.dress .fi.snm .fhit{pointer-events:none}
 .stm{display:none}.fi.mg.go .stm{display:inline}.fi.mg.go .sw{opacity:0;animation:stm 1.6s ease-out 2}.fi.mg.go .sw+.sw{animation-delay:.5s}@keyframes stm{0%{opacity:0;transform:translateY(.6px)}30%{opacity:.9}100%{opacity:0;transform:translateY(-1.2px)}}
 .fi.hg .hgb{transform-box:fill-box;transform-origin:50% 50%}.fi.hg.flip .hgb{animation:hgf .45s ease-in-out}@keyframes hgf{from{transform:rotate(-180deg)}to{transform:rotate(0)}}
@@ -337,7 +344,9 @@ html.quiet .clu *{animation:none!important}@media (prefers-reduced-motion:reduce
   <g id="floorL"></g>
   <g id="paperL"></g>
   <g id="snackL"></g>
+  <g id="tryL"></g>
   <g id="cws"></g>
+  <g id="frontL"></g>
   <g id="clueL"></g>
   <g id="giverW"><g id="giver" class="fb"></g></g>
   <g id="petals"></g>
@@ -402,6 +411,29 @@ html.overlay .dinv{flex:1;min-height:0}
 .dsel b{font-size:13px;margin-inline-end:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .deco .dsel button{height:28px;border-radius:999px;padding:0 10px;font-size:12px;flex:none}
 .deco .dsel button.x{width:28px;padding:0;font-size:15px}
+.shoph{position:relative;min-height:0}html:not(.overlay) .shoph:not([hidden]){height:380px}html.overlay .shoph:not([hidden]){flex:1}
+html.shopm .left{display:flex;flex-direction:column;min-height:0}html.overlay.shopm .left{flex:1}html.shopm .sw{flex:none}html.shopm .fsw{display:none}
+/* 浮在桌面（overlay）時，裝潢／換衣服／商店的下半部要撐滿視窗、裡面自己捲：.sw 改成直向 flex，房間不伸縮 */
+html.overlay:is(.deco,.dress,.shopm) .sw{flex:1;min-height:0;display:flex;flex-direction:column}
+html.overlay:is(.deco,.dress,.shopm) .sw>*{flex:none}
+html.overlay:is(.deco,.dress) .sw>#deco:not([hidden]),html.overlay.shopm .sw>#shopH:not([hidden]){flex:1;min-height:0}
+.pn.inshop{border-top:1px solid var(--line);border-radius:0;display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}.pn.inshop>h2{position:static;margin:-12px -14px 6px;flex:none}.pn.inshop>.tabs,.pn.inshop>.sbar{flex:none}.pn.inshop>.sbody{flex:1;min-height:0;overflow:auto;padding-bottom:10px;margin:0 -4px;padding-inline:4px}
+.pn .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:0 0 8px}
+.pn .sc{background:var(--paper);border:1px solid var(--line);box-shadow:none;color:inherit;font-weight:inherit;position:relative;height:auto;min-height:84px;display:grid;justify-items:center;align-content:center;gap:2px;padding:8px 4px 6px;border-radius:10px;min-width:0}
+.sc>svg{height:34px;width:auto;max-width:64px}.sc .swv{width:34px;height:26px;border-radius:5px}.sc .stkpv svg{width:30px;height:30px}
+.sc .rmi{font-weight:800;font-size:18px;color:var(--mute);line-height:34px}
+.sc small{font-size:11.5px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc .pr{font-size:11.5px;font-weight:700;color:var(--o);display:inline-flex;align-items:center;gap:2px}.sc .pr svg{width:12px;height:12px}.sc .pr.u{color:var(--mute);font-weight:600}
+.sc .own{position:absolute;top:4px;left:6px;font-size:10px;color:var(--mute)}
+.pn .sc.on{border:2px solid var(--o);background:color-mix(in srgb,var(--o) 8%,var(--paper))}
+.pn .sc.cur{opacity:.6}
+.ssec{margin:4px 2px 6px;font-size:12px;font-weight:700;color:var(--mute)}.ssec.lim{color:var(--lim)}
+.sbar{display:flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--o) 12%,var(--paper));border-radius:12px;padding:6px 6px 6px 12px;margin:0 0 8px;font-size:12.5px}
+.sbar span{margin-inline-end:auto;min-width:0;flex:1}.sbar span b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sbar em{font-style:normal;color:var(--mute);font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pn .sbar button{height:32px;border-radius:999px;font-size:12.5px;flex:none;padding:0 12px}
+.pn .sbar .buy{background:var(--o);color:#fff;border-color:var(--o);font-weight:700;display:inline-flex;align-items:center;gap:3px}.pn .sbar .buy svg{width:13px;height:13px}.pn .sbar .buy:disabled{opacity:.55}
+.snote{display:block;color:var(--mute);margin-top:2px}
+#tryL .tryfi{opacity:.6;pointer-events:none}#tryL .trybox{fill:none;stroke:var(--o);stroke-width:1.5;stroke-dasharray:4 3;pointer-events:none}#tryL .tryhit{fill:transparent;cursor:grab;pointer-events:all}
 .dpet{position:relative;flex:none;width:96px;align-self:flex-start;border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:8px 6px;display:grid;justify-items:center;gap:5px}
 .dpet>svg{width:80px;height:auto}
 .dpet b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -415,6 +447,7 @@ html.overlay .dinv{flex:1;min-height:0}
   <div class="dsel" id="dsel" hidden></div>
   <div class="dbody"><div class="dpet" id="dpet" hidden></div><div class="dcol"><div class="dtabs" id="dtabs"></div><div class="dinv" id="dinv"></div></div></div>
 </div>
+<div class="shoph" id="shopH" hidden></div>
 </div>
 </div>
 
@@ -984,7 +1017,7 @@ goDeco:['去裝潢','Decorate','もようがえ'],bought:['已放進倉庫','Add
 inUse:['使用中','In use','使用中'],useRoom:['切換','Use','使う'],
 roomS:['小型小窩','Small nest','小さいおうち'],roomM:['中型小窩','Medium nest','ふつうのおうち'],roomL:['大型小窩','Large nest','ひろいおうち'],
 roomDesc:['寬度 {w}，可以放更多東西','Width {w}, room for more','幅 {w}、もっと置ける'],roomDescS:['一開始的大小','Where it all started','はじまりの大きさ'],
-shopNote:['完成待辦就能賺金幣，買的東西會先放進倉庫。','Finish to-dos to earn coins. Purchases go to storage first.','やることを終えるとコインがもらえるよ。買った物はまず倉庫へ。'],
+shopNote:['完成待辦就能賺金幣。點商品可以先在房間試擺、試穿看看。','Finish to-dos to earn coins. Tap an item to try it in the room first.','やることを終えるとコインがもらえるよ。タップすると部屋でためせるよ。'],
 invEmpty:['倉庫是空的，去商店逛逛吧','Storage is empty. Visit the shop?','倉庫はからっぽ。ショップへどうぞ'],
 flip:['翻轉','Flip','反転'],store:['收回','Store','しまう'],finish:['完成','Done','完了'],deselect:['取消選取','Deselect','選択解除'],
 coinsAria:['金幣 {n} 枚，打開商店','{n} coins, open shop','コイン {n} 枚、ショップを開く'],
@@ -1190,6 +1223,10 @@ woreClip:['{name} 戴上了{item}','{name} put on the {item}','{name}が{item}�
 });
 /* 2026-12-16 裝潢、換衣服改版 */
 Object.assign(L,{dtClip:['髮夾','Clips','ヘアピン'],dL:['左','L','左'],dR:['右','R','右'],dPlaced:['已擺','Placed','配置中'],nwTag:['新','New','NEW']});
+/* 2026-12-17 小地球儀、吊椅、商店試擺試穿 */
+Object.assign(L,{it_globe:['小地球儀','Globe','ちきゅうぎ'],it_eggchair:['吊椅','Hanging chair','つりさげチェア'],ds_eggchair:['寵物會坐進去晃','Pets sit in and sway','ペットがすわってゆれるよ'],stEgg:['{n} 窩在吊椅裡晃呀晃','{n} is swaying in the hanging chair','{n}はつりさげチェアでゆらゆら'],tooHigh:['太高了，寵物跳不上去','Too high for pets to reach','高すぎてとどかないよ']});
+Object.assign(L,{buyIt:['買下','Buy','買う'],tryDrag:['在房間裡試擺中，可以拖動看看','Trying it in the room — drag to move','部屋でおためし中・ドラッグで動かせるよ'],tryWear:['{n} 試穿中，點房間裡別隻寵物換人','{n} is trying it on — tap another pet to switch','{n}がおためし中・ほかのペットをタップで交代'],tryNoPet:['沒有在家的寵物可以試穿','No pets at home to try it on','おうちにペットがいないよ'],tryWall:['先換上看看','Showing it in the room','部屋でおためし中'],boughtPlaced:['買好了，就擺在這裡','Bought and placed right here','買ったよ。ここに置いたよ']});
+Object.assign(L,{tryHere:['在房間裡試擺中','Trying it in the room','部屋でおためし中'],stEggNap:['{n} 窩在吊椅裡睡著了','{n} fell asleep in the hanging chair','{n}はつりさげチェアでおひるね中']});
 
 /* ===== shop items: pixel art on a unit grid (1 unit = 4 px in the room) ===== */
 const r=(x,y,w,h,f,o)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"${o?` opacity="${o}"`:''}/>`;
@@ -1405,6 +1442,15 @@ WEAR.bfclip={slot:'clip',gift:1,art:'<g transform="translate(8.6 -2.4) scale(0.5
 WALLS.rainbow={price:0,gift:1,def:'<pattern id="wp_rainbow" width="60" height="40" patternUnits="userSpaceOnUse"><rect width="60" height="40" fill="#fdf3ee"/><rect x="8" y="12" width="10" height="2" fill="#f3b3b3"/><rect x="6" y="14" width="2" height="4" fill="#f3b3b3"/><rect x="18" y="14" width="2" height="4" fill="#f3b3b3"/><rect x="10" y="14" width="6" height="2" fill="#f6d29e"/><rect x="8" y="16" width="2" height="2" fill="#f6d29e"/><rect x="16" y="16" width="2" height="2" fill="#f6d29e"/><rect x="12" y="16" width="2" height="2" fill="#bfe0b0"/><rect x="38" y="32" width="10" height="2" fill="#b9d6f2"/><rect x="36" y="34" width="2" height="4" fill="#b9d6f2"/><rect x="48" y="34" width="2" height="4" fill="#b9d6f2"/><rect x="40" y="34" width="6" height="2" fill="#d7c9f0"/><rect x="38" y="36" width="2" height="2" fill="#d7c9f0"/><rect x="46" y="36" width="2" height="2" fill="#d7c9f0"/></pattern>'};
 FLOORS.goldstep={price:0,gift:1,def:'<pattern id="fl_goldstep" width="36" height="20" patternUnits="userSpaceOnUse"><rect width="36" height="20" fill="#efe2c4"/><path transform="translate(0 0)" fill="#d9b45a" d="M4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1z"/><path transform="translate(0 0)" fill="#e3c377" d="M5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1z"/><path fill="#d9b45a" d="M22 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1z"/><path fill="#e3c377" d="M23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1z"/></pattern>'};
 
+/* ---------- 2026-12-17 新增：小地球儀、吊椅；暖桌可以放東西、站上去 ---------- */
+/* 小地球儀：裝飾、可放桌上；點一下轉（4 張地球輪流，.gf0～.gf3） */
+ITEMS.globe={z:'sit',tab:'decor',w:6,h:7,price:45,cls:'glb',art:'<g transform="scale(0.5)"><path fill="#c9a24a" d="M7 0h1v1h-1zM8 0h1v1h-1zM9 1h1v1h-1zM9 2h1v1h-1zM10 3h1v1h-1zM10 4h1v1h-1zM10 5h1v1h-1zM10 6h1v1h-1zM9 7h1v1h-1zM9 8h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM6 10h1v1h-1z"/><path fill="#b9875a" d="M4 10h1v1h-1zM5 10h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1z"/><path fill="#8a5f3c" d="M1 13h1v1h-1zM2 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1z"/><g class="gf gf0"><path fill="#5aa9e6" d="M3 1h1v1h-1zM4 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1z"/><path fill="#3f86c4" d="M8 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z"/><path fill="#7cc576" d="M5 1h1v1h-1zM6 1h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM2 6h1v1h-1zM2 7h1v1h-1z"/><path fill="#bfe0f7" d="M3 2h1v1h-1z"/></g><g class="gf gf1"><path fill="#5aa9e6" d="M3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1z"/><path fill="#3f86c4" d="M8 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z"/><path fill="#7cc576" d="M2 2h1v1h-1zM3 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM1 4h1v1h-1zM6 4h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1z"/></g><g class="gf gf2"><path fill="#5aa9e6" d="M3 1h1v1h-1zM4 1h1v1h-1zM2 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1z"/><path fill="#3f86c4" d="M8 5h1v1h-1zM7 7h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z"/><path fill="#7cc576" d="M5 1h1v1h-1zM6 1h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM2 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM6 6h1v1h-1zM5 7h1v1h-1z"/><path fill="#5a9e4a" d="M7 6h1v1h-1zM8 6h1v1h-1zM6 7h1v1h-1z"/><path fill="#bfe0f7" d="M3 2h1v1h-1z"/></g><g class="gf gf3"><path fill="#5aa9e6" d="M3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1z"/><path fill="#3f86c4" d="M8 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM7 7h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1z"/><path fill="#7cc576" d="M2 2h1v1h-1zM3 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM8 4h1v1h-1zM3 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM2 7h1v1h-1zM5 7h1v1h-1z"/><path fill="#5a9e4a" d="M6 7h1v1h-1z"/></g></g>'};
+/* 吊椅：掛牆上；寵物坐在坐墊上（tops 角色 hang），front 是畫在寵物前面的坐墊和下半部，寵物看起來像坐「進」椅子裡 */
+ITEMS.eggchair={z:'wall',tab:'toy',stand:1,w:12,h:15.5,price:220,cls:'egc',nohide:1,tops:[[2.5,9.5,11.5,'hang']],art:'<g transform="scale(0.5)"><g class="egw"><path fill="#6f6c69" d="M10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1z"/><path fill="#8a5f3c" d="M11 2h1v1h-1zM12 2h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1z"/><path fill="#d9b48a" d="M8 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM5 11h1v1h-1zM6 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM19 13h1v1h-1zM2 14h1v1h-1zM3 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM3 16h1v1h-1zM21 16h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM20 18h1v1h-1zM22 18h1v1h-1zM1 19h1v1h-1zM3 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM2 21h1v1h-1zM4 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM5 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM3 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM9 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1z"/><path fill="#b9875a" d="M10 8h1v1h-1zM13 8h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM12 9h1v1h-1zM15 9h1v1h-1zM5 10h1v1h-1zM8 10h1v1h-1zM17 10h1v1h-1zM4 11h1v1h-1zM19 11h1v1h-1zM3 12h1v1h-1zM18 12h1v1h-1zM20 13h1v1h-1zM4 14h1v1h-1zM19 14h1v1h-1zM3 15h1v1h-1zM21 15h1v1h-1zM2 16h1v1h-1zM20 16h1v1h-1zM3 18h1v1h-1zM21 18h1v1h-1zM2 19h1v1h-1zM20 19h1v1h-1zM1 20h1v1h-1zM4 20h1v1h-1zM19 20h1v1h-1zM22 20h1v1h-1zM3 21h1v1h-1zM21 21h1v1h-1zM2 22h1v1h-1zM20 22h1v1h-1zM4 23h1v1h-1zM19 23h1v1h-1zM3 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM5 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM14 25h1v1h-1zM17 25h1v1h-1zM20 25h1v1h-1zM4 26h1v1h-1zM7 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM16 26h1v1h-1zM19 26h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM12 27h1v1h-1zM15 27h1v1h-1zM18 27h1v1h-1zM5 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM7 29h1v1h-1zM10 29h1v1h-1zM13 29h1v1h-1zM16 29h1v1h-1zM9 30h1v1h-1zM12 30h1v1h-1zM15 30h1v1h-1z"/><path fill="#7a5a3e" d="M9 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM18 18h1v1h-1zM19 18h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM6 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1z"/><path fill="#e8915a" d="M5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1z"/><path fill="#c9703f" d="M5 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1z"/></g></g>',front:'<g transform="scale(0.5)"><g class="egw"><path fill="#d9b48a" d="M2 21h1v1h-1zM4 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM2 23h1v1h-1zM3 23h1v1h-1zM5 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM9 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM3 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM6 29h1v1h-1zM8 29h1v1h-1zM9 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM11 30h1v1h-1zM13 30h1v1h-1zM14 30h1v1h-1z"/><path fill="#b9875a" d="M3 21h1v1h-1zM21 21h1v1h-1zM2 22h1v1h-1zM20 22h1v1h-1zM4 23h1v1h-1zM19 23h1v1h-1zM3 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM5 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM14 25h1v1h-1zM17 25h1v1h-1zM20 25h1v1h-1zM4 26h1v1h-1zM7 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM16 26h1v1h-1zM19 26h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM12 27h1v1h-1zM15 27h1v1h-1zM18 27h1v1h-1zM5 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM14 28h1v1h-1zM17 28h1v1h-1zM7 29h1v1h-1zM10 29h1v1h-1zM13 29h1v1h-1zM16 29h1v1h-1zM9 30h1v1h-1zM12 30h1v1h-1zM15 30h1v1h-1z"/><path fill="#e8915a" d="M5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1z"/><path fill="#c9703f" d="M5 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1z"/></g></g>'};
+ITEMS.kotatsu.stand=1;ITEMS.kotatsu.tops=[[2,20,2]];
+SHOP.decor.push('globe');SHOP.toy.push('eggchair');
+
+
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement;
@@ -1496,6 +1542,8 @@ function spIcon(sp,o){const q=SP(sp);return `<svg viewBox="-1 -5 16 14" aria-hid
 const firstSp=()=>(PETS.find(p=>p.mode!=='away'&&p.mode!=='out')||PETS[0])?.d.species||'cloud';
 const PETICON_=()=>spIcon(firstSp());
 let miniSp=null;
+/* 收合時那隻寵物的資料（含衣服）；2026-12-16 收合便條旁的小寵物也用它，原本只記品種、沒穿衣服 */
+function miniPd(){const sp=miniSp&&S.pets.some(d=>d.species===miniSp)?miniSp:firstSp();return S.pets.find(d=>d.species===sp&&!d.away)||S.pets.find(d=>d.species===sp)||(sp?{species:sp}:null)}
 function renderMini(){const sp=miniSp&&S.pets.some(d=>d.species===miniSp)?miniSp:firstSp(),q=SP(sp),pd=S.pets.find(d=>d.species===sp&&!d.away)||S.pets.find(d=>d.species===sp),o=pd?.outfit,ex=q.eyes;
   const mx=(ex[0][0]+(ex[1]||ex[0])[0])/2,my=ex[0][1];
   $('#miniB').innerHTML=`<svg viewBox="-1 -8 16 17"><g transform="translate(5 -6) scale(.8)"><path class="mheart" d="M1 0h1v1h1V0h1v1h1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h1z" fill="#d97757"/></g><ellipse class="sh" cx="7" cy="8.3" rx="6" ry=".7"/><g class="qz"><g class="zz"><path transform="translate(11.5 -5) scale(.55)" fill="#8a7a66" d="M0 0h3v1h-1v1h-1v1h2v1h-3v-1h1v-1h1v-1h-2z"/></g></g><g class="mjump fb"><g class="midle fb"><g class="loop"><g class="hop fb">${outfitParts(sp,o,true)}${q.body}<g class="mlook"><g class="eyes">${ex.map(([x,y])=>`<rect class="e" x="${x}" y="${y}" width="1" height="1.5"/>`).join('')}</g></g><g class="slp">${ex.map(([x,y])=>`<rect class="e" x="${x-.2}" y="${y+.8}" width="1.4" height=".45"/>`).join('')}</g><rect class="mmouth" x="${mx}" y="${my+2.1}" width="1" height="1" fill="#2a1a12"/>${outfitParts(sp,o,false)}${window.__pr&&pd?crownSVG(pd):''}${q.top}${clipParts(sp,o)}${q.legA}${q.legB}</g></g></g></g></svg>`}
@@ -1517,6 +1565,14 @@ function clampP(p){
 }
 /* 2026-12-16 很細的東西（木架、地毯）裝潢時比較好抓：可以抓的範圍往上［0］、往下［1］格加大，外觀不變；選到後整個選取框也能抓 */
 const THIN={plank:[1,4],plankS:[1,4],rug:[2,2]};
+/* 2026-12-17 裝潢時：吊椅這類要跳上去才能玩的東西，從地板一路跳不到的話，顯示「太高了」（用寵物找路同一套 reachable） */
+function reachHint(){let L=document.getElementById('reachL');if(!L){L=document.createElementNS('http://www.w3.org/2000/svg','g');L.id='reachL';scene.appendChild(L)}
+  if(!deco||decoMode==='wear'){L.innerHTML='';return}
+  const ok=new Set(reachable(SURF[0])),{W}=room();let h='';
+  for(const p of S.placed){if(p.item!=='eggchair')continue;const s=SURF.find(x=>x.u===p.u&&x.role==='hang');if(!s||ok.has(s))continue;
+    const tx=t('tooHigh'),w=tx.length*(S.lang==='en'?5.2:9.4)+12,it=ITEMS[p.item],cx=clampN(p.x+it.w*2,w/2+2,W-w/2-2),y=Math.max(2,p.y-16);
+    h+=`<g class="rch"><rect x="${cx-w/2}" y="${y}" width="${w}" height="14" rx="7"/><text x="${cx}" y="${y+10}" text-anchor="middle">${esc(tx)}</text></g>`}
+  L.innerHTML=h}
 function furnTr(p){const it=ITEMS[p.item];return p.flip?`translate(${p.x+it.w*4} ${p.y}) scale(-4 4)`:`translate(${p.x} ${p.y}) scale(4)`}
 /* 相框裡的寵物照片：p.pp 是照片上的寵物 id，找不到就用第一隻 */
 const frameDog=p=>S.pets.find(d=>d.id===p.pp)||S.pets[0];
@@ -1537,14 +1593,16 @@ function renderFurniture(){
   const wall=S.placed.filter(p=>ITEMS[p.item].z==='wall'),floor=S.placed.filter(p=>ITEMS[p.item].z!=='wall');
   const rank=p=>{const it=ITEMS[p.item];return it.flat?0:it.z==='sit'?2:1};floor.sort((a,b)=>rank(a)-rank(b));
   $('#wallL').innerHTML=wall.map(furnG).join('');$('#floorL').innerHTML=floor.map(furnG).join('');
-  for(const p of PETS)if(p.using)itemEl(p.using)?.classList.add('inuse');
+  $('#frontL').innerHTML=S.placed.filter(p=>ITEMS[p.item].front).map(p=>`<g class="egf" data-fu="${esc(p.u)}" transform="${furnTr(p)}">${ITEMS[p.item].front}</g>`).join('');
+  for(const p of PETS)if(p.using){itemEl(p.using)?.classList.add('inuse');}
+  reachHint();
   renderSel();renderClue();
 }
 function renderRoom(){
   const {W,H,F}=room();
   scene.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  $('#bgDots').setAttribute('width',W);$('#bgDots').setAttribute('height',H);$('#bgDots').setAttribute('fill',S.wp==='cream'?'url(#dots)':`url(#wp_${S.wp})`);
-  const g=$('#gnd');g.setAttribute('y',F);g.setAttribute('width',W);g.style.fill=S.fl==='plain'?'':`url(#fl_${S.fl})`;
+  $('#bgDots').setAttribute('width',W);$('#bgDots').setAttribute('height',H);{const wp=curWp();$('#bgDots').setAttribute('fill',wp==='cream'?'url(#dots)':`url(#wp_${wp})`)}
+  const g=$('#gnd');g.setAttribute('y',F);g.setAttribute('width',W);{const fl=curFl();g.style.fill=fl==='plain'?'':`url(#fl_${fl})`}
   $('#twk').innerHTML=[[.18,18,0],[.44,30,2],[.68,14,4],[.91,40,1],[.29,110,3],[.88,118,5]].map(([x,y,d])=>`<rect class="sky tw" x="${Math.round(x*W)}" y="${y}" width="3" height="3" style="animation-delay:-${d}s"/>`).join('');
   $('#giverW').setAttribute('transform',`translate(${Math.round(W*.55)} ${F-PH}) scale(${PS})`);
   $('#goldW').setAttribute('transform',`translate(0 ${F-PH}) scale(${PS})`);$('#gold').style.setProperty('--gx',Math.round((W+16)/PS)+'px');
@@ -1560,7 +1618,7 @@ function renderRoom(){
 /* ---------- pets: walking, jumping, falling, being carried, playing ---------- */
 const JUP=40,JGAP=56,SPEED=32,GRAV=900;
 const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ROLEACT={seat:'sit',bed:'bed',tramp:'bounce',swing:'swing',perch:'perch',ssw:'seesaw'};
+const ROLEACT={seat:'sit',bed:'bed',tramp:'bounce',swing:'swing',perch:'perch',ssw:'seesaw',hang:'egg'};
 let PETS=[],grab=null;
 const petName=d=>d.name||PETNAMES[li()][0];
 function makePet(d,i){
@@ -1571,7 +1629,7 @@ function makePet(d,i){
 }
 function buildPets(){$('#cws').innerHTML='';PETS=S.pets.map(makePet);renderMini()}
 function renderOutfit(p){
-  const o=p.d.outfit||{},parts=['head','face','neck'].map(s=>WEAR[o[s]]).filter(Boolean);
+  const o=p.tryO||p.d.outfit||{},parts=['head','face','neck'].map(s=>WEAR[o[s]]).filter(Boolean);
   p.el.querySelector('.oBack').innerHTML=outfitParts(p.d.species,o,true);
   p.el.querySelector('.oFront').innerHTML=outfitParts(p.d.species,o,false)+(window.__pr?crownSVG(p.d):'');p.el.querySelector('.oClip').innerHTML=clipParts(p.d.species,o);
   p.el.querySelector('title').textContent=petName(p.d);
@@ -1588,7 +1646,8 @@ function pathTo(A,goal){
 }
 function reachable(A){const seen=new Set([A]),q=[A];while(q.length){const s=q.shift();for(const n of SURF)if(!seen.has(n)&&canJump(s,n)){seen.add(n);q.push(n)}}return[...seen]}
 const itemEl=u=>scene.querySelector(`.fi[data-u="${CSS.escape(u)}"]`);
-function clearUse(p){if(p.using){itemEl(p.using)?.classList.remove('inuse');p.using=null}}
+function clearUse(p){if(p.using){itemEl(p.using)?.classList.remove('inuse');frontEl(p.using)?.classList.remove('on');p.using=null}}
+const frontEl=u=>document.querySelector(`#frontL [data-fu="${CSS.escape(u)}"]`);
 function setMode(p,m,t){p.mode=m;p.t=t||0}
 function goTo(p,surf,spotX,goal){
   const A=supportOf(p);if(!A)return false;
@@ -1688,6 +1747,7 @@ function startAction(p,g){
     case 'perch':p.face=pick([1,-1]);return setMode(p,'perch',5+Math.random()*5);
     case 'bounce':use(g.u);return setMode(p,'bounce',4+Math.random()*2);
     case 'swing':use(g.u);return setMode(p,'swing',8+Math.random()*6);
+    case 'egg':use(g.u);return Math.random()<.7?setMode(p,'eggnap',15+Math.random()*15):setMode(p,'egg',8+Math.random()*6);
     case 'seesaw':return ssSit(p,g,it);
     case 'launch':return planeLaunch(p,g,it);
     case 'prop':return propStart(p,g,it);
@@ -1780,7 +1840,7 @@ function drawPet(p){
   if(p._tr!==tr){p.el.setAttribute('transform',tr);p._tr=tr}
   const m=p.mode,cl=p.el.classList;
   if(p._m!==m){
-    const C={walking:m==='walk'||m==='leave'||m==='arrive'||m==='climb',air:m==='jump'||m==='fall'||m==='held'||m==='slide',held:m==='held',sleep:m==='sleep'||m==='nap',juggle:m==='juggle',hopping:m==='hop',sitting:m==='sit'||m==='perch'||m==='seesaw'||(m==='brk'&&p.brk==='zone'),bouncing:m==='bounce',swinging:m==='swing',typing:m==='type',eating:m==='eat',nope:m==='sniff',sliding:m==='slide',floating:m==='float',waving:m==='wave',twitching:m==='twitch'};
+    const C={walking:m==='walk'||m==='leave'||m==='arrive'||m==='climb',air:m==='jump'||m==='fall'||m==='held'||m==='slide',held:m==='held',sleep:m==='sleep'||m==='nap'||m==='eggnap',juggle:m==='juggle',hopping:m==='hop',egging:m==='egg'||m==='eggnap',sitting:m==='sit'||m==='perch'||m==='seesaw'||m==='egg'||m==='eggnap'||(m==='brk'&&p.brk==='zone'),bouncing:m==='bounce',swinging:m==='swing',typing:m==='type',eating:m==='eat',nope:m==='sniff',sliding:m==='slide',floating:m==='float',waving:m==='wave',twitching:m==='twitch'};
     for(const k in C)cl.toggle(k,C[k]);p._m=m;
   }
 }
@@ -1899,8 +1959,10 @@ const hasToday=()=>S.fortune&&S.fortune.date===today();
 const pn=$('#pn');
 /* 運勢面板（入口在房間）只顯示在房間範圍內，不蓋住待辦；其他面板照舊 */
 const pnHome=pn.parentNode;
-function openPanel(html,v){if(S.state==='mini')setState(S.prev||'nest');if(deco)endDeco();const inR=v==='fort',host=inR?$('.sw'):pnHome;if(pn.parentNode!==host){pn.hidden=true;host.appendChild(pn)}pn.classList.toggle('inroom',inR);const keep=!pn.hidden&&pn.dataset.v===(v||'')?pn.scrollTop:0;pn.innerHTML=html;pn.dataset.v=v||'';pn.hidden=false;pn.scrollTop=keep;if(inR){if(root.classList.contains('pnopen')){root.classList.remove('pnopen');if(S.state==='nest')fitWindow()}}else if(!root.classList.contains('pnopen')){root.classList.add('pnopen');if(S.state==='nest')fitWindow()}const b=pn.querySelector('[data-close]');if(b)b.onclick=closePanel;renderTabs()}
-function closePanel(){const wasWel=pn.dataset.v==='welcome';pn.hidden=true;pn.innerHTML='';pn.dataset.v='';if(!S.pets.length&&!wasWel)setTimeout(showWelcome,50);if(root.classList.contains('pnopen')){root.classList.remove('pnopen');if(S.state==='nest')fitWindow()}renderTabs()}
+function openPanel(html,v){if(S.state==='mini')setState(S.prev||'nest');const inS=v==='shop';if(deco){const b=decoFrom;endDeco(!inS);if(inS)decoFrom=b}if(shopOn()&&!inS)shopEnd(true);
+  if(inS&&!shopOn()){root.classList.add('shopm');$('#shopH').hidden=false;if(S.state==='exp'){decoFrom='exp';setState('nest')}else fitWindow()}
+  const inR=v==='fort'||inS,host=v==='fort'?$('.sw'):inS?$('#shopH'):pnHome;if(pn.parentNode!==host){pn.hidden=true;host.appendChild(pn)}pn.classList.toggle('inroom',v==='fort');pn.classList.toggle('inshop',inS);const keep=!pn.hidden&&pn.dataset.v===(v||'')?pn.scrollTop:0;pn.innerHTML=html;pn.dataset.v=v||'';pn.hidden=false;pn.scrollTop=keep;if(inR){if(root.classList.contains('pnopen')){root.classList.remove('pnopen');if(S.state==='nest')fitWindow()}}else if(!root.classList.contains('pnopen')){root.classList.add('pnopen');if(S.state==='nest')fitWindow()}const b=pn.querySelector('[data-close]');if(b)b.onclick=closePanel;renderTabs()}
+function closePanel(){const wasWel=pn.dataset.v==='welcome';pn.hidden=true;pn.innerHTML='';pn.dataset.v='';if(shopOn())shopEnd(true);if(!S.pets.length&&!wasWel)setTimeout(showWelcome,50);if(root.classList.contains('pnopen')){root.classList.remove('pnopen');if(S.state==='nest')fitWindow()}renderTabs()}
 const head=(title,extra='')=>`<h2><span>${title}</span>${extra}<button type="button" data-close>${t('fold')}</button></h2>`;
 function showFortune(){
   if(!hasToday()){
@@ -2008,48 +2070,91 @@ const dsTx=id=>{const x=t('ds_'+id);return x.includes('｜')?x.split('｜').map(
 /* 限定分頁（2026-12-15）：季節內才出現、排最前面，打開商店時先停在這頁。季節商品只放在這裡（不再出現在原本的分頁）。圖示是禮物盒，以後每個季節都共用 */
 const limNow=()=>{const L=[];for(const tb of['decor','furn','toy','wear'])for(const id of SHOP[tb]){const d=tb==='wear'?WEAR[id]:ITEMS[id];if(d.season&&inSeason(d.season))L.push(id)}return L};
 const limSea=()=>{const id=limNow()[0];return id?(WEAR[id]||ITEMS[id]).season:null};
+/* 2026-12-17 商店改版：跟裝潢一樣房間在上、商店在下（取代待辦的位置）；點商品先在房間試擺、試穿，滿意再買。
+   家具買下就直接擺在試擺的位置；衣服買下就穿在試穿的那隻身上；壁紙、地板先換上看看。tryS 只在畫面上，不存檔 */
+var tryS=null;
+function shopOn(){return root.classList.contains('shopm')}
+function curWp(){return tryS&&tryS.k==='wp'?tryS.id:S.wp}
+function curFl(){return tryS&&tryS.k==='fl'?tryS.id:S.fl}
+function shopEnd(restore){if(!shopOn())return;tryEnd();root.classList.remove('shopm');$('#shopH').hidden=true;const b=decoFrom;decoFrom=null;if(restore!==false&&b==='exp'&&S.state==='nest')setState('exp');else fitWindow()}
+function tryPrice(T){if(T.k==='item')return ITEMS[T.id].price;if(T.k==='wear')return WEAR[T.id].price;if(T.k==='wp')return WALLS[T.id].price;if(T.k==='fl')return FLOORS[T.id].price;if(T.k==='stk')return STICKERS[T.id].price;if(T.k==='room')return ROOMS[T.id].price;return 0}
+function tryName(T){return T.k==='item'?t('it_'+T.id):T.k==='wear'?t('we_'+T.id):T.k==='wp'?t('wp_'+T.id):T.k==='fl'?t('fl_'+T.id):T.k==='stk'?t('stk_'+T.id):t('room'+T.id.toUpperCase())}
+function tryWearOn(p){if(tryS.pet&&tryS.pet!==p){delete tryS.pet.tryO;renderOutfit(tryS.pet)}tryS.pet=p||null;if(!p)return;const w=WEAR[tryS.id],o={...(p.d.outfit||{})};o[w.slot==='clip'?'clipR':w.slot]=tryS.id;p.tryO=o;renderOutfit(p)}
+function tryStart(k,id){
+  tryEnd();tryS={k,id};
+  if(k==='item'){const it=ITEMS[id],{W,F}=room();const T=tryS;T.item=id;T.flip=false;T.x=Math.round(W/2-it.w*2);T.y=it.z==='wall'?(it.tops?F-it.h*4-4:Math.round(F*.35)):F-it.h*4;clampP(T);renderTry()}
+  else if(k==='wear'){const h=home().filter(p=>p.mode!=='out');const keep=window.__tryPet&&h.find(p=>p.d.id===window.__tryPet);tryWearOn(keep||h[0]||null)}
+  else if(k==='wp'||k==='fl')renderRoom();
+}
+function tryEnd(){const T=tryS;if(!T)return;tryS=null;
+  if(T.k==='item')$('#tryL').innerHTML='';
+  else if(T.k==='wear'&&T.pet){window.__tryPet=T.pet.d.id;delete T.pet.tryO;renderOutfit(T.pet)}
+  else if(T.k==='wp'||T.k==='fl')renderRoom()}
+function renderTry(){const T=tryS;if(!T||T.k!=='item'){$('#tryL').innerHTML='';return}const it=ITEMS[T.id];
+  $('#tryL').innerHTML=`<g class="fi tryfi">${it.art}${it.front||''}</g><rect class="trybox" rx="3" width="${it.w*4+6}" height="${it.h*4+6}"/><rect class="tryhit" width="${it.w*4+6}" height="${it.h*4+6}"/>`;moveTry()}
+/* 拖動時只改位置、不重畫（重畫會讓滑鼠「抓丟」） */
+function moveTry(){const T=tryS,L=$('#tryL');if(!T||T.k!=='item'||!L.firstChild)return;L.querySelector('.tryfi').setAttribute('transform',furnTr(T));for(const r of L.querySelectorAll(':scope>rect')){r.setAttribute('x',T.x-3);r.setAttribute('y',T.y-3)}}
+/* 拖動試擺的東西 */
+{let tdr=null;
+ $('#tryL').addEventListener('pointerdown',e=>{if(!tryS||tryS.k!=='item'||!e.target.closest('.tryhit'))return;e.preventDefault();e.stopPropagation();const pt=svgPt(e);tdr={dx:pt.x-tryS.x,dy:pt.y-tryS.y};scene.classList.add('tgrab')});
+ window.addEventListener('pointermove',e=>{if(!tdr||!tryS)return;const pt=svgPt(e);tryS.x=pt.x-tdr.dx;tryS.y=pt.y-tdr.dy;clampP(tryS);moveTry();if(ITEMS[tryS.id].z==='sit')platShow(tryS)});
+ const up=()=>{if(!tdr)return;tdr=null;scene.classList.remove('tgrab');$('#platL').innerHTML=''};window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);}
+/* 試穿時點房間裡的寵物＝換牠試穿（不戳、不抓） */
+{let swAt=0;
+ scene.addEventListener('pointerdown',e=>{if(!tryS||tryS.k!=='wear'||!shopOn())return;const g=e.target.closest('.pet');if(!g)return;const p=PETS[+g.dataset.i];if(!p||!home().includes(p))return;
+   e.stopImmediatePropagation();e.preventDefault();swAt=Date.now();if(p!==tryS.pet){tryWearOn(p);showShop()}},true);
+ scene.addEventListener('click',e=>{if(Date.now()-swAt<500){e.stopImmediatePropagation();e.preventDefault()}},true);}
+function tryBuy(){const T=tryS;if(!T)return;const pr=tryPrice(T);if(S.coins<pr)return;
+  if(T.k==='item'){const o={u:uid(),item:T.id,x:T.x,y:T.y,flip:!!T.flip};tryEnd();S.placed.push(o);addCoins(-pr);renderFurniture();toast(t('boughtPlaced'))}
+  else if(T.k==='wear'){const p=T.pet;tryEnd();S.wardrobe[T.id]=(S.wardrobe[T.id]||0)+1;addCoins(-pr);if(p)wearOn(p.d,T.id,'R');else{nwMark('w',T.id);toast(t('wardrobeAdded'))}}
+  else if(T.k==='wp'||T.k==='fl'){const own=T.k==='wp'?S.wps:S.fls;tryEnd();if(!own.includes(T.id))own.push(T.id);S[T.k]=T.id;addCoins(-pr);renderRoom()}
+  else if(T.k==='stk'){tryEnd();(S.stk=S.stk||{})[T.id]=1;toast(t('stkBought'));addCoins(-pr)}
+  else if(T.k==='room'){tryEnd();S.rooms.push(T.id);S.room=T.id;addCoins(-pr);renderRoom();fitWindow()}
+  save();showShop()}
 function showShop(tab){
-  const lim=limNow();if(!tab&&(pn.hidden||pn.dataset.v!=='shop')&&lim.length)tab='lim';
+  const lim=limNow();if(!tab&&!shopOn()&&lim.length)tab='lim';
+  if(tab&&tab!==shopTab)tryEnd();
   shopTab=tab||shopTab;if(shopTab==='lim'&&!lim.length)shopTab='decor';
   const sea=limSea(),limTip=sea?t('sea_'+sea,{n:seasonLeft(sea)}):'';
   const tabs=`<div class="tabs stab">${lim.length?`<button type="button" class="tipD lim" data-tab="lim" aria-pressed="${shopTab==='lim'}" aria-label="${limTip}" data-tip="${limTip}">${SHOPIC.lim}</button>`:''}${[['decor','tDecor'],['furn','tFurn'],['toy','tToy'],['wear','tWear'],['sticker','tSticker'],['room','tRoomT']].map(([k,l])=>`<button type="button" class="tipD" data-tab="${k}" aria-pressed="${shopTab===k}" aria-label="${t(l)}" data-tip="${t(l)}">${SHOPIC[k]}</button>`).join('')}</div>`;
-  let list='';
+  const T=tryS,on=(k,id)=>T&&T.k===k&&T.id===id;
+  const card=(k,id,pic,name,foot,cls='')=>`<button type="button" class="sc${on(k,id)?' on':''}${cls}" data-pk="${k}" data-id="${id}" title="${esc(name)}">${pic}<small>${name}</small>${foot}</button>`;
+  const price=p=>`<span class="pr">${p?COIN+p:t('free')}</span>`,tag=x=>`<span class="own">${x}</span>`;
+  let h='';
   if(shopTab==='room'){
-    list=Object.entries(ROOMS).map(([k,R])=>{const own=S.rooms.includes(k),use=S.room===k;
-      const btn=use?`<button type="button" class="buy use" disabled>${t('inUse')}</button>`:own?`<button type="button" class="buy use" data-room="${k}">${t('useRoom')}</button>`:`<button type="button" class="buy${buyQ==='room:'+k?' q':''}" data-rbuy="${k}" ${S.coins<R.price?`disabled title="${t('noCoins')}"`:''}>${buyQ==='room:'+k?t('buyQ'):COIN+R.price}</button>`;
-      return `<li class="room"><b>${t('room'+k.toUpperCase())}</b><small>${k==='s'?t('roomDescS'):t('roomDesc',{w:R.W})}</small>${btn}</li>`}).join('');
-    const row=(kind,k,price,own,use,label)=>{const q=buyQ===kind+':'+k;const sw=kind==='wp'?(k==='cream'?'url(#dots)':`url(#wp_${k})`):(k==='plain'?'var(--ground)':`url(#fl_${k})`);
-      const btn=use?`<button type="button" class="buy use" disabled>${t('inUse')}</button>`:own?`<button type="button" class="buy use" data-${kind}use="${k}">${t('useRoom')}</button>`:`<button type="button" class="buy${q?' q':''}" data-${kind}buy="${k}" ${S.coins<price?`disabled title="${t('noCoins')}"`:''}>${q?t('buyQ'):COIN+price}</button>`;
-      return `<li><span class="pv"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="${kind==='wp'&&k==='cream'?'var(--paper)':'none'}"/><rect width="40" height="40" style="fill:${sw}"/></svg></span><b>${label}</b><small></small>${btn}</li>`};
-    list=`<li class="sec">${t('secRoom')}</li>`+list+`<li class="sec">${t('secWall')}</li>`+Object.entries(WALLS).filter(([k,w])=>!w.gift).map(([k,w])=>row('wp',k,w.price,S.wps.includes(k),S.wp===k,t('wp_'+k))).join('')+`<li class="sec">${t('secFloor')}</li>`+Object.entries(FLOORS).filter(([k,f])=>!f.gift).map(([k,f])=>row('fl',k,f.price,S.fls.includes(k),S.fl===k,t('fl_'+k))).join('');
+    h+=`<p class="ssec">${t('secRoom')}</p><div class="sgrid">`+Object.entries(ROOMS).map(([k,R])=>{const own=S.rooms.includes(k),use=S.room===k;
+      return card('room',k,`<span class="rmi">${k.toUpperCase()}</span>`,t('room'+k.toUpperCase()),use?`<span class="pr u">${t('inUse')}</span>`:own?`<span class="pr u">${t('useRoom')}</span>`:price(R.price),use?' cur':'')}).join('')+'</div>';
+    const sw=(kind,k)=>{const f=kind==='wp'?(k==='cream'?'url(#dots)':`url(#wp_${k})`):(k==='plain'?'var(--ground)':`url(#fl_${k})`);return `<svg class="swv" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" fill="var(--paper)"/><rect width="30" height="30" style="fill:${f}"/></svg>`};
+    for(const [kind,tb,sec] of [['wp',WALLS,'secWall'],['fl',FLOORS,'secFloor']]){const own=kind==='wp'?S.wps:S.fls,cur=kind==='wp'?S.wp:S.fl;
+      h+=`<p class="ssec">${t(sec)}</p><div class="sgrid">`+Object.entries(tb).filter(([k,w])=>!w.gift||own.includes(k)).map(([k,w])=>card(kind,k,sw(kind,k),t(kind+'_'+k),cur===k?`<span class="pr u">${t('inUse')}</span>`:own.includes(k)?`<span class="pr u">${t('useRoom')}</span>`:price(w.price),cur===k?' cur':'')).join('')+'</div>'}
   }else if(shopTab==='sticker'){
-    list=SHOP.sticker.map(id=>{const own=S.stk&&S.stk[id],q=buyQ==='stk:'+id,pr=STICKERS[id].price;return `<li><span class="pv stkpv">${stkSVG(id)}</span><b>${t('stk_'+id)}</b><small>${t('stkShopNote')}</small>${own?`<button type="button" class="buy use" disabled>${t('ownedStk')}</button>`:`<button type="button" class="buy${q?' q':''}" data-sbuy="${id}" ${S.coins<pr?`disabled title="${t('noCoins')}"`:''}>${q?t('buyQ'):COIN+pr}</button>`}</li>`}).join('');
+    h=`<div class="sgrid">`+SHOP.sticker.map(id=>{const own=S.stk&&S.stk[id];return card('stk',id,`<span class="stkpv">${stkSVG(id)}</span>`,t('stk_'+id),own?`<span class="pr u">${t('ownedStk')}</span>`:price(STICKERS[id].price),own?' cur':'')}).join('')+'</div>';
   }else{
     const L_=shopTab==='lim',isW=id=>L_?!!WEAR[id]:shopTab==='wear',def=id=>isW(id)?WEAR[id]:ITEMS[id];
     const ids=L_?lim:SHOP[shopTab].filter(id=>!def(id).season);
-    const row=id=>{const it=def(id),q=buyQ===id,W_=isW(id);return `<li><span class="pv">${W_?wv(id):pv(id)}</span><b>${t((W_?'we_':'it_')+id)}</b><small>${shopTab==='toy'||(L_&&it.tab==='toy')?dsTx(id)+' · ':''}${t('owned',{n:ownedN(id)})}</small><button type="button" class="buy${q?' q':''}" data-buy="${id}" ${S.coins<it.price?`disabled title="${t('noCoins')}"`:''}>${q?t('buyQ'):it.price?COIN+it.price:t('free')}</button></li>`};
-    list=(L_?`<li class="sec lim">${limTip}</li>`:'')+ids.map(row).join('');
+    h=(L_?`<p class="ssec lim">${limTip}</p>`:'')+`<div class="sgrid">`+ids.map(id=>{const W_=isW(id),n=ownedN(id);return card(W_?'wear':'item',id,W_?wv(id):pv(id),t((W_?'we_':'it_')+id),price(def(id).price),'').replace('<small>',n?`${tag(t('owned',{n}))}<small>`:'<small>')}).join('')+'</div>';
   }
-  openPanel(head(t('shopTitle'),`<span class="wallet">${COIN}${S.coins}</span><button type="button" id="goDeco">${t('goDeco')}</button>`)+tabs+`<ul class="shop">${list}</ul><small>${t('shopNote')}</small>`,'shop');
-  $('#goDeco').onclick=()=>{const W_=shopTab==='wear'||(shopTab==='lim'&&lim.every(id=>WEAR[id]));const lt=shopTab==='lim'?itemTab(lim.find(id=>ITEMS[id]&&!WEAR[id])||''):shopTab==='room'?'wp':shopTab;startDeco(W_?'wear':'furn',lt)};
+  let bar='';
+  if(T){const pr=tryPrice(T),nm=tryName(T),toy=T.k==='item'&&ITEMS[T.id].tab==='toy'&&L.hasOwnProperty('ds_'+T.id);
+    const sub=T.k==='item'?(toy?dsTx(T.id):t('tryHere')):T.k==='wear'?(T.pet?t('tryWear',{n:esc(petName(T.pet.d))}):t('tryNoPet')):T.k==='wp'||T.k==='fl'?t('tryWall'):T.k==='stk'?t('stkShopNote'):T.id==='s'?t('roomDescS'):t('roomDesc',{w:ROOMS[T.id].W});
+    bar=`<div class="sbar"><span><b>${nm}</b><em title="${esc(String(sub).replace(/<[^>]*>/g,''))}">${sub}</em></span><button type="button" data-tc>${t('cancel')}</button><button type="button" class="buy" data-tb ${S.coins<pr?`disabled title="${t('noCoins')}"`:''}>${S.coins<pr?t('noCoins'):COIN+pr+' '+t('buyIt')}</button></div>`}
+  const sb=pn.dataset.v==='shop'&&pn.querySelector('.sbody'),keepY=sb&&pn.dataset.st===shopTab?sb.scrollTop:0;
+  openPanel(`<h2><span>${t('shopTitle')}</span><span class="wallet">${COIN}${S.coins}</span><button type="button" id="goDeco">${t('goDeco')}</button><button type="button" data-close>${t('fold')}</button></h2>`+tabs+bar+`<div class="sbody">${h}<small class="snote">${t('shopNote')}</small></div>`,'shop');
+  pn.dataset.st=shopTab;pn.querySelector('.sbody').scrollTop=keepY;
+  $('#goDeco').onclick=()=>{const W_=shopTab==='wear'||(shopTab==='lim'&&lim.every(id=>WEAR[id]));const lt=shopTab==='lim'?itemTab(lim.find(id=>ITEMS[id]&&!WEAR[id])||''):shopTab==='room'?'wp':shopTab;const b=decoFrom;shopEnd(false);startDeco(W_?'wear':'furn',lt);if(b){decoFrom=b;fitWindow()}};
 }
 pn.addEventListener('click',e=>{
   if(pn.dataset.v!=='shop')return;
   const b=e.target.closest('button');if(!b||b.disabled)return;
-  if(b.dataset.tab){buyQ=null;showShop(b.dataset.tab);return}
-  if(b.dataset.buy){const id=b.dataset.buy;if(buyQ!==id){buyQ=id;showShop();clearTimeout(pn._q);pn._q=setTimeout(()=>{if(buyQ===id){buyQ=null;if(pn.dataset.v==='shop')showShop()}},3000);return}
-    buyQ=null;const w=WEAR[id],price=w?w.price:ITEMS[id].price;if(S.coins<price)return;if(w){S.wardrobe[id]=(S.wardrobe[id]||0)+1;nwMark('w',id);toast(t('wardrobeAdded'))}else{S.inv[id]=(S.inv[id]||0)+1;nwMark('i',id);toast(t('bought'))}addCoins(-price);showShop();return}
-  if(b.dataset.sbuy){const id=b.dataset.sbuy,v='stk:'+id;if(buyQ!==v){buyQ=v;showShop();clearTimeout(pn._q);pn._q=setTimeout(()=>{if(buyQ===v){buyQ=null;if(pn.dataset.v==='shop')showShop()}},3000);return}
-    buyQ=null;const pr=STICKERS[id].price;if(S.coins<pr||(S.stk&&S.stk[id]))return;(S.stk=S.stk||{})[id]=1;toast(t('stkBought'));addCoins(-pr);showShop();return}
-  if(b.dataset.rbuy){const k=b.dataset.rbuy;if(buyQ!=='room:'+k){buyQ='room:'+k;showShop();clearTimeout(pn._q);pn._q=setTimeout(()=>{if(buyQ==='room:'+k){buyQ=null;if(pn.dataset.v==='shop')showShop()}},3000);return}
-    buyQ=null;if(S.coins<ROOMS[k].price)return;S.rooms.push(k);S.room=k;addCoins(-ROOMS[k].price);renderRoom();fitWindow();showShop();return}
-  for(const kind of['wp','fl']){
-    const own=kind==='wp'?S.wps:S.fls,tab=kind==='wp'?WALLS:FLOORS,k=b.dataset[kind+'buy'],u=b.dataset[kind+'use'];
-    if(k){const v=kind+':'+k;if(buyQ!==v){buyQ=v;showShop();clearTimeout(pn._q);pn._q=setTimeout(()=>{if(buyQ===v){buyQ=null;if(pn.dataset.v==='shop')showShop()}},3000);return}
-      buyQ=null;if(S.coins<tab[k].price)return;own.push(k);nwMark(kind,k);S[kind]=k;addCoins(-tab[k].price);renderRoom();showShop();return}
-    if(u){S[kind]=u;save();renderRoom();showShop();return}
-  }
-  if(b.dataset.room){const k=b.dataset.room,over=homeCount()-CAP[k];if(over>0){toast(t('roomTooSmall',{n:over}));return}S.room=k;save();renderRoom();fitWindow();showShop()}
+  if(b.dataset.tab){showShop(b.dataset.tab);return}
+  if(b.hasAttribute('data-tc')){tryEnd();showShop();return}
+  if(b.hasAttribute('data-tb')){tryBuy();return}
+  const k=b.dataset.pk,id=b.dataset.id;if(!k)return;
+  if(k==='room'&&S.rooms.includes(id)){if(S.room===id)return;const over=homeCount()-CAP[id];if(over>0){toast(t('roomTooSmall',{n:over}));return}tryEnd();S.room=id;save();renderRoom();fitWindow();showShop();return}
+  if((k==='wp'||k==='fl')&&(k==='wp'?S.wps:S.fls).includes(id)){tryEnd();S[k]=id;save();renderRoom();showShop();return}
+  if(k==='stk'&&S.stk&&S.stk[id])return;
+  if(tryS&&tryS.k===k&&tryS.id===id)tryEnd();else tryStart(k,id);
+  showShop();
 });
 
 /* ---------- pet register: names, clothes, outings, adoption, living out ---------- */
@@ -2168,7 +2273,7 @@ function startDeco(mode,tab){
   decoFrom=S.state==='exp'?'exp':null;if(decoFrom)setState('nest');
   renderDeco();renderHint();fitWindow();
 }
-function endDeco(restore){nwFlush();deco=false;sel=null;dressSel=null;root.classList.remove('deco','dress');$('#deco').hidden=true;$('#clipAsk')?.remove();renderSel();save();renderHint();
+function endDeco(restore){nwFlush();deco=false;sel=null;dressSel=null;root.classList.remove('deco','dress');$('#deco').hidden=true;$('#clipAsk')?.remove();renderSel();reachHint();save();renderHint();
   const back=decoFrom;decoFrom=null;if(restore!==false&&back==='exp'&&S.state==='nest')setState('exp');else fitWindow()}
 $('#dDone').onclick=()=>endDeco();$('#dShop').onclick=()=>showShop();
 /* 裝潢分頁圖示：家具＝抽屜櫃、壁紙＝油漆滾筒（跟商店同一套）、地板＝地磚 */
@@ -2180,7 +2285,7 @@ function dressPv(d){const q=SP(d.species),o=d.outfit||{};const cr=window.__pr&&t
 const dSel=()=>{const d=dressSel&&S.pets.find(x=>x.id===dressSel);if(!d||!home().some(p=>p.d===d)){dressSel=null;return null}return d};
 function fitTabs(){const el=$('#dtabs');el.classList.remove('ico');if(el.scrollWidth>el.clientWidth+1)el.classList.add('ico')}
 function renderDeco(){
-  if(!deco)return;const W_=decoMode==='wear',d=W_?dSel():null;
+  if(!deco)return;const W_=decoMode==='wear',d=W_?dSel():null;reachHint();
   $('#dHint').textContent=t(W_?(d?'hintDressP':'hintDress'):'hintDeco');
   const p=!W_&&S.placed.find(x=>x.u===sel);
   $('#dsel').hidden=!p;
@@ -2417,7 +2522,7 @@ function showSnack(text,fn){
 $('#snackB').onclick=()=>{if(undo)undo();undo=null;$('#snack').hidden=true};
 function cheer(){const h=home();if(S.quiet||deco)return;if(S.state==='mini'){if(!mnote())miniJump();return}if(!h.length)return;react(pick(h),'jump')}
 let stEv='',stEvUntil=0,stLast='',stCur=null,stNext=0;
-const STMODE={seesaw:'stSeesaw',sit:'stSit',sleep:'stSleep',nap:'stNap',bounce:'stBounce',swing:'stSwing',perch:'stPerch',watch:'stWatch',type:'stType',climb:'stClimb',slide:'stSlide',kick:'stKick',juggle:'stJuggle',held:'stHeld'};
+const STMODE={egg:'stEgg',eggnap:'stEggNap',seesaw:'stSeesaw',sit:'stSit',sleep:'stSleep',nap:'stNap',bounce:'stBounce',swing:'stSwing',perch:'stPerch',watch:'stWatch',type:'stType',climb:'stClimb',slide:'stSlide',kick:'stKick',juggle:'stJuggle',held:'stHeld'};
 function stLines(){
   const L=[],hm=home(),hr=new Date().getHours();
   const P=(s,ok)=>L.push({s,ok});
@@ -2624,7 +2729,7 @@ function openNote(cid,anchor){
   let isNew=false;if(cid!==NLIST&&(!cid||!entry(cid))){const n={id:uid(),text:'',created:Date.now(),updated:Date.now(),pin:false};S.notes.unshift(n);cid=n.id;isNew=true}
   const firstOpen=noteEl.hidden;
   if(firstOpen){if(S.state==='mini'){root.classList.add('mnote');fitWindow()}
-    const h=home(),pd=S.state==='mini'&&miniSp?{species:miniSp}:h.length?pick(h).d:null;$('#notePet').innerHTML=pd?spIcon(pd.species,pd.outfit):'';noteEl.hidden=false}
+    const h=home(),pd=S.state==='mini'&&miniSp?miniPd():h.length?pick(h).d:null;$('#notePet').innerHTML=pd?spIcon(pd.species,pd.outfit):'';noteEl.hidden=false}
   if(!openIds.includes(cid)){openIds.push(cid);nDesk.insertAdjacentHTML('beforeend',cardHTML(cid));const ta=nDesk.lastElementChild.querySelector('textarea');if(ta)ta.value=entry(cid).obj.text;placeNew(cid,anchor)}else{const i=openIds.indexOf(cid);openIds.splice(i,1);openIds.push(cid)}
   const go=()=>{layoutCards();const ta=nDesk.querySelector(`[data-id="${CSS.escape(cid)}"] textarea`);if(ta){ta.focus();const L=ta.value.length;ta.setSelectionRange(L,L)}};
   firstOpen&&mnote()?setTimeout(go,120):go();
@@ -2718,7 +2823,7 @@ function showNotes(){
 }
 pn.addEventListener('click',e=>{
   if(pn.dataset.v!=='notes')return;
-  if(e.target.closest('[data-nnew]')){openNote();return}
+  if(e.target.closest('[data-nnew]')){closePanel();openNote();return}
   const p=e.target.closest('[data-pin]');if(p){const n=noteById(p.dataset.pin);if(n){n.pin=!n.pin;delete n.po;n.updated=Date.now();save();showNotes()}return}
   const m=e.target.closest('[data-mv]');if(m){const n=noteById(m.dataset.mv),V=pinNorm().filter(x=>x.text.trim()&&!openIds.includes(x.id)),i=V.indexOf(n),j=V[i+(+m.dataset.d)];if(n&&j){[n.po,j.po]=[j.po,n.po];save();showNotes();pn.querySelector(`[data-mv="${CSS.escape(n.id)}"][data-d="${m.dataset.d}"]:not([disabled])`)?.focus()}return}
   const o=e.target.closest('[data-nid]');if(o)openNote(o.dataset.nid);
@@ -2799,18 +2904,19 @@ function applyLayout(){const l=layoutNow();root.classList.toggle('l-side',l==='s
 function setState(s){
   if(s==='mini'){if(S.state!=='mini')S.prev=S.state}else S.prev=s;
   if(s==='mini'&&deco){const b=decoFrom;endDeco(false);if(b)S.prev=b}
+  if(s==='mini'&&shopOn()){const b=decoFrom;shopEnd(false);closePanel();if(b)S.prev=b}
   if(s==='mini'&&S.state!=='mini'){const h=home();miniSp=h.length?pick(h).d.species:null;renderMini()}
   S.state=s;for(const k of['exp','nest','mini'])root.classList.toggle('s-'+k,k===s);if(!pn.hidden&&pn.dataset.v==='fort'&&(s==='mini'||(s==='exp'&&!root.classList.contains('l-side')&&!root.classList.contains('rfull'))))closePanel();if(typeof qSayEnd==='function'&&$('#qsay'))qSayEnd();
   toggleMenu(false);
   if(s!=='exp')rp.hidden=true;
   /* 開著便條時收合：直接變成小視窗的便條，可以繼續寫 */
   const toMN=s==='mini'&&!noteEl.hidden&&!mnote();
-  if(toMN){root.classList.add('mnote');spread=false;window.__nsz=null;openIds.forEach((id,k)=>{npos[id]={x:Math.min(k,2)*7,y:Math.min(k,2)*7}});if(miniSp)$('#notePet').innerHTML=spIcon(miniSp,{})}
+  if(toMN){root.classList.add('mnote');spread=false;window.__nsz=null;openIds.forEach((id,k)=>{npos[id]={x:Math.min(k,2)*7,y:Math.min(k,2)*7}});if(miniSp){const md=miniPd();$('#notePet').innerHTML=md?spIcon(md.species,md.outfit):''}}
   save();applyLayout();renderHint(true);fitWindow();renderTabs();
   if(toMN)setTimeout(layoutCards,150);
 }
 function renderTabs(){const pv=pn.hidden?'':pn.dataset.v;$('#bHome').setAttribute('aria-pressed',S.state!=='exp'&&!pv);$('#bList').setAttribute('aria-pressed',S.state==='exp'&&!pv);$('#bFort').setAttribute('aria-pressed',pv==='fort');$('#bWish').setAttribute('aria-pressed',pv==='wish');$('#bNote').setAttribute('aria-pressed',pv==='notes')}
-$('.sw').addEventListener('click',e=>{if(S.state!=='exp'||root.classList.contains('l-side')||root.classList.contains('rfull')||deco)return;if(e.target.closest('#cws g,#lightSw,#roomFull,#bFort,#deco'))return;$('#bHome').click()});
+$('.sw').addEventListener('click',e=>{if(!e.target.isConnected||S.state!=='exp'||root.classList.contains('l-side')||root.classList.contains('rfull')||deco)return;if(e.target.closest('#cws g,#lightSw,#roomFull,#bFort,#deco,#shopH'))return;$('#bHome').click()});
 function renderRfull(){root.classList.toggle('rfull',!!S.rfull);const b=$('#roomFull');b.dataset.tk=S.rfull?'roomFullOff':'roomFullOn';const v=t(b.dataset.tk);b.dataset.tip=v;b.setAttribute('aria-label',v);b.setAttribute('aria-pressed',!!S.rfull)}
 renderRfull();
 $('#roomFull').addEventListener('click',e=>{e.stopPropagation();S.rfull=!S.rfull;save();renderRfull();fitWindow()});
@@ -2821,7 +2927,7 @@ $('#wGrip').addEventListener('pointerdown',e=>{if(!canWin()||e.button!==0)return
     dragWith(e,ev=>{const maxH=wa?wa.height:2000,h=Math.max(300,Math.min(maxH,b0.height+ev.screenY-sy));let y=b0.y;if(wa&&y+h>wa.y+wa.height)y=wa.y+wa.height-h;if(wa&&y<wa.y)y=wa.y;pend={x:b0.x,y,width:b0.width,height:h};requestAnimationFrame(fl)},null,$('#wGrip'))}).catch(()=>{})});
 $('#wGrip').addEventListener('dblclick',()=>{if(!canWin())return;winArea().then(([b0,wa])=>{if(!wa)return;
   const full=b0.height>=wa.height-4;D.window.setBounds(full?{x:b0.x,y:wa.y+wa.height-640,width:b0.width,height:640}:{x:b0.x,y:wa.y,width:b0.width,height:wa.height}).catch(()=>{})}).catch(()=>{})});
-$('#bHome').onclick=()=>{if(!pn.hidden&&pn.dataset.v!=='welcome')closePanel();rp.hidden=true;if(deco)endDeco(false);if(S.state!=='nest')setState('nest');renderTabs()};
+$('#bHome').onclick=()=>{if(shopOn())shopEnd(false);if(!pn.hidden&&pn.dataset.v!=='welcome')closePanel();rp.hidden=true;if(deco)endDeco(false);if(S.state!=='nest')setState('nest');renderTabs()};
 $('#bList').onclick=()=>{if(!pn.hidden&&pn.dataset.v!=='welcome')closePanel();if(deco)endDeco(false);if(S.state!=='exp')setState('exp');renderTabs()};
 (()=>{const b=$('#miniB');let st=null,moved=false,pend=null,busy=false;
 const flush=async()=>{if(busy||!pend)return;busy=true;const p=pend;pend=null;try{await D.window.setBounds(p)}catch(e){}busy=false;if(pend)flush()};
@@ -2868,7 +2974,7 @@ function fitWindow(){
   const full=S.rfull&&layoutNow()!=='side';
   const def={auto:[nw,nh+(full?300:330)],stack:[nw,nh+(full?300:330)],side:[nw+460,Math.max(nh,420)]};
   const mn=root.classList.contains('mnote'),kind=window.__nsz?'spread':mn?'mnote':S.state==='mini'?'mini':'big';
-  const sz=window.__nsz?window.__nsz:mn?(S.mnoteSize||[300,400]):S.state==='mini'?[120,110]:S.state==='nest'?[nw,nh+(deco?Math.max(300,decoFrom==='exp'?((S.sizes[sizeKey()]||def[S.layout]||[0,0])[1]-nh):0):0)+(root.classList.contains('pnopen')?120:0)]:(S.sizes[sizeKey()]||def[S.layout]);
+  const sz=window.__nsz?window.__nsz:mn?(S.mnoteSize||[300,400]):S.state==='mini'?[120,110]:S.state==='nest'?[nw,nh+((deco||shopOn())?Math.max(300,decoFrom==='exp'?((S.sizes[sizeKey()]||def[S.layout]||[0,0])[1]-nh):0):0)+(root.classList.contains('pnopen')?120:0)]:(S.sizes[sizeKey()]||def[S.layout]);
   const prev=fitKind;fitKind=kind;
   /* 房間 ↔ 待辦之間切換：上緣固定、右緣固定；下面不夠才往上推 */
   if(kind==='big'&&prev==='big'){fitQ=fitQ.then(()=>topFit(sz)).catch(()=>{});return}
@@ -3814,8 +3920,9 @@ function hgFlip(it,el){if(hgRun[it.u])return;restart(el,'flip');hgSet(it.u,0);le
   const w=chasers(it.x+8,2);for(const p of w)chaseTo(p,it.x+8+(p.x+PW/2<it.x+8?-26:26),()=>{p.face=p.x+PW/2<it.x+8?1:-1;setMode(p,'idle',4)});
   const st=()=>{if(hgRun[it.u]!==T)return;i++;hgSet(it.u,Math.min(i,4));if(i<4)T.k=setTimeout(st,2500);else delete hgRun[it.u]};T.k=setTimeout(st,2500)}
 function dollWob(el){if(el.classList.contains('wob')&&Date.now()-(el._w||0)<1300)return;el._w=Date.now();restart(el,'wob')}
-function smallTap(e){const g=e.target.closest('.fi.mg,.fi.hg,.fi.dl,.fi.lp,.fi.pnw,.fi.sg,.fi.xt,.fi.snm,.fi.sbt');if(!g)return false;const it=S.placed.find(x=>x.u===g.dataset.u);if(!it)return true;
+function smallTap(e){const g=e.target.closest('.fi.mg,.fi.hg,.fi.dl,.fi.lp,.fi.pnw,.fi.sg,.fi.xt,.fi.snm,.fi.sbt,.fi.glb');if(!g)return false;const it=S.placed.find(x=>x.u===g.dataset.u);if(!it)return true;
   if(g.classList.contains('pnw')){millSpin(it,3000);return true}
+  if(g.classList.contains('glb')){restart(g,'go');clearTimeout(g._s);g._s=setTimeout(()=>g.classList.remove('go'),1850);return true}
   if(g.classList.contains('sg')){globeShake(g);return true}
   if(g.classList.contains('sbt')){restart(g,'go');clearTimeout(g._s);g._s=setTimeout(()=>g.classList.remove('go'),3000);return true}
   if(g.classList.contains('snm')){snowShake(it,g);return true}
